@@ -1,0 +1,9 @@
+id;partido;fecha;competicion;minuto_juego;tc_inicio;tc_fin;jugador;dorsal;fase;etiqueta;signo;zona;contexto;descripcion;confianza;origen;equipo;tc_evento
+1;Prueba FC – Ejemplo CF;2026-12-06;Liga de prueba;;8;18;;;Construcción;SALIDA CORTA;+;def-cen;;Propuesta automática: posesión en campo propio;media;ia;Local;13
+2;Prueba FC – Ejemplo CF;2026-12-06;Liga de prueba;;28;38;;;Transición defensiva;PRESIÓN TRAS PÉRDIDA;+;med-der;;Propuesta automática: 3 rivales a menos de 5 m del poseedor;alta;ia;Local;33
+3;Prueba FC – Ejemplo CF;2026-12-06;Liga de prueba;;47;57;;;Defensa;DUELO AÉREO;=;def-cen;;Propuesta automática: balón alto en zona de centrales;baja;ia;Local;52
+4;Prueba FC – Ejemplo CF;2026-12-06;Liga de prueba;;66;76;;;Creación;CENTRO;+;ata-izq;;Propuesta automática: balón desde carril a área;media;ia;Local;71
+5;Prueba FC – Ejemplo CF;2026-12-06;Liga de prueba;;92;102;;;Finalización;REMATE;-;ata-cen;;Propuesta automática: tiro detectado;alta;ia;Local;97
+6;Prueba FC – Ejemplo CF;2026-12-06;Liga de prueba;;121;131;;;ABP;ABP A FAVOR;=;ata-der;;Propuesta automática: córner;alta;ia;Local;126
+7;Prueba FC – Ejemplo CF;2026-12-06;Liga de prueba;;150;160;;;Defensa;BUENOS CIERRES;+;def-izq;;Propuesta automática: corte en carril;baja;ia;Visitante;155
+8;Prueba FC – Ejemplo CF;2026-12-06;Liga de prueba;;190;200;;;Transición ofensiva;CONTRAATAQUE;+;med-cen;;Propuesta automática: recuperación y avance rápido;media;ia;Local;195

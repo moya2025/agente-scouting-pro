@@ -1,0 +1,5 @@
+{
+  "_ayuda": "Expresiones regulares en minúsculas. 'prohibidas': palabras del libro de estilo que no deben aparecer. 'ocultos': nombres de proveedores, herramientas o enlaces internos que no deben salir en un informe. Edítalo para tu club.",
+  "prohibidas": ["\\baporte\\b", "\\baportes\\b", "\\baportar\\b", "\\baporta\\b", "\\baportad[oa]s?\\b", "\\bcohortes?\\b", "\\bsin evaluar\\b"],
+  "ocultos": ["github\\.com", "gitlab\\.com", "localhost", "127\\.0\\.0\\.1", "\\.internal\\b", "drive\\.google\\.com", "sharepoint\\.com"]
+}

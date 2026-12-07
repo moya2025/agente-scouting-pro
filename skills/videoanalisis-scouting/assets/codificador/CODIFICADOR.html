@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Codificador de partidos · Scouting</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --navy:#111b2e; --navy2:#18243b; --navy3:#22314d; --line:#2e3f5f;
+  --gold:#d8b46b; --txt:#e8ecf3; --mut:#93a0b8; --ok:#4fb477; --ko:#e0645a; --neu:#8fa3c7; --warn:#e2a34a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy);color:var(--txt);font:13px/1.35 "Segoe UI",Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--navy3);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
+input,select,textarea{background:var(--navy2);border:1px solid var(--line);border-radius:5px;padding:4px 6px}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:15px;margin:0 8px 0 0;color:var(--gold);letter-spacing:.04em;text-transform:uppercase}
+header .meta input{width:120px}
+header .meta input.w{width:190px}
+header .sp{flex:1}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px;padding:10px 12px}
+.card{background:var(--navy2);border:1px solid var(--line);border-radius:8px;padding:10px}
+.card h3{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#vidwrap{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+video{width:100%;height:100%;background:#000}
+#drop{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--mut);text-align:center;padding:20px}
+#drop.hide{display:none}
+#hud{position:absolute;left:10px;top:10px;background:rgba(17,27,46,.85);border:1px solid var(--line);padding:4px 8px;border-radius:6px;font-variant-numeric:tabular-nums;pointer-events:none}
+#hud b{color:var(--gold)}
+#flash{position:absolute;right:10px;top:10px;background:var(--gold);color:var(--navy);padding:6px 10px;border-radius:6px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none}
+.ctrls{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.ctrls .t{font-variant-numeric:tabular-nums;color:var(--mut);margin-left:auto}
+#tl{position:relative;height:46px;margin-top:8px;background:var(--navy3);border-radius:6px;cursor:pointer;overflow:hidden}
+#tl .half{position:absolute;top:0;bottom:0;border-left:1px dashed var(--gold);opacity:.6}
+#tl .mk{position:absolute;top:6px;width:4px;height:34px;border-radius:2px;transform:translateX(-2px)}
+#tl .mk.sel{outline:2px solid #fff;z-index:2}
+#tl .mk.pend{opacity:.55;height:16px;top:24px}
+#tl .mk.rej{opacity:.2}
+#tl .clip{position:absolute;top:0;bottom:0;background:rgba(216,180,107,.18)}
+#tl #needle{position:absolute;top:0;bottom:0;width:2px;background:#fff;z-index:3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#botones{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;max-height:330px;overflow:auto}
+#botones button{display:flex;gap:6px;align-items:center;text-align:left;padding:5px 6px;font-size:12px;line-height:1.15}
+#botones kbd{background:var(--navy);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:11px;color:var(--gold);min-width:20px;text-align:center}
+.fasehd{grid-column:1/-1;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-top:4px}
+.seg{display:flex;gap:0}
+.seg button{border-radius:0;flex:1}
+.seg button:first-child{border-radius:6px 0 0 6px}
+.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button.on{background:var(--gold);color:var(--navy);font-weight:700}
+#pitch{width:100%;display:block;cursor:crosshair;margin-top:6px}
+.row{display:flex;gap:6px;align-items:center;margin-top:6px}
+.row label{color:var(--mut);min-width:62px}
+.row select,.row input{flex:1;min-width:0}
+section.bottom{padding:0 12px 14px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.filters select{max-width:170px}
+#tabla{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--navy3);font-weight:600;color:var(--mut);z-index:1}
+tr{cursor:pointer}
+tr:hover td{background:rgba(255,255,255,.03)}
+tr.sel td{background:rgba(216,180,107,.15)}
+td.desc{white-space:normal;max-width:260px;color:var(--mut)}
+.pill{display:inline-block;padding:1px 6px;border-radius:9px;font-size:11px;border:1px solid var(--line)}
+.s-pos{color:var(--ok)} .s-neg{color:var(--ko)} .s-neu{color:var(--neu)}
+.e-pendiente{border-color:var(--warn);color:var(--warn)}
+.e-aceptado{border-color:var(--ok);color:var(--ok)}
+.e-corregido{border-color:var(--gold);color:var(--gold)}
+.e-rechazado{border-color:var(--ko);color:var(--ko);text-decoration:line-through}
+.e-manual{color:var(--mut)}
+#editor .row label{min-width:70px}
+#editor textarea{width:100%;height:52px;resize:vertical}
+#metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+#metricas div{background:var(--navy3);border-radius:6px;padding:6px;text-align:center}
+#metricas b{display:block;font-size:17px;color:var(--gold)}
+#metricas span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+#revbar{display:none;background:#2a2412;border:1px solid var(--warn);color:#f4dca6;border-radius:6px;padding:6px 10px;margin-top:8px}
+#revbar.on{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+dialog{background:var(--navy2);color:var(--txt);border:1px solid var(--gold);border-radius:10px;width:min(820px,94vw);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog textarea{width:100%;height:220px;font-family:Consolas,monospace;font-size:12px}
+.help{color:var(--mut);font-size:12px}
+.help kbd{background:var(--navy);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--gold)}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);padding:7px 14px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+@media (max-width:1100px){main,section.bottom{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Codificador</h1>
+  <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">
+    <input id="m_partido" class="w" placeholder="Partido (Local – Visitante)">
+    <input id="m_fecha" type="date">
+    <input id="m_comp" placeholder="Competición">
+    <input id="m_local" placeholder="Equipo local">
+    <input id="m_visit" placeholder="Equipo visitante">
+  </div>
+  <span class="sp"></span>
+  <button id="b_video">🎞 Cargar vídeo</button>
+  <button id="b_import">⬆ Importar CSV / propuestas IA</button>
+  <button id="b_export" class="gold">⬇ Exportar eventos.csv</button>
+  <button id="b_config">⚙ Botonera y plantillas</button>
+  <button id="b_nuevo" title="Borra los eventos de este navegador (exporta antes)">Nuevo partido</button>
+  <button id="b_help">?</button>
+  <input type="file" id="f_video" accept="video/*" hidden>
+  <input type="file" id="f_csv" accept=".csv,text/csv" hidden>
+  <input type="file" id="f_cfg" accept=".json" hidden>
+</header>
+
+<main>
+  <div>
+    <div id="vidwrap">
+      <video id="v" preload="auto"></video>
+      <div id="drop">
+        <div style="font-size:30px">🎞</div>
+        <div><b>Arrastra aquí el vídeo del partido</b> (MP4) o pulsa «Cargar vídeo».</div>
+        <div class="help">El vídeo no sale de tu ordenador: se reproduce en local, sin subirlo a ningún sitio.</div>
+        <div id="dropvid" class="help"></div>
+      </div>
+      <div id="hud">Vídeo <b id="h_t">00:00</b> · Juego <b id="h_m">—</b> · <span id="h_rate">1×</span></div>
+      <div id="flash"></div>
+    </div>
+    <div class="ctrls">
+      <button id="c_play" title="Espacio">⏯</button>
+      <button data-seek="-10">« 10 s</button><button data-seek="-3">‹ 3 s</button>
+      <button data-seek="3">3 s ›</button><button data-seek="10">10 s »</button>
+      <button id="c_slow">− vel.</button><button id="c_fast">+ vel.</button>
+      <button id="c_k1" title="Marca dónde empieza la 1.ª parte en el vídeo">Inicio 1.ª parte</button>
+      <button id="c_k2" title="Marca dónde empieza la 2.ª parte en el vídeo">Inicio 2.ª parte</button>
+      <span class="t" id="c_time">00:00 / 00:00</span>
+    </div>
+    <div id="tl"><div id="needle"></div></div>
+    <div id="revbar">
+      <b>Modo revisión</b>
+      <span id="rev_txt"></span>
+      <button id="rev_prev">‹ Anterior (P)</button>
+      <button id="rev_next">Siguiente pendiente (N)</button>
+      <button id="rev_ok" class="gold">Aceptar (Intro)</button>
+      <button id="rev_ko">Rechazar (Supr)</button>
+      <label class="help"><input type="checkbox" id="rev_auto" checked> reproducir el clip al saltar</label>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="card">
+      <h3>Contexto del próximo evento</h3>
+      <div class="row"><label>Equipo</label>
+        <div class="seg" style="flex:1"><button id="eq_L" class="on">Local (Q)</button><button id="eq_V">Visitante (W)</button></div></div>
+      <div class="row"><label>Jugador</label><select id="sel_jug"></select></div>
+      <div class="row"><label>Signo</label>
+        <div class="seg" style="flex:1"><button id="sg_pos" class="on">+ (Z)</button><button id="sg_neg">− (X)</button><button id="sg_neu">= (C)</button></div></div>
+      <div class="row" style="justify-content:space-between"><label>Zona</label>
+        <span id="zona_txt" class="help">clic en el campo (opcional)</span>
+        <label class="help" style="min-width:0"><input type="checkbox" id="ataca_der" checked> ataca hacia →</label></div>
+      <svg id="pitch" viewBox="0 0 105 68"></svg>
+    </div>
+    <div class="card">
+      <h3>Botonera · pulsa la tecla en el momento de la acción</h3>
+      <div id="botones"></div>
+    </div>
+  </div>
+</main>
+
+<section class="bottom">
+  <div class="card">
+    <h3>Eventos</h3>
+    <div class="filters">
+      <select id="fl_fase"><option value="">Todas las fases</option></select>
+      <select id="fl_etq"><option value="">Todas las etiquetas</option></select>
+      <select id="fl_jug"><option value="">Todos los jugadores</option></select>
+      <select id="fl_sig"><option value="">+ / − / =</option><option>+</option><option>−</option><option>=</option></select>
+      <select id="fl_parte"><option value="">Ambas partes</option><option value="1">1.ª parte</option><option value="2">2.ª parte</option></select>
+      <select id="fl_est"><option value="">Todos los estados</option><option>pendiente</option><option>aceptado</option><option>corregido</option><option>rechazado</option><option>manual</option></select>
+      <button id="b_playlist">▶ Ver filtrados seguidos</button>
+      <span class="help" id="fl_n"></span>
+    </div>
+    <div id="tabla"><table><thead><tr>
+      <th>#</th><th>Min.</th><th>Eq.</th><th>Jugador</th><th>Fase</th><th>Etiqueta</th><th>±</th><th>Zona</th><th>Clip</th><th>Estado</th><th>Nota</th>
+    </tr></thead><tbody id="tbody"></tbody></table></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="card" id="editor">
+      <h3>Evento seleccionado</h3>
+      <div id="ed_empty" class="help">Selecciona un evento de la tabla o de la línea de tiempo para corregirlo.</div>
+      <div id="ed_form" hidden>
+        <div class="row"><label>Etiqueta</label><select id="ed_etq"></select></div>
+        <div class="row"><label>Fase</label><input id="ed_fase"></div>
+        <div class="grid2">
+          <div class="row"><label>Equipo</label><select id="ed_eq"><option value="L">Local</option><option value="V">Visitante</option></select></div>
+          <div class="row"><label>Signo</label><select id="ed_sig"><option>+</option><option>−</option><option>=</option></select></div>
+        </div>
+        <div class="row"><label>Jugador</label><select id="ed_jug"></select></div>
+        <div class="row"><label>Clip</label>
+          <input id="ed_ini" type="number" step="0.5" style="width:80px"> →
+          <input id="ed_fin" type="number" step="0.5" style="width:80px">
+          <button id="ed_seti" title="I">I</button><button id="ed_seto" title="O">O</button></div>
+        <div class="row"><label>Confianza</label><select id="ed_conf"><option>alta</option><option>media</option><option>baja</option></select></div>
+        <div class="row"><label>Contexto</label><input id="ed_ctx" placeholder="marcador, rival, situación…"></div>
+        <textarea id="ed_desc" placeholder="Descripción de la acción (lo que ves, no lo que supones)"></textarea>
+        <div class="row" style="justify-content:space-between">
+          <span class="help" id="ed_info"></span>
+          <span><button id="ed_play">▶ Clip</button> <button id="ed_del">Borrar</button></span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Revisión de propuestas IA</h3>
+      <div id="metricas"></div>
+      <div class="help" style="margin-top:6px" id="met_txt"></div>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlg_cfg">
+  <h3 style="margin-top:0;color:var(--gold)">Botonera y plantillas</h3>
+  <p class="help">Una acción por línea: <code>tecla;fase;ETIQUETA</code>. Sácalas de la ficha de requerimientos del club (comportamientos observables por puesto). Teclas reservadas: Q W Z X C N P I O, espacio, flechas, Intro y Supr.</p>
+  <textarea id="cfg_bot"></textarea>
+  <div class="grid2" style="margin-top:8px">
+    <div><div class="help">Plantilla local: <code>dorsal nombre</code> por línea</div><textarea id="cfg_pl" style="height:120px"></textarea></div>
+    <div><div class="help">Plantilla visitante</div><textarea id="cfg_pv" style="height:120px"></textarea></div>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <label style="min-width:auto">Segundos antes</label><input id="cfg_pre" type="number" min="0" step="1" style="max-width:70px">
+    <label style="min-width:auto">después</label><input id="cfg_post" type="number" min="0" step="1" style="max-width:70px">
+    <span style="flex:1"></span>
+    <button id="cfg_exp">Guardar configuración (.json)</button>
+    <button id="cfg_imp">Cargar configuración</button>
+  </div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px">
+    <button id="cfg_reset">Restaurar botonera por defecto</button>
+    <button id="cfg_cancel">Cancelar</button>
+    <button id="cfg_ok" class="gold">Aplicar</button>
+  </div>
+</dialog>
+
+<dialog id="dlg_help">
+  <h3 style="margin-top:0;color:var(--gold)">Cómo se usa</h3>
+  <ol class="help" style="line-height:1.7">
+    <li>Rellena el partido y carga el vídeo. Marca <b>Inicio 1.ª parte</b> y <b>Inicio 2.ª parte</b> para que el minuto de juego salga bien.</li>
+    <li>Elige equipo (<kbd>Q</kbd>/<kbd>W</kbd>), jugador y signo (<kbd>Z</kbd> + · <kbd>X</kbd> − · <kbd>C</kbd> =). Opcional: clic en el campo para la zona.</li>
+    <li>Mientras ves el partido, pulsa la tecla de la acción. Se crea un evento con su clip (segundos antes y después configurables).</li>
+    <li>Corrige en el panel «Evento seleccionado». <kbd>I</kbd>/<kbd>O</kbd> fijan inicio y fin del clip en la posición actual.</li>
+    <li><b>Propuestas IA</b>: importa un CSV con <code>origen=ia</code>. <kbd>N</kbd> salta a la siguiente pendiente, <kbd>Intro</kbd> acepta, <kbd>Supr</kbd> rechaza. Si cambias algo antes de aceptar, queda como <i>corregido</i>.</li>
+    <li>Exporta <code>eventos.csv</code> y pásalo al agente (informe) y a <code>EXPORTAR_CLIPS.ps1</code> (clips y videoinforme).</li>
+  </ol>
+  <p class="help">Reproducción: <kbd>Espacio</kbd> play/pausa · <kbd>←</kbd><kbd>→</kbd> 3 s · <kbd>Mayús</kbd>+flechas 10 s · <kbd>↑</kbd><kbd>↓</kbd> velocidad · <kbd>,</kbd><kbd>.</kbd> fotograma a fotograma · <kbd>Esc</kbd> deseleccionar.</p>
+  <p class="help">Todo se guarda solo en este navegador. Exporta el CSV al terminar: es tu copia de seguridad.</p>
+  <div style="text-align:right"><button class="gold" onclick="this.closest('dialog').close()">Entendido</button></div>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const STORE = "codificador_scouting_v1";
+const DEFAULT_BOTONES = `1;Construcción;SALIDA CORTA
+2;Construcción;CONDUCE PARA FIJAR
+3;Construcción;PÉRDIDA EN SALIDA
+4;Creación;RECEPCIÓN ENTRELÍNEAS
+5;Creación;PASE QUE SUPERA LÍNEA
+6;Creación;CENTRO
+7;Finalización;REMATE
+8;Finalización;DESMARQUE DE RUPTURA
+A;Defensa;BUENAS TEMPORIZACIONES 1X1
+S;Defensa;NO TEMPORIZA – SUPERADO
+D;Defensa;BUENOS CIERRES
+F;Defensa;DUELO AÉREO
+G;Transición defensiva;PRESIÓN TRAS PÉRDIDA
+H;Transición defensiva;REPLIEGUE
+K;Transición ofensiva;CONTRAATAQUE
+L;Disciplina;FALTA
+9;ABP;ABP A FAVOR
+0;ABP;ABP EN CONTRA`;
+const FASE_COL = {"Construcción":"#6fa8dc","Creación":"#8e7cc3","Finalización":"#d8b46b","Defensa":"#e0645a","Transición defensiva":"#e69138","Transición ofensiva":"#4fb477","Disciplina":"#c27ba0","ABP":"#76a5af"};
+const RESERVED = new Set(["Q","W","Z","X","C","N","P","I","O"]);
+const SIG_KEY = {"+":"pos","−":"neg","=":"neu"};
+
+let S = {
+  meta:{partido:"",fecha:"",competicion:"",local:"",visitante:"",k1:null,k2:null},
+  cfg:{botones:DEFAULT_BOTONES, pl:"", pv:"", pre:5, post:5},
+  ev:[], nextId:1
+};
+let sel = {equipo:"L", jug:"", signo:"+", zona:"", x:null, y:null};
+let selId = null, lastDeleted = null, playlist = null, clipStop = null;
+const v = $("#v");
+
+/* ---------- persistencia (solo este navegador) ---------- */
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE);
+    if(raw){ const o = JSON.parse(raw); S = Object.assign(S, o); S.meta = Object.assign({}, S.meta, o.meta); S.cfg = Object.assign({}, S.cfg, o.cfg); }
+  }catch(e){}
+}
+
+/* ---------- utilidades ---------- */
+const pad = n => String(n).padStart(2,"0");
+function fmt(t){ if(t==null||isNaN(t)) return "--:--"; t=Math.max(0,t); const m=Math.floor(t/60), s=Math.floor(t%60); return pad(m)+":"+pad(s); }
+function minutoJuego(t){
+  const {k1,k2} = S.meta;
+  if(k1==null) return {txt:fmt(t), parte: ""};
+  if(k2!=null && t>=k2) { const s=(t-k2)+45*60; return {txt:fmt(s), parte:"2"}; }
+  if(t<k1) return {txt:"pre", parte:"1"};
+  return {txt:fmt(t-k1), parte:"1"};
+}
+function toast(msg){ const el=$("#toast"); el.textContent=msg; el.style.opacity=1; clearTimeout(toast._t); toast._t=setTimeout(()=>el.style.opacity=0,1600); }
+function flash(msg){ const el=$("#flash"); el.textContent=msg; el.style.opacity=1; clearTimeout(flash._t); flash._t=setTimeout(()=>el.style.opacity=0,900); }
+function esc(s){ return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function normSigno(s){ s=String(s??"").trim(); if(s==="-"||s==="−"||/^neg/i.test(s)) return "−"; if(s==="="||/^neu/i.test(s)||s==="0") return "="; if(s==="+"||/^pos/i.test(s)) return "+"; return s?"=":"+"; }
+
+function botones(){
+  return S.cfg.botones.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const p=l.split(";"); return {tecla:(p[0]||"").trim().toUpperCase(), fase:(p[1]||"").trim(), etiqueta:(p.slice(2).join(";")||"").trim()};
+  }).filter(b=>b.etiqueta);
+}
+function plantilla(eq){
+  const txt = eq==="L"?S.cfg.pl:S.cfg.pv;
+  return txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const m=l.match(/^(\d+)\s*[-.;,]?\s*(.*)$/); return m?{dorsal:m[1],nombre:m[2]||("Dorsal "+m[1])}:{dorsal:"",nombre:l};
+  });
+}
+function colorFase(f){ return FASE_COL[f] || "#9fb2d0"; }
+function nombreEquipo(e){ return e==="L"?(S.meta.local||"Local"):(S.meta.visitante||"Visitante"); }
+
+/* ---------- campo y zonas ---------- */
+function drawPitch(){
+  const g = $("#pitch");
+  const L = "stroke:#cfd8e6;stroke-width:.4;fill:none;opacity:.7";
+  let h = `<rect x="0" y="0" width="105" height="68" fill="#1f4d36" rx="1"/>`;
+  for(let i=0;i<6;i++) h+=`<rect x="${i*17.5}" y="0" width="17.5" height="68" fill="${i%2?'#225a3e':'#1f4d36'}"/>`;
+  h+=`<rect x="0.5" y="0.5" width="104" height="67" style="${L}"/><line x1="52.5" y1="0.5" x2="52.5" y2="67.5" style="${L}"/>
+  <circle cx="52.5" cy="34" r="9.15" style="${L}"/><rect x="0.5" y="13.85" width="16.5" height="40.3" style="${L}"/>
+  <rect x="88" y="13.85" width="16.5" height="40.3" style="${L}"/><rect x="0.5" y="24.85" width="5.5" height="18.3" style="${L}"/>
+  <rect x="99" y="24.85" width="5.5" height="18.3" style="${L}"/>
+  <line x1="35" y1="0" x2="35" y2="68" stroke="#fff" stroke-dasharray="1 1.5" stroke-width=".25" opacity=".45"/>
+  <line x1="70" y1="0" x2="70" y2="68" stroke="#fff" stroke-dasharray="1 1.5" stroke-width=".25" opacity=".45"/>
+  <line x1="0" y1="22.67" x2="105" y2="22.67" stroke="#fff" stroke-dasharray="1 1.5" stroke-width=".25" opacity=".45"/>
+  <line x1="0" y1="45.33" x2="105" y2="45.33" stroke="#fff" stroke-dasharray="1 1.5" stroke-width=".25" opacity=".45"/>`;
+  const derecha = $("#ataca_der").checked;
+  h+=`<text x="${derecha?96:9}" y="66" font-size="3.2" fill="#d8b46b" text-anchor="middle">${derecha?"ataca →":"← ataca"}</text>`;
+  if(sel.x!=null) h+=`<circle cx="${sel.x}" cy="${sel.y}" r="2" fill="#d8b46b" stroke="#111b2e" stroke-width=".6"/>`;
+  g.innerHTML = h;
+}
+function zonaDe(x,y){
+  const derecha = $("#ataca_der").checked;
+  const xa = derecha ? x : 105-x;       // x en sentido de ataque
+  const ya = derecha ? y : 68-y;        // carril visto desde el atacante
+  const tercio = xa<35?"def":(xa<70?"med":"ata");
+  const carril = ya<22.67?"izq":(ya<45.33?"cen":"der");
+  return tercio+"-"+carril;
+}
+$("#pitch").addEventListener("click", e=>{
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX-r.left)/r.width*105, y=(e.clientY-r.top)/r.height*68;
+  if(sel.x!=null && Math.hypot(sel.x-x, sel.y-y)<3){ sel.x=sel.y=null; sel.zona=""; }
+  else { sel.x=+x.toFixed(1); sel.y=+y.toFixed(1); sel.zona=zonaDe(x,y); }
+  $("#zona_txt").textContent = sel.zona || "clic en el campo (opcional)";
+  if(selId!=null){ const ev=getEv(selId); if(ev){ ev.x=sel.x; ev.y=sel.y; ev.zona=sel.zona; marcarMod(ev); save(); renderTabla(); } }
+  drawPitch();
+});
+$("#ataca_der").addEventListener("change", ()=>{ if(sel.x!=null) sel.zona=zonaDe(sel.x,sel.y); $("#zona_txt").textContent=sel.zona||"clic en el campo (opcional)"; drawPitch(); });
+
+/* ---------- botonera y selectores ---------- */
+function renderBotonera(){
+  const box=$("#botones"); box.innerHTML="";
+  let fase=null;
+  botones().forEach(b=>{
+    if(b.fase!==fase){ fase=b.fase; const d=document.createElement("div"); d.className="fasehd"; d.textContent=fase||"Sin fase"; d.style.color=colorFase(fase); box.appendChild(d); }
+    const bt=document.createElement("button");
+    bt.innerHTML=`<kbd>${esc(b.tecla||"·")}</kbd><span>${esc(b.etiqueta)}</span>`;
+    bt.style.borderLeft=`3px solid ${colorFase(b.fase)}`;
+    bt.onclick=()=>crearEvento(b);
+    box.appendChild(bt);
+  });
+  // selector de etiqueta en el editor
+  const es=$("#ed_etq"); es.innerHTML = botones().map(b=>`<option value="${esc(b.etiqueta)}" data-fase="${esc(b.fase)}">${esc(b.etiqueta)}</option>`).join("");
+}
+function renderJugadores(){
+  const opts = eq => `<option value="">— sin jugador —</option>` + plantilla(eq).map(p=>`<option value="${esc(p.dorsal)}|${esc(p.nombre)}">${esc(p.dorsal)} · ${esc(p.nombre)}</option>`).join("");
+  const s=$("#sel_jug"); const prev=s.value; s.innerHTML=opts(sel.equipo); s.value=prev; if(s.value!==prev) s.value="";
+  sel.jug = s.value;
+}
+$("#sel_jug").addEventListener("change", e=>{ sel.jug=e.target.value; e.target.blur(); });
+function setEquipo(e){ sel.equipo=e; $("#eq_L").classList.toggle("on",e==="L"); $("#eq_V").classList.toggle("on",e==="V"); renderJugadores(); }
+function setSigno(s){ sel.signo=s; ["pos","neg","neu"].forEach(k=>$("#sg_"+k).classList.toggle("on", SIG_KEY[s]===k)); }
+$("#eq_L").onclick=()=>setEquipo("L"); $("#eq_V").onclick=()=>setEquipo("V");
+$("#sg_pos").onclick=()=>setSigno("+"); $("#sg_neg").onclick=()=>setSigno("−"); $("#sg_neu").onclick=()=>setSigno("=");
+
+/* ---------- eventos ---------- */
+function getEv(id){ return S.ev.find(e=>e.id===id); }
+function crearEvento(b){
+  if(!v.src){ toast("Carga primero el vídeo"); return; }
+  const t=v.currentTime;
+  const [dorsal,nombre] = sel.jug ? sel.jug.split("|") : ["",""];
+  const ev = {id:S.nextId++, equipo:sel.equipo, dorsal, jugador:nombre, fase:b.fase, etiqueta:b.etiqueta, signo:sel.signo,
+    zona:sel.zona, x:sel.x, y:sel.y, tc_evento:+t.toFixed(2), tc_inicio:+Math.max(0,t-S.cfg.pre).toFixed(2),
+    tc_fin:+Math.min(v.duration||t+S.cfg.post, t+S.cfg.post).toFixed(2), contexto:"", descripcion:"", confianza:"alta",
+    origen:"marca_usuario", estado:"manual", etiqueta_ia:""};
+  S.ev.push(ev); S.ev.sort((a,b)=>a.tc_evento-b.tc_evento);
+  flash(`${b.etiqueta} ${ev.signo}`);
+  // la zona es por acción: se limpia tras usarla
+  sel.x=sel.y=null; sel.zona=""; $("#zona_txt").textContent="clic en el campo (opcional)"; drawPitch();
+  save(); renderAll();
+}
+function marcarMod(ev){ if(ev.origen==="ia" && ev.estado==="pendiente") ev._mod=true; if(ev.origen==="ia" && ev.estado==="aceptado") ev.estado="corregido"; }
+
+function filtrados(){
+  const f={fase:$("#fl_fase").value, etq:$("#fl_etq").value, jug:$("#fl_jug").value, sig:$("#fl_sig").value, parte:$("#fl_parte").value, est:$("#fl_est").value};
+  return S.ev.filter(e=>(!f.fase||e.fase===f.fase)&&(!f.etq||e.etiqueta===f.etq)&&(!f.jug||(e.equipo+"|"+e.dorsal+"|"+e.jugador)===f.jug)
+    &&(!f.sig||e.signo===f.sig)&&(!f.parte||minutoJuego(e.tc_evento).parte===f.parte)&&(!f.est||e.estado===f.est));
+}
+function renderFiltros(){
+  const keep = id=>$(id).value;
+  const fill=(id,first,vals)=>{ const cur=keep(id); $(id).innerHTML=`<option value="">${first}</option>`+vals.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(""); $(id).value=cur; };
+  const uniq = a=>[...new Map(a.map(x=>[x[0],x])).values()];
+  fill("#fl_fase","Todas las fases", uniq(S.ev.map(e=>[e.fase,e.fase])).filter(x=>x[0]));
+  fill("#fl_etq","Todas las etiquetas", uniq(S.ev.map(e=>[e.etiqueta,e.etiqueta])).filter(x=>x[0]).sort());
+  fill("#fl_jug","Todos los jugadores", uniq(S.ev.filter(e=>e.jugador||e.dorsal).map(e=>[e.equipo+"|"+e.dorsal+"|"+e.jugador, (e.dorsal?e.dorsal+" · ":"")+e.jugador+" ("+e.equipo+")"])));
+}
+function renderTabla(){
+  const rows = filtrados();
+  $("#fl_n").textContent = `${rows.length} de ${S.ev.length}`;
+  $("#tbody").innerHTML = rows.map(e=>{
+    const sg = e.signo==="+"?"s-pos":(e.signo==="−"?"s-neg":"s-neu");
+    return `<tr data-id="${e.id}" class="${e.id===selId?"sel":""}">
+      <td>${e.id}</td><td>${minutoJuego(e.tc_evento).txt}</td><td>${e.equipo}</td>
+      <td>${esc((e.dorsal?e.dorsal+" ":"")+(e.jugador||""))}</td>
+      <td><span style="color:${colorFase(e.fase)}">●</span> ${esc(e.fase)}</td><td>${esc(e.etiqueta)}</td>
+      <td class="${sg}"><b>${esc(e.signo)}</b></td><td>${esc(e.zona)}</td>
+      <td>${fmt(e.tc_inicio)}–${fmt(e.tc_fin)}</td>
+      <td><span class="pill e-${e.estado}">${e.estado}${e.origen==="ia"&&e.confianza?" · "+e.confianza:""}</span></td>
+      <td class="desc">${esc(e.descripcion)}</td></tr>`;
+  }).join("");
+}
+$("#tbody").addEventListener("click", e=>{ const tr=e.target.closest("tr"); if(tr) seleccionar(+tr.dataset.id, true); });
+
+function renderTimeline(){
+  const tl=$("#tl"); const D=v.duration||Math.max(60,...S.ev.map(e=>e.tc_fin||0));
+  tl.querySelectorAll(".mk,.half,.clip").forEach(n=>n.remove());
+  const frag=document.createDocumentFragment();
+  [S.meta.k1,S.meta.k2].forEach(k=>{ if(k!=null){ const d=document.createElement("div"); d.className="half"; d.style.left=(k/D*100)+"%"; frag.appendChild(d);} });
+  const vis = new Set(filtrados().map(e=>e.id));
+  S.ev.forEach(e=>{
+    if(!vis.has(e.id)) return;
+    const m=document.createElement("div");
+    m.className="mk"+(e.id===selId?" sel":"")+(e.estado==="pendiente"?" pend":"")+(e.estado==="rechazado"?" rej":"");
+    m.style.left=(e.tc_evento/D*100)+"%"; m.style.background=colorFase(e.fase);
+    m.title=`${minutoJuego(e.tc_evento).txt} ${e.etiqueta} ${e.signo}`; m.dataset.id=e.id;
+    frag.appendChild(m);
+    if(e.id===selId){ const c=document.createElement("div"); c.className="clip"; c.style.left=(e.tc_inicio/D*100)+"%"; c.style.width=((e.tc_fin-e.tc_inicio)/D*100)+"%"; frag.appendChild(c); }
+  });
+  tl.appendChild(frag);
+}
+$("#tl").addEventListener("click", e=>{
+  const mk=e.target.closest(".mk"); if(mk){ seleccionar(+mk.dataset.id,true); return; }
+  if(!v.duration) return; const r=e.currentTarget.getBoundingClientRect(); v.currentTime=(e.clientX-r.left)/r.width*v.duration;
+});
+
+function renderMetricas(){
+  const ia=S.ev.filter(e=>e.origen==="ia");
+  const c=k=>ia.filter(e=>e.estado===k).length;
+  const acc=c("aceptado"), cor=c("corregido"), rej=c("rechazado"), pen=c("pendiente"), man=S.ev.filter(e=>e.origen!=="ia").length;
+  const rev=acc+cor+rej, pct=n=>rev?Math.round(n/rev*100)+"%":"—";
+  $("#metricas").innerHTML=[["Propuestas IA",ia.length],["Pendientes",pen],["Añadidos a mano",man],["Aceptadas",pct(acc)],["Corregidas",pct(cor)],["Rechazadas",pct(rej)]]
+    .map(([t,n])=>`<div><b>${n}</b><span>${t}</span></div>`).join("");
+  $("#met_txt").textContent = ia.length ? `Sobre ${rev} propuestas revisadas. Los eventos añadidos a mano son lo que la IA no vio.` : "Importa un CSV con origen=ia para medir cuánto acierta la IA.";
+  $("#revbar").classList.toggle("on", ia.length>0);
+  $("#rev_txt").textContent = `${pen} pendientes de ${ia.length}`;
+}
+function renderAll(){ renderFiltros(); renderTabla(); renderTimeline(); renderMetricas(); renderEditor(); }
+
+/* ---------- selección y editor ---------- */
+function seleccionar(id, seek){
+  selId=id; const e=getEv(id);
+  if(e && seek && v.src){ reproducirClip(e, $("#rev_auto").checked && e.estado==="pendiente"); }
+  renderTabla(); renderTimeline(); renderEditor();
+  const tr=document.querySelector(`#tbody tr[data-id="${id}"]`); if(tr) tr.scrollIntoView({block:"nearest"});
+}
+function renderEditor(){
+  const e = selId!=null ? getEv(selId) : null;
+  $("#ed_empty").hidden=!!e; $("#ed_form").hidden=!e; if(!e) return;
+  const es=$("#ed_etq");
+  if(![...es.options].some(o=>o.value===e.etiqueta)){ const o=document.createElement("option"); o.value=o.textContent=e.etiqueta; es.appendChild(o); }
+  es.value=e.etiqueta; $("#ed_fase").value=e.fase; $("#ed_eq").value=e.equipo; $("#ed_sig").value=e.signo;
+  const ej=$("#ed_jug"); ej.innerHTML=`<option value="|">— sin jugador —</option>`+plantilla(e.equipo).map(p=>`<option value="${esc(p.dorsal)}|${esc(p.nombre)}">${esc(p.dorsal)} · ${esc(p.nombre)}</option>`).join("");
+  const val=(e.dorsal||"")+"|"+(e.jugador||"");
+  if(![...ej.options].some(o=>o.value===val)){ const o=document.createElement("option"); o.value=val; o.textContent=(e.dorsal?e.dorsal+" · ":"")+(e.jugador||""); ej.appendChild(o); }
+  ej.value=val;
+  $("#ed_ini").value=e.tc_inicio; $("#ed_fin").value=e.tc_fin; $("#ed_conf").value=e.confianza||"alta";
+  $("#ed_ctx").value=e.contexto||""; $("#ed_desc").value=e.descripcion||"";
+  $("#ed_info").textContent = `#${e.id} · ${e.origen==="ia"?"propuesta IA":"marca manual"} · ${e.estado}` + (e.etiqueta_ia && e.etiqueta_ia!==e.etiqueta ? ` · IA dijo: ${e.etiqueta_ia}` : "");
+  if(e.x!=null){ sel.x=e.x; sel.y=e.y; sel.zona=e.zona; drawPitch(); $("#zona_txt").textContent=e.zona; }
+}
+function bindEd(id, fn){ $(id).addEventListener("change", ev=>{ const e=getEv(selId); if(!e) return; fn(e, ev.target.value); marcarMod(e); save(); renderAll(); }); }
+bindEd("#ed_etq",(e,v2)=>{ e.etiqueta=v2; const o=$("#ed_etq").selectedOptions[0]; if(o&&o.dataset.fase) e.fase=o.dataset.fase; });
+bindEd("#ed_fase",(e,v2)=>e.fase=v2.trim());
+bindEd("#ed_eq",(e,v2)=>e.equipo=v2);
+bindEd("#ed_sig",(e,v2)=>e.signo=v2);
+bindEd("#ed_jug",(e,v2)=>{ const [d,n]=v2.split("|"); e.dorsal=d; e.jugador=n; });
+bindEd("#ed_ini",(e,v2)=>{ e.tc_inicio=Math.max(0,+v2||0); if(e.tc_fin<=e.tc_inicio) e.tc_fin=e.tc_inicio+1; });
+bindEd("#ed_fin",(e,v2)=>{ e.tc_fin=Math.max(e.tc_inicio+0.5,+v2||0); });
+bindEd("#ed_conf",(e,v2)=>e.confianza=v2);
+bindEd("#ed_ctx",(e,v2)=>e.contexto=v2);
+bindEd("#ed_desc",(e,v2)=>e.descripcion=v2);
+function setIO(which){ const e=getEv(selId); if(!e||!v.src) return; const t=+v.currentTime.toFixed(2);
+  if(which==="i"){ e.tc_inicio=t; if(e.tc_fin<=t) e.tc_fin=t+S.cfg.post; } else { e.tc_fin=Math.max(t,e.tc_inicio+0.5); }
+  marcarMod(e); save(); renderAll(); flash(which==="i"?"Inicio de clip":"Fin de clip"); }
+$("#ed_seti").onclick=()=>setIO("i"); $("#ed_seto").onclick=()=>setIO("o");
+$("#ed_play").onclick=()=>{ const e=getEv(selId); if(e) reproducirClip(e,true); };
+$("#ed_del").onclick=()=>borrarSel();
+function borrarSel(){
+  const e=getEv(selId); if(!e) return;
+  if(e.origen==="ia"){ e.estado="rechazado"; toast("Propuesta rechazada"); siguientePendiente(); }
+  else { lastDeleted=e; S.ev=S.ev.filter(x=>x.id!==e.id); selId=null; toast("Evento borrado · Ctrl+Z para deshacer"); }
+  save(); renderAll();
+}
+function aceptarSel(){
+  const e=getEv(selId); if(!e||e.origen!=="ia") return;
+  e.estado = e._mod || e.etiqueta!==e.etiqueta_ia ? "corregido" : "aceptado"; delete e._mod;
+  toast(e.estado==="corregido"?"Corregida y validada":"Aceptada"); save(); siguientePendiente(); renderAll();
+}
+function siguientePendiente(dir=1){
+  const pend = S.ev.filter(e=>e.origen==="ia"&&e.estado==="pendiente");
+  if(!pend.length){ toast("No quedan propuestas pendientes"); return; }
+  const cur = selId!=null&&getEv(selId)? getEv(selId).tc_evento : (dir>0?-1:Infinity);
+  let n = dir>0 ? pend.find(e=>e.tc_evento>cur) : [...pend].reverse().find(e=>e.tc_evento<cur);
+  if(!n) n = dir>0?pend[0]:pend[pend.length-1];
+  seleccionar(n.id,true);
+}
+$("#rev_next").onclick=()=>siguientePendiente(1); $("#rev_prev").onclick=()=>siguientePendiente(-1);
+$("#rev_ok").onclick=aceptarSel; $("#rev_ko").onclick=borrarSel;
+
+/* ---------- reproducción de clips y playlist ---------- */
+function reproducirClip(e, play){ playlist=null; v.currentTime=e.tc_inicio; clipStop=play?e.tc_fin:null; if(play) v.play(); }
+$("#b_playlist").onclick=()=>{
+  const lst=filtrados().filter(e=>e.estado!=="rechazado"); if(!lst.length||!v.src){ toast("Nada que reproducir"); return; }
+  playlist={lst, i:0}; const e=lst[0]; selId=e.id; v.currentTime=e.tc_inicio; clipStop=e.tc_fin; v.play(); renderAll();
+  toast(`Reproduciendo ${lst.length} clips`);
+};
+v.addEventListener("timeupdate", ()=>{
+  const t=v.currentTime, D=v.duration||1;
+  $("#needle").style.left=(t/D*100)+"%";
+  $("#h_t").textContent=fmt(t); $("#h_m").textContent=minutoJuego(t).txt; $("#c_time").textContent=fmt(t)+" / "+fmt(v.duration);
+  if(clipStop!=null && t>=clipStop){
+    if(playlist && playlist.i<playlist.lst.length-1){ playlist.i++; const e=playlist.lst[playlist.i]; selId=e.id; v.currentTime=e.tc_inicio; clipStop=e.tc_fin; renderTabla(); renderTimeline(); renderEditor(); }
+    else { v.pause(); clipStop=null; playlist=null; }
+  }
+});
+v.addEventListener("loadedmetadata", ()=>{ $("#drop").classList.add("hide"); renderTimeline(); $("#c_time").textContent="00:00 / "+fmt(v.duration); });
+v.addEventListener("ratechange", ()=>$("#h_rate").textContent=v.playbackRate+"×");
+
+/* ---------- carga de vídeo ---------- */
+function cargarVideo(file){
+  if(!file) return; if(v.src) URL.revokeObjectURL(v.src);
+  v.src=URL.createObjectURL(file); S.meta.video=file.name; save();
+  toast("Vídeo cargado: "+file.name);
+}
+$("#b_video").onclick=()=>$("#f_video").click();
+$("#f_video").onchange=e=>cargarVideo(e.target.files[0]);
+["dragover","drop"].forEach(t=>document.addEventListener(t, e=>{ e.preventDefault();
+  if(t==="drop"){ const f=[...e.dataTransfer.files]; const vid=f.find(x=>/^video\//.test(x.type)||/\.(mp4|mov|mkv|webm|m4v)$/i.test(x.name)); const csv=f.find(x=>/\.csv$/i.test(x.name));
+    if(vid) cargarVideo(vid); if(csv) leerCSV(csv); } }));
+
+/* ---------- controles ---------- */
+$("#c_play").onclick=()=>v.paused?v.play():v.pause();
+document.querySelectorAll("[data-seek]").forEach(b=>b.onclick=()=>{ clipStop=null; playlist=null; v.currentTime=Math.max(0,v.currentTime+(+b.dataset.seek)); });
+const RATES=[0.25,0.5,0.75,1,1.25,1.5,2,3,4];
+function rate(d){ const i=RATES.indexOf(v.playbackRate); v.playbackRate=RATES[Math.min(RATES.length-1,Math.max(0,(i<0?3:i)+d))]; }
+$("#c_slow").onclick=()=>rate(-1); $("#c_fast").onclick=()=>rate(1);
+$("#c_k1").onclick=()=>{ if(!v.src) return; S.meta.k1=+v.currentTime.toFixed(2); save(); renderAll(); toast("Inicio 1.ª parte en "+fmt(S.meta.k1)); };
+$("#c_k2").onclick=()=>{ if(!v.src) return; S.meta.k2=+v.currentTime.toFixed(2); save(); renderAll(); toast("Inicio 2.ª parte en "+fmt(S.meta.k2)); };
+
+/* ---------- metadatos ---------- */
+const META={m_partido:"partido",m_fecha:"fecha",m_comp:"competicion",m_local:"local",m_visit:"visitante"};
+Object.entries(META).forEach(([id,k])=>{ $("#"+id).addEventListener("input", e=>{ S.meta[k]=e.target.value; save(); }); });
+["#fl_fase","#fl_etq","#fl_jug","#fl_sig","#fl_parte","#fl_est"].forEach(id=>$(id).addEventListener("change", ()=>{ renderTabla(); renderTimeline(); }));
+
+/* ---------- teclado ---------- */
+document.addEventListener("keydown", e=>{
+  const tag=(e.target.tagName||"").toLowerCase();
+  if(["input","textarea","select"].includes(tag) || e.target.isContentEditable){ if(e.key==="Escape") e.target.blur(); return; }
+  if(document.querySelector("dialog[open]")) return;
+  if(e.ctrlKey||e.metaKey){ if(e.key.toLowerCase()==="z" && lastDeleted){ S.ev.push(lastDeleted); S.ev.sort((a,b)=>a.tc_evento-b.tc_evento); lastDeleted=null; save(); renderAll(); toast("Deshecho"); e.preventDefault(); } return; }
+  const k=e.key, K=k.length===1?k.toUpperCase():k;
+  const seek=s=>{ clipStop=null; playlist=null; v.currentTime=Math.max(0,v.currentTime+s); };
+  switch(K){
+    case " ": e.preventDefault(); v.paused?v.play():v.pause(); return;
+    case "ArrowLeft": e.preventDefault(); seek(e.shiftKey?-10:-3); return;
+    case "ArrowRight": e.preventDefault(); seek(e.shiftKey?10:3); return;
+    case "ArrowUp": e.preventDefault(); rate(1); return;
+    case "ArrowDown": e.preventDefault(); rate(-1); return;
+    case ",": v.pause(); v.currentTime=Math.max(0,v.currentTime-1/25); return;
+    case ".": v.pause(); v.currentTime+=1/25; return;
+    case "Escape": selId=null; renderAll(); return;
+    case "Enter": e.preventDefault(); aceptarSel(); return;
+    case "Delete": case "Backspace": e.preventDefault(); borrarSel(); return;
+    case "Q": setEquipo("L"); return;
+    case "W": setEquipo("V"); return;
+    case "Z": setSigno("+"); return;
+    case "X": setSigno("−"); return;
+    case "C": setSigno("="); return;
+    case "N": siguientePendiente(1); return;
+    case "P": siguientePendiente(-1); return;
+    case "I": setIO("i"); return;
+    case "O": setIO("o"); return;
+  }
+  const b=botones().find(b=>b.tecla===K);
+  if(b){ e.preventDefault(); crearEvento(b); }
+});
+
+/* ---------- CSV ---------- */
+const COLS=["id","partido","fecha","competicion","minuto_juego","tc_inicio","tc_fin","jugador","dorsal","fase","etiqueta","signo","zona","contexto","descripcion","confianza","origen","equipo","tc_evento","estado","x","y","etiqueta_ia"];
+function csvCell(v2){ const s=String(v2??""); return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+function exportarCSV(){
+  if(!S.ev.length){ toast("No hay eventos"); return; }
+  const m=S.meta;
+  const lines=[COLS.join(";")].concat(S.ev.map(e=>{
+    const r={...e, partido:m.partido, fecha:m.fecha, competicion:m.competicion, minuto_juego:minutoJuego(e.tc_evento).txt,
+      equipo: e.equipo==="L"?(m.local||"Local"):(m.visitante||"Visitante"), signo: e.signo==="−"?"-":e.signo,
+      x:e.x??"", y:e.y??""};
+    return COLS.map(c=>csvCell(r[c])).join(";");
+  }));
+  const blob=new Blob(["﻿"+lines.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  const base=(m.partido||"partido").replace(/[^\wáéíóúñü\- ]+/gi,"").trim().replace(/\s+/g,"_");
+  a.download=`eventos_${base||"partido"}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast(`Exportados ${S.ev.length} eventos`);
+}
+$("#b_export").onclick=exportarCSV;
+
+function parseCSV(txt){
+  txt=txt.replace(/^﻿/,"");
+  const first=txt.split(/\r?\n/,1)[0]; const sep=(first.split(";").length>=first.split(",").length)?";":",";
+  const rows=[]; let row=[], cur="", q=false;
+  for(let i=0;i<txt.length;i++){
+    const c=txt[i];
+    if(q){ if(c==='"'){ if(txt[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c==='"') q=true;
+    else if(c===sep){ row.push(cur); cur=""; }
+    else if(c==="\n"||c==="\r"){ if(c==="\r"&&txt[i+1]==="\n") i++; row.push(cur); rows.push(row); row=[]; cur=""; }
+    else cur+=c;
+  }
+  if(cur!==""||row.length){ row.push(cur); rows.push(row); }
+  const head=rows.shift().map(h=>h.trim().toLowerCase());
+  return rows.filter(r=>r.some(x=>x.trim()!=="")).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]??"").trim()])));
+}
+function aSeg(s){ s=String(s??"").trim().replace(",","."); if(!s) return NaN; if(s.includes(":")){ const p=s.split(":").map(Number); return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]; } return +s; }
+function leerCSV(file){
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let rows; try{ rows=parseCSV(rd.result); }catch(err){ toast("CSV no válido"); return; }
+    let nIA=0, n=0;
+    rows.forEach(r=>{
+      let tev=aSeg(r.tc_evento), ti=aSeg(r.tc_inicio), tf=aSeg(r.tc_fin);
+      if(isNaN(tev)) tev = !isNaN(ti)&&!isNaN(tf) ? (ti+tf)/2 : NaN;
+      if(isNaN(tev)) return;
+      if(isNaN(ti)) ti=Math.max(0,tev-S.cfg.pre); if(isNaN(tf)) tf=tev+S.cfg.post;
+      const orig=(r.origen||"").toLowerCase();
+      const esIA = ["ia","barrido","ia_propuesta","auto"].includes(orig);
+      const eqTxt=r.equipo||""; let equipo="L";
+      if(/^v/i.test(eqTxt) || (S.meta.visitante && eqTxt===S.meta.visitante)) equipo="V";
+      const estado = r.estado || (esIA?"pendiente":"manual");
+      S.ev.push({id:S.nextId++, equipo, dorsal:r.dorsal||"", jugador:r.jugador||"", fase:r.fase||"", etiqueta:r.etiqueta||"(sin etiqueta)",
+        signo:normSigno(r.signo), zona:r.zona||"", x:r.x!==""&&r.x!=null?+r.x:null, y:r.y!==""&&r.y!=null?+r.y:null,
+        tc_evento:+tev.toFixed(2), tc_inicio:+ti.toFixed(2), tc_fin:+tf.toFixed(2), contexto:r.contexto||"", descripcion:r.descripcion||"",
+        confianza:r.confianza||(esIA?"media":"alta"), origen:esIA?"ia":(orig||"marca_usuario"), estado, etiqueta_ia: r.etiqueta_ia || (esIA?(r.etiqueta||""):"")});
+      n++; if(esIA) nIA++;
+      if(!S.meta.partido && r.partido){ S.meta.partido=r.partido; S.meta.fecha=r.fecha||""; S.meta.competicion=r.competicion||""; }
+    });
+    S.ev.sort((a,b)=>a.tc_evento-b.tc_evento); save(); pintaMeta(); renderAll();
+    toast(`Importados ${n} eventos${nIA?` (${nIA} propuestas IA para revisar)`:""}`);
+  };
+  rd.readAsText(file,"utf-8");
+}
+$("#b_import").onclick=()=>$("#f_csv").click();
+$("#f_csv").onchange=e=>{ if(e.target.files[0]) leerCSV(e.target.files[0]); e.target.value=""; };
+
+/* ---------- configuración ---------- */
+const dlg=$("#dlg_cfg");
+$("#b_config").onclick=()=>{ $("#cfg_bot").value=S.cfg.botones; $("#cfg_pl").value=S.cfg.pl; $("#cfg_pv").value=S.cfg.pv; $("#cfg_pre").value=S.cfg.pre; $("#cfg_post").value=S.cfg.post; dlg.showModal(); };
+$("#cfg_cancel").onclick=()=>dlg.close();
+$("#cfg_reset").onclick=()=>{ $("#cfg_bot").value=DEFAULT_BOTONES; };
+$("#cfg_ok").onclick=()=>{
+  const lines=$("#cfg_bot").value.split(/\r?\n/).filter(l=>l.trim());
+  const teclas=lines.map(l=>(l.split(";")[0]||"").trim().toUpperCase()).filter(Boolean);
+  const res=teclas.filter(t=>RESERVED.has(t)); const dup=teclas.filter((t,i)=>teclas.indexOf(t)!==i);
+  if(res.length){ toast("Teclas reservadas: "+[...new Set(res)].join(" ")); return; }
+  if(dup.length){ toast("Teclas repetidas: "+[...new Set(dup)].join(" ")); return; }
+  S.cfg.botones=$("#cfg_bot").value; S.cfg.pl=$("#cfg_pl").value; S.cfg.pv=$("#cfg_pv").value;
+  S.cfg.pre=Math.max(0,+$("#cfg_pre").value||0); S.cfg.post=Math.max(0,+$("#cfg_post").value||0);
+  save(); dlg.close(); renderBotonera(); renderJugadores(); renderAll(); toast("Configuración aplicada");
+};
+$("#cfg_exp").onclick=()=>{ const blob=new Blob([JSON.stringify({botones:$("#cfg_bot").value,pl:$("#cfg_pl").value,pv:$("#cfg_pv").value,pre:+$("#cfg_pre").value,post:+$("#cfg_post").value},null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="botonera_club.json"; a.click(); };
+$("#cfg_imp").onclick=()=>$("#f_cfg").click();
+$("#f_cfg").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ const o=JSON.parse(rd.result);
+  $("#cfg_bot").value=o.botones||""; $("#cfg_pl").value=o.pl||""; $("#cfg_pv").value=o.pv||""; $("#cfg_pre").value=o.pre??5; $("#cfg_post").value=o.post??5; toast("Cargada: pulsa Aplicar"); }catch(err){ toast("JSON no válido"); } }; rd.readAsText(f); e.target.value=""; };
+$("#b_nuevo").onclick=()=>{ if(S.ev.length && !confirm("¿Borrar los "+S.ev.length+" eventos de este partido? Exporta el CSV antes si lo necesitas.")) return;
+  S.ev=[]; S.nextId=1; S.meta={partido:"",fecha:"",competicion:"",local:S.meta.local,visitante:S.meta.visitante,k1:null,k2:null}; selId=null; save(); pintaMeta(); renderAll(); toast("Partido nuevo"); };
+$("#b_help").onclick=()=>$("#dlg_help").showModal();
+
+/* ---------- arranque ---------- */
+function pintaMeta(){ Object.entries(META).forEach(([id,k])=>$("#"+id).value=S.meta[k]||""); }
+load(); pintaMeta(); drawPitch(); renderBotonera(); setEquipo("L"); setSigno("+"); renderAll();
+if(S.meta.video) $("#dropvid").textContent = `Sesión guardada con ${S.ev.length} eventos. Vuelve a cargar «${S.meta.video}» para seguir.`;
+try{ if(!localStorage.getItem(STORE+"_visto")){ localStorage.setItem(STORE+"_visto","1"); $("#dlg_help").showModal(); } }catch(e){}
+</script>
+</body>
+</html>

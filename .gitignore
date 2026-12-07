@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+*_clips/
+salida*/
+*.plugin
+evals/registro.md

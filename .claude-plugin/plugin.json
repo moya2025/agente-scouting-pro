@@ -1,0 +1,18 @@
+{
+  "name": "agente-scouting",
+  "version": "0.2.0",
+  "description": "Agente de scouting y análisis de vídeo y datos: reglas, memoria del club, agentes especialistas, orquestador, generador–evaluador, consejo de veredicto, evals y aprendizaje continuo. Informes editoriales en PDF, departamento de scouting y codificación de partidos.",
+  "author": {
+    "name": "Mariano (moya2025)"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "scouting",
+    "futbol",
+    "videoanalisis",
+    "informes",
+    "agentes",
+    "evals"
+  ],
+  "repository": "https://github.com/moya2025/agente-scouting-pro"
+}

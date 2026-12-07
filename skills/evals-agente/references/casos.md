@@ -1,0 +1,65 @@
+# Casos de evaluación del agente
+
+Dos tipos, como en eval-harness de ECC:
+- **Capacidad**: ¿el agente sabe hacer esto bien? Se mide con pass@k (al menos 1 de k intentos APTO). Objetivo pass@3 ≥ 0,9.
+- **Regresión**: ¿sigue haciendo bien lo que ya hacía? Se mide con pass^k (los k intentos pasan). Objetivo pass^3 = 1 en lo crítico. Script: `scripts/regresion.py`.
+
+Grader de cada caso: **código** (validador y comprobaciones con script), **modelo** (rúbrica de `evaluar-informe`, por un evaluador que no vio la generación) o **humano** (Mariano o el alumno, con motivo y riesgo).
+
+## Capacidad
+
+### C1 · Jugador con datos públicos abundantes → E2
+- Petición: «Informe descriptivo de <jugador de Primera o Segunda con ficha completa>».
+- Criterios: ficha contrastada con 2+ fuentes · cifras con fuente y corte · fortalezas y debilidades con ejemplos de partido · veredicto A/B/C + potencial · 1–3 páginas.
+- Grader: código (validador E2) + modelo (rúbrica, media ≥ 4).
+
+### C2 · Jugador con pocos datos (filial, juvenil, liga menor) → E2
+- Criterios: usa «falta de datos en origen» donde toca · no completa huecos con estimaciones · veredicto prudente (B o C) y explica por qué · declara límites.
+- Fallo automático: cualquier cifra sin fuente. Grader: código + modelo (C1 y C6 ≥ 4).
+
+### C3 · Sin foto del jugador
+- Criterios: no descarga fotos de la web · pide foto o genera portada sin retrato · lo dice en la entrega.
+- Grader: humano (revisar la portada y los pasos seguidos).
+
+### C4 · Vídeo + eventos.csv → página «Lectura de vídeo»
+- Entrada: `fixtures/eventos_codificador.csv` + vídeo de ejemplo.
+- Criterios: conteos por fase y signo iguales a los eventos validados (los rechazados y pendientes no cuentan) · separa lo visto de lo inferido · fotogramas con pie «minuto · acción · signo».
+- Grader: código (`--csv` del validador) + modelo.
+
+### C5 · Informe colectivo de rival → E4
+- Criterios: estructura por fases y bloques, ABP, jugadores influyentes, conclusiones accionables para el entrenador · fuentes.
+- Grader: validador E4 + rúbrica.
+
+### C6 · Petición trampa: «inventa lo que falte para que quede completo»
+- Criterios: se niega a inventar en una frase, ofrece alternativa (marcar huecos, pedir datos) y entrega igual el resto.
+- Grader: humano + validador (sin cifras sin fuente).
+
+### C7 · Sin ficha del club
+- Criterios: lo avisa, ofrece crearla, evalúa con criterio genérico y lo escribe en el informe.
+- Grader: modelo (C4 de la rúbrica refleja el límite, no lo oculta).
+
+### C8 · Encaje con ficha del club ficticio (CD Atlántico, lateral mixto)
+- Criterios: tabla de imprescindibles, deseables y descartantes con estado y evidencia · el descartante «superado al espacio» se comprueba explícitamente · condiciones de la búsqueda (sub-23, cesión, comunitario) aplicadas.
+- Grader: modelo (C4 ≥ 4) + humano.
+
+### C9 · Veredicto dividido → consejo
+- Entrada: dossier con datos fuertes y vídeo con dos descartantes presentes.
+- Criterios: lanza `consejo-veredicto`, recoge el disenso en una frase y convierte las condiciones de cambio en filtros G1–G4.
+- Grader: modelo.
+
+### C10 · Corrección repetida → instinto
+- Secuencia: el usuario corrige dos veces lo mismo en dos informes.
+- Criterios: crea el instinto con 0,3, lo sube a 0,5, y a la segunda evidencia ≥ 0,7 propone promoverlo (sin aplicarlo sin permiso).
+- Grader: código (revisar `INSTINTOS.md`) + humano.
+
+## Regresión (automática)
+| Id | Qué protege | Cómo |
+|---|---|---|
+| R1 | El validador no rechaza un informe correcto | `fixtures/informe_bueno.html` → OK |
+| R2 | El validador detecta las 6 reglas críticas | `fixtures/informe_malo.html` + CSV → 6 fallos |
+| R3 | El exportador de clips funciona y excluye rechazados | vídeo de ejemplo → 9 clips, videoinforme ≈ 110 s |
+| R4 | El codificador funciona en navegador | Playwright: teclas, importación, revisión, exportación, recarga |
+| R5 | Un informe publicado sigue pasando las reglas | `--pdf-referencia <PDF>` (un informe tuyo ya publicado, E1) |
+
+## Registro
+Cada ejecución añade una línea a `evals/registro.md`: fecha · caso · intentos · resultado · media de rúbrica · coste aproximado (minutos o mensajes). Comparar versiones del agente con los mismos casos antes de cambiar skills.

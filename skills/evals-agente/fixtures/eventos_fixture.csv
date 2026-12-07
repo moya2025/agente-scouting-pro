@@ -1,0 +1,4 @@
+id;etiqueta;signo;estado;tc_inicio;tc_fin
+1;BUENA TEMPORIZACIÓN 1X1;+;aceptado;10;20
+2;BUENA TEMPORIZACIÓN 1X1;+;manual;30;40
+3;BUENA TEMPORIZACIÓN 1X1;+;rechazado;50;60
