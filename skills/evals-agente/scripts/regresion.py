@@ -65,12 +65,33 @@ def r4():
     return ok, (r.stdout.strip().splitlines() or ["sin salida"])[-1][:120] if ok else (r.stderr or r.stdout)[-200:]
 
 
+def r6():
+    """Datos: normalizar Wyscout y FBref, cuadrantes, Excel y concordancia."""
+    D = SKILLS / "datos-plataformas" / "scripts"
+    with tempfile.TemporaryDirectory() as d:
+        msgs = []
+        for f, fuente in (("export_wyscout_sintetico.xlsx", "wyscout"), ("export_fbref_sintetico.xlsx", "fbref")):
+            out = Path(d) / f"{fuente}.csv"
+            r = subprocess.run([sys.executable, str(D / "normalizar_exportacion.py"), str(FIX / f), "--salida", str(out), "--competicion", "Test", "--temporada", "T"], capture_output=True, text=True)
+            rep = json.loads(Path(str(out).replace(".csv", "_calidad.json")).read_text(encoding="utf-8"))
+            if rep["fuente"] != fuente or r.returncode != 0: return False, f"{fuente}: {rep['summary']}"
+            msgs.append(rep["summary"].split(":")[0])
+        r = subprocess.run([sys.executable, str(D / "graficos_scouting.py"), "cuadrantes", str(Path(d) / "wyscout.csv"), "--x", "duelos_aereos", "--y", "duelos_aereos_ganados_pct", "--salida", str(Path(d) / "c.png")], capture_output=True, text=True)
+        if r.returncode != 0: return False, "cuadrantes: " + r.stderr[-150:]
+        r = subprocess.run([sys.executable, str(SKILLS / "excel-scouting" / "scripts" / "excel_scouting.py"), "--salida", str(Path(d) / "x.xlsx")], capture_output=True, text=True)
+        if r.returncode != 0: return False, "excel: " + r.stderr[-150:]
+        r = subprocess.run([sys.executable, str(SKILLS / "observacion-sistematica" / "scripts" / "concordancia.py"), str(FIX / "eventos_codificador.csv"), str(FIX / "eventos_observador_B.csv")], capture_output=True, text=True)
+        k = json.loads(r.stdout).get("kappa")
+        return k is not None, f"normaliza {' y '.join(msgs)} · cuadrantes · Excel · kappa {k}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=1); ap.add_argument("--sin-video", action="store_true"); ap.add_argument("--sin-navegador", action="store_true")
     ap.add_argument("--pdf-referencia"); ap.add_argument("--estructura", default="E1")
     a = ap.parse_args()
     pruebas = [("R1 validador acepta informe bueno", r1), ("R2 validador detecta informe malo", r2)]
+    pruebas.append(("R6 datos, Excel y concordancia", r6))
     if not a.sin_video: pruebas.append(("R3 exportador de clips", r3))
     if not a.sin_navegador: pruebas.append(("R4 codificador en navegador", r4))
     if a.pdf_referencia:

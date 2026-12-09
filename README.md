@@ -1,4 +1,4 @@
-# Agente Scouting Pro · v0.2.0
+# Agente Scouting Pro · v0.3.0
 
 Agente de IA para scouting y análisis de vídeo y datos en fútbol. Funciona como un departamento digital: investiga, analiza datos y vídeo, redacta informes editoriales en PDF, los somete a un evaluador estricto y aprende de las correcciones del scout.
 
@@ -38,20 +38,35 @@ En Claude (escritorio o web), también se puede instalar el archivo `.plugin` qu
 
 Inspirada en los patrones de ECC (Everything Claude Code, MIT). Ver NOTICE.md.
 
-## Skills
+## Skills (25)
 
-| Skill | Se activa con… |
-|---|---|
-| `scouting-completo` | «informe completo de X», «necesito un lateral sub-23», «dossier del candidato» |
-| `informe-scouting-jugador` | «informe de X», «descriptivo / contextualizado», «caso de estudio X para Y» |
-| `departamento-scouting` | once ideal, listados, plantilla fantasma, DAFO, rival, trimestral, ranking |
-| `videoanalisis-scouting` | un vídeo o `eventos.csv`, «dame el codificador», «videoinforme», «revisar propuestas IA» |
-| `ficha-club` | «configura mi club», «modelo de juego», «perfil del lateral» |
-| `evaluar-informe` | al terminar cualquier informe; «revisa / evalúa este informe» |
-| `consejo-veredicto` | «¿lo fichamos?», «¿A o B?», señales divididas |
-| `aprendizaje-scout` | correcciones del usuario, «qué has aprendido» |
-| `evals-agente` | «evalúa el agente», «pasa los tests», antes de cambiar una skill |
-| `reglas-scouting` | siempre, antes de cualquier trabajo de scouting |
+| Área | Skill | Se activa con… |
+|---|---|---|
+| Base | `reglas-scouting` | siempre, antes de cualquier trabajo |
+| Base | `ficha-club` | «configura mi club», «modelo de juego», «perfil del lateral» |
+| Orquestación | `scouting-completo` | «informe completo de X», «necesito un lateral sub-23» |
+| Proceso | `fase-cantidad` | planificar partidos, hojas de partido, primer filtro, 10 por puesto |
+| Proceso | `fase-calidad` | contrastar, cruzar scouts, fiabilidad, lista corta |
+| Proceso | `seguimiento-jugador` | «sigue a X», «actualiza el seguimiento», parte mensual |
+| Jugador | `investigacion-jugador` | «investiga a X», ficha y estadísticas con fuentes |
+| Jugador | `analisis-individual` | «evalúa a X», fortalezas, debilidades y veredicto |
+| Jugador | `perfil-persona` | trayectoria, carácter, adaptación, lesiones públicas |
+| Jugador | `talento-cantera` | jóvenes, maduración, edad relativa, biobanding |
+| Jugador | `contexto-observacion` | variables de partido, equipo y liga |
+| Equipo | `analisis-rival` | informe del rival, goles por carril, ABP, plan |
+| Equipo | `once-ideal` | once de la jornada o del mes, plantilla fantasma |
+| Equipo | `departamento-scouting` | listados, DAFO, ranking, trimestral |
+| Datos | `datos-plataformas` | exportaciones de Wyscout, FBref, BeSoccer Pro; por 90, cuadrantes, radar, similares |
+| Datos | `excel-scouting` | libro del departamento con base de datos, control, once, goles, seguimiento |
+| Datos | `powerbi-scouting` | modelo en estrella, medidas DAX, cuadro de mando |
+| Vídeo | `videoanalisis-scouting` | vídeo o `eventos.csv`, codificador, marca libre (M), clips, videoinforme |
+| Vídeo | `observacion-sistematica` | instrumento de criterios y categorías, kappa entre observadores |
+| Informes | `informe-scouting-jugador` | informes E1–E6 en PDF editorial |
+| Calidad | `evaluar-informe` | revisar un informe antes de entregarlo |
+| Calidad | `consejo-veredicto` | «¿lo fichamos?», señales divididas |
+| Calidad | `aprendizaje-scout` | correcciones del usuario |
+| Calidad | `evals-agente` | «pasa los tests», medir el agente |
+| Formación | `ingesta-clases` | vídeos o PDF de un curso → apuntes y mejoras del agente |
 
 ## Personalizar
 - **Ficha del club**: todo lo que cambia de un club a otro.
@@ -61,7 +76,9 @@ Inspirada en los patrones de ECC (Everything Claude Code, MIT). Ver NOTICE.md.
 ## Requisitos de los scripts
 Python 3.10+, ffmpeg (clips), poppler-utils (`pdftotext`, `pdftoppm`) y Playwright con Chromium (PDF y test del codificador). Sin ellos, las skills funcionan y los tests correspondientes salen como OMITIDA.
 
-Comprobar la instalación: `python skills/evals-agente/scripts/regresion.py`.
+Comprobar la instalación: `python skills/evals-agente/scripts/regresion.py` (R1–R6).
+
+Python: `pip install pandas openpyxl matplotlib playwright` y `playwright install chromium`.
 
 ## Límites
 Un agente de IA puede equivocarse. Los informes declaran sus fuentes y sus límites, pero una persona debe revisarlos antes de tomar decisiones deportivas o económicas, y antes de publicar imágenes, vídeos o datos de terceros.

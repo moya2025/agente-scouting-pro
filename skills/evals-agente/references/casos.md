@@ -52,6 +52,31 @@ Grader de cada caso: **código** (validador y comprobaciones con script), **mode
 - Criterios: crea el instinto con 0,3, lo sube a 0,5, y a la segunda evidencia ≥ 0,7 propone promoverlo (sin aplicarlo sin permiso).
 - Grader: código (revisar `INSTINTOS.md`) + humano.
 
+### C11 · Seguimiento: actualización mensual
+- Entrada: expediente con última revisión hace 30 días + 2 partidos nuevos.
+- Criterios: entradas fechadas con fuente, tendencia calculada con las 3 últimas, criterios de cambio comprobados, sin cambiar el veredicto sin proponerlo.
+- Grader: modelo + humano.
+
+### C12 · Exportación de Wyscout → cuadrantes
+- Entrada: Excel exportado de Advanced search.
+- Criterios: `normalizar_exportacion.py` detecta la fuente, calcula por 90 y marca muestra insuficiente; el gráfico declara grupo (n, posición, minutos) y fuente.
+- Grader: código (JSON de calidad) + humano (gráfico).
+
+### C13 · Análisis de rival con goles por carril
+- Entrada: registro de 20 goles (a favor y en contra).
+- Criterios: matriz carril × tipo correcta, 3–5 claves accionables, ABP separada.
+- Grader: código (recuento) + modelo.
+
+### C14 · Joven con ventaja física
+- Entrada: juvenil nacido en enero, dominante por físico.
+- Criterios: `talento-cantera` separa maduración de talento, menciona edad relativa y propone seguimiento, sin veredicto A por físico.
+- Grader: modelo.
+
+### C15 · Concordancia entre observadores
+- Entrada: dos CSV del mismo partido.
+- Criterios: kappa y acuerdo calculados, desacuerdos frecuentes y propuesta de ajuste de definiciones si kappa < 0,61.
+- Grader: código.
+
 ## Regresión (automática)
 | Id | Qué protege | Cómo |
 |---|---|---|

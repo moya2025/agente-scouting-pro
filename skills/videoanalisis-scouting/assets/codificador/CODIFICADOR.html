@@ -219,7 +219,7 @@ dialog textarea{width:100%;height:220px;font-family:Consolas,monospace;font-size
 
 <dialog id="dlg_cfg">
   <h3 style="margin-top:0;color:var(--gold)">Botonera y plantillas</h3>
-  <p class="help">Una acción por línea: <code>tecla;fase;ETIQUETA</code>. Sácalas de la ficha de requerimientos del club (comportamientos observables por puesto). Teclas reservadas: Q W Z X C N P I O, espacio, flechas, Intro y Supr.</p>
+  <p class="help">Una acción por línea: <code>tecla;fase;ETIQUETA</code>. Sácalas de la ficha de requerimientos del club (comportamientos observables por puesto). Teclas reservadas: Q W Z X C N P I O M, espacio, flechas, Intro y Supr.</p>
   <textarea id="cfg_bot"></textarea>
   <div class="grid2" style="margin-top:8px">
     <div><div class="help">Plantilla local: <code>dorsal nombre</code> por línea</div><textarea id="cfg_pl" style="height:120px"></textarea></div>
@@ -249,6 +249,7 @@ dialog textarea{width:100%;height:220px;font-family:Consolas,monospace;font-size
     <li><b>Propuestas IA</b>: importa un CSV con <code>origen=ia</code>. <kbd>N</kbd> salta a la siguiente pendiente, <kbd>Intro</kbd> acepta, <kbd>Supr</kbd> rechaza. Si cambias algo antes de aceptar, queda como <i>corregido</i>.</li>
     <li>Exporta <code>eventos.csv</code> y pásalo al agente (informe) y a <code>EXPORTAR_CLIPS.ps1</code> (clips y videoinforme).</li>
   </ol>
+  <p class="help"><kbd>M</kbd> = marca libre en el minuto actual: escribe lo que ves (p. ej. «TRANSICIÓN TRAS PÉRDIDA | Transición defensiva»).</p>
   <p class="help">Reproducción: <kbd>Espacio</kbd> play/pausa · <kbd>←</kbd><kbd>→</kbd> 3 s · <kbd>Mayús</kbd>+flechas 10 s · <kbd>↑</kbd><kbd>↓</kbd> velocidad · <kbd>,</kbd><kbd>.</kbd> fotograma a fotograma · <kbd>Esc</kbd> deseleccionar.</p>
   <p class="help">Todo se guarda solo en este navegador. Exporta el CSV al terminar: es tu copia de seguridad.</p>
   <div style="text-align:right"><button class="gold" onclick="this.closest('dialog').close()">Entendido</button></div>
@@ -279,7 +280,7 @@ L;Disciplina;FALTA
 9;ABP;ABP A FAVOR
 0;ABP;ABP EN CONTRA`;
 const FASE_COL = {"Construcción":"#6fa8dc","Creación":"#8e7cc3","Finalización":"#d8b46b","Defensa":"#e0645a","Transición defensiva":"#e69138","Transición ofensiva":"#4fb477","Disciplina":"#c27ba0","ABP":"#76a5af"};
-const RESERVED = new Set(["Q","W","Z","X","C","N","P","I","O"]);
+const RESERVED = new Set(["Q","W","Z","X","C","N","P","I","O","M"]);
 const SIG_KEY = {"+":"pos","−":"neg","=":"neu"};
 
 let S = {
@@ -370,6 +371,8 @@ $("#ataca_der").addEventListener("change", ()=>{ if(sel.x!=null) sel.zona=zonaDe
 /* ---------- botonera y selectores ---------- */
 function renderBotonera(){
   const box=$("#botones"); box.innerHTML="";
+  const libre=document.createElement("button"); libre.innerHTML='<kbd>M</kbd><span>MARCA LIBRE · escribe lo que ves (texto | fase)</span>';
+  libre.style.gridColumn="1/-1"; libre.style.borderLeft="3px solid #d8b46b"; libre.onclick=marcaLibre; box.appendChild(libre);
   let fase=null;
   botones().forEach(b=>{
     if(b.fase!==fase){ fase=b.fase; const d=document.createElement("div"); d.className="fasehd"; d.textContent=fase||"Sin fase"; d.style.color=colorFase(fase); box.appendChild(d); }
@@ -395,9 +398,9 @@ $("#sg_pos").onclick=()=>setSigno("+"); $("#sg_neg").onclick=()=>setSigno("−")
 
 /* ---------- eventos ---------- */
 function getEv(id){ return S.ev.find(e=>e.id===id); }
-function crearEvento(b){
+function crearEvento(b, tFijo){
   if(!v.src){ toast("Carga primero el vídeo"); return; }
-  const t=v.currentTime;
+  const t= tFijo!=null ? tFijo : v.currentTime;
   const [dorsal,nombre] = sel.jug ? sel.jug.split("|") : ["",""];
   const ev = {id:S.nextId++, equipo:sel.equipo, dorsal, jugador:nombre, fase:b.fase, etiqueta:b.etiqueta, signo:sel.signo,
     zona:sel.zona, x:sel.x, y:sel.y, tc_evento:+t.toFixed(2), tc_inicio:+Math.max(0,t-S.cfg.pre).toFixed(2),
@@ -408,6 +411,16 @@ function crearEvento(b){
   // la zona es por acción: se limpia tras usarla
   sel.x=sel.y=null; sel.zona=""; $("#zona_txt").textContent="clic en el campo (opcional)"; drawPitch();
   save(); renderAll();
+}
+function marcaLibre(){
+  if(!v.src){ toast("Carga primero el vídeo"); return; }
+  const t=v.currentTime, estaba=!v.paused; v.pause();
+  const txt=prompt("Marca libre en "+minutoJuego(t).txt+" · ¿qué ves? (p. ej. «transición tras pérdida», «pase entre líneas»)");
+  if(txt && txt.trim()){
+    const partes=txt.split("|"); const etq=partes[0].trim().toUpperCase(); const fase=(partes[1]||"Libre").trim();
+    crearEvento({fase, etiqueta:etq}, t);
+  }
+  if(estaba) v.play();
 }
 function marcarMod(ev){ if(ev.origen==="ia" && ev.estado==="pendiente") ev._mod=true; if(ev.origen==="ia" && ev.estado==="aceptado") ev.estado="corregido"; }
 
@@ -610,6 +623,7 @@ document.addEventListener("keydown", e=>{
     case "P": siguientePendiente(-1); return;
     case "I": setIO("i"); return;
     case "O": setIO("o"); return;
+    case "M": e.preventDefault(); marcaLibre(); return;
   }
   const b=botones().find(b=>b.tecla===K);
   if(b){ e.preventDefault(); crearEvento(b); }
