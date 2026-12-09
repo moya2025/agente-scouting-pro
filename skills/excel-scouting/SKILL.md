@@ -6,7 +6,7 @@ description: >
   Excel de scouting», «plantilla de base de datos», «control de partidos», «informe de goles del rival en Excel»,
   «pásalo a Excel», o trabaja sin plataformas de pago.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Excel de scouting
@@ -24,6 +24,14 @@ Aplica `reglas-scouting`. Si el usuario pide expresamente un archivo .xlsx, sigu
 | Registro de goles | Un gol por fila | A favor/en contra, carril, tipo, subtipo, rematador, asistente |
 | Goles rival | Matriz carril × tipo | Fórmulas `COUNTIFS` a favor y en contra + conclusiones |
 | Seguimiento | Entradas fechadas por jugador | Tendencia, alerta y próximo paso (`seguimiento-jugador`) |
+
+Criterios del libro (curso, parte 2):
+- **Perfil** por puesto como columna propia (lateral ofensivo/defensivo, mediocentro de contención/ofensivo, delantero de referencia/de movilidad): es el filtro más útil después de la posición.
+- **Comodín**: columna libre para marcar lo que interese (filial, cedido, extracomunitario).
+- **Conclusión** con estados: SEGUIR OBSERVANDO (sin veredicto) · OBSERVAR (gustó, seguimiento detallado) · FICHAR · DESCARTAR.
+- **Clip**: columna con hipervínculo al vídeo del jugador (`=HIPERVINCULO(ruta;"ver")`).
+- **Control de partidos** para supervisar: partidos por scout y mes o semana, por categoría, veces visto cada equipo y cuántas como local o visitante.
+- **Goles piramidales**: en cada gol se decide, en este orden, a favor/en contra → sector (izq./centro/dcha.) → tipo (combinativo/directo/ABP) → asistencia (pase interior/centro) → dentro/fuera del área → cabeza/pie.
 
 ## Uso con el agente
 - Si el usuario devuelve el libro relleno, léelo con pandas y úsalo como fuente de `fase-cantidad`, `once-ideal`, `analisis-rival` y `seguimiento-jugador`.

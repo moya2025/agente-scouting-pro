@@ -6,7 +6,7 @@ description: >
   veces lo hemos visto», «informe de calidad», «lista corta de 15–20 por puesto», o quiere comparar observaciones de
   varios scouts o partidos de un mismo jugador.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Fase de calidad (contraste)
@@ -15,7 +15,9 @@ Aplica `reglas-scouting` y la ficha del club. Objetivo: que la valoración no de
 
 ## 1. Cobertura mínima por candidato
 - 6–7 visionados en contextos distintos (local/visitante, rival fuerte/débil, ganando/perdiendo, competición, momento de temporada) y, si es posible, uno en directo.
-- Tabla de cobertura: partido · fecha · contexto · observador · tipo (directo/vídeo) · valoración. Señala los contextos que faltan.
+- Tabla de cobertura: partido · fecha · contexto · observador · tipo (directo/vídeo) · valoración. Señala los contextos que faltan (lista en `contexto-observacion`).
+- **Un informe por partido visto**, nunca uno que resuma varios: así se pueden cruzar después (lo hacen Gesdep, Wyscout y BeSoccer Pro).
+- Si hay plataforma con vídeo: playlist del jugador con las acciones del perfil (incluir o descartar una a una), dibujos sobre las acciones clave y la playlist adjunta al informe.
 
 ## 2. Fiabilidad
 - **Intraobservador**: el mismo scout, varios partidos → ¿la valoración es estable? Desviación ≥ 2 puntos = revisar.

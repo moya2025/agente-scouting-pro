@@ -154,6 +154,25 @@ def main():
                                  "fin_contrato", "nacimiento"):
             df[c] = a_num(df[c])
     checks = []
+    # filas resumen (Wyscout equipo: «Promedio» del equipo y de los adversarios; totales y medias de otras fuentes)
+    resumen_re = re.compile(r"^(promedio|average|media|total|totales|league average|squad total|opponent total)\b", re.I)
+    primeras = [c for c in df.columns[:3]]
+    es_resumen = pd.Series(False, index=df.index)
+    for c in primeras:
+        es_resumen |= df[c].astype(str).str.strip().str.match(resumen_re)
+    n_res = int(es_resumen.sum())
+    salida_base = Path(a.salida or Path(a.archivo).with_name(Path(a.archivo).stem + "_normalizado.csv"))
+    if n_res:
+        df[es_resumen].to_csv(str(salida_base).replace(".csv", "_resumen.csv"), index=False, encoding="utf-8")
+        df = df[~es_resumen].copy()
+    checks.append({"check": "filas_resumen", "resultado": "aviso" if n_res else "pasa",
+                   "detalle": f"{n_res} filas de promedio/total apartadas en *_resumen.csv (no son jugadores ni partidos)" if n_res
+                   else "Sin filas de promedio/total"})
+    # métricas derivadas marcadas con * en informes (calculadas por el agente)
+    if "goles" in df and "tiros" in df:
+        df["efectividad_tiro"] = (df["goles"] / df["tiros"]).round(3).where(df["tiros"] > 0)
+    if "goles" in df and "xg" in df:
+        df["goles_menos_xg"] = (df["goles"] - df["xg"]).round(2)
     # por 90
     if "minutos" in df:
         for c in CONTEO:
@@ -179,7 +198,7 @@ def main():
                        "detalle": "FBref sin estadísticas avanzadas desde el 20-01-2026: xG/xA deben venir de otra fuente" if sin_avanzadas else "Incluye columnas avanzadas (exportación anterior a 2026)"})
     orden = [c for c in CANON if c in df] + [c for c in df.columns if c not in CANON]
     df = df[orden]
-    salida = Path(a.salida or Path(a.archivo).with_name(Path(a.archivo).stem + "_normalizado.csv"))
+    salida = salida_base
     df.to_csv(salida, index=False, encoding="utf-8")
     errores = [c for c in checks if c["resultado"] == "falla"]
     rep = {"status": "error" if errores else ("aviso" if any(c["resultado"] == "aviso" for c in checks) else "ok"),
