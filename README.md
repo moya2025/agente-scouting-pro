@@ -1,4 +1,4 @@
-# Agente Scouting Pro · v0.3.0
+# Agente Scouting Pro · v0.4.0
 
 Agente de IA para scouting y análisis de vídeo y datos en fútbol. Funciona como un departamento digital: investiga, analiza datos y vídeo, redacta informes editoriales en PDF, los somete a un evaluador estricto y aprende de las correcciones del scout.
 
