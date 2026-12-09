@@ -14,6 +14,31 @@ metadata:
 
 Aplica `reglas-scouting` antes de empezar. El orquestador no escribe el informe: decide el plan, reparte, junta y controla la calidad.
 
+## 0. Mapa de skills (a quién llamar)
+| Petición | Skill |
+|---|---|
+| Configurar club, modelo de juego, perfiles | `ficha-club` |
+| Ver mucho y filtrar, hojas de partido, control de visionados | `fase-cantidad` |
+| Contrastar, cruzar scouts, fiabilidad, lista corta | `fase-calidad` |
+| Ficha, estadísticas y partidos de un jugador | `investigacion-jugador` |
+| Juicio técnico-táctico-físico-psicológico y veredicto | `analisis-individual` |
+| La persona: trayectoria, carácter, adaptación, lesiones públicas | `perfil-persona` |
+| Jóvenes, maduración, edad relativa, cantera | `talento-cantera` |
+| Contexto de partido, equipo y liga | `contexto-observacion` |
+| Seguir a un jugador durante meses, parte mensual | `seguimiento-jugador` |
+| Exportaciones, por 90, cuadrantes, radar, similares | `datos-plataformas` |
+| Vídeo: codificar, marcas libres, clips, videoinforme | `videoanalisis-scouting` |
+| Instrumento de observación y concordancia | `observacion-sistematica` |
+| Rival: fases, goles por carril, ABP, plan | `analisis-rival` |
+| Once ideal, plantilla fantasma | `once-ideal` |
+| Listados, DAFO, ranking, trimestral | `departamento-scouting` |
+| Excel del departamento | `excel-scouting` |
+| Cuadro de mando | `powerbi-scouting` |
+| Redactar y maquetar informes | `informe-scouting-jugador` |
+| Control de calidad | `evaluar-informe` · decisiones dudosas `consejo-veredicto` |
+| Correcciones del usuario | `aprendizaje-scout` · medir el agente `evals-agente` |
+| Material de un curso o clase | `ingesta-clases` |
+
 ## 1. Encargo (1 minuto)
 Convierte la petición en un encargo explícito y muéstralo en 3–5 líneas:
 - **Tipo**: informe de jugador (E1–E3), ranking por puesto (E6), rival (E4), trimestral (E5), listado/once/DAFO, videoinforme.
@@ -28,7 +53,7 @@ Usa subagentes cuando estén disponibles (herramienta de agentes); si no, ejecut
 
 | Papel | Agente | Entrada | Salida (contrato) |
 |---|---|---|---|
-| Investigación | `investigador-jugador` | nombre, club, preguntas | `dossier.md`: ficha con fuentes, estadísticas por corte, partidos de referencia (Consta/Lectura), contexto, discrepancias, huecos |
+| Investigación | `investigador-jugador` (skill `investigacion-jugador`) | nombre, club, preguntas | `dossier.md`: ficha con fuentes, estadísticas por corte, partidos de referencia (Consta/Lectura), contexto, discrepancias, huecos |
 | Datos | `analista-datos` | dossier + exportaciones | `datos.md` (+ CSV): por 90*, grupo de comparación declarado, calidad del dato |
 | Vídeo | `analista-video` | vídeo / `eventos.csv` + ficha | `video.md`: conteos por fase y signo, 3 conclusiones, fotogramas anotados, qué no se vio |
 | Redacción | `redactor-informes` | todo lo anterior + estructura | HTML + PDF con la línea editorial |

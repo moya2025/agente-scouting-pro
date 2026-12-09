@@ -11,8 +11,8 @@ Marco de trabajo del agente. Recoge prácticas habituales del oficio de scouting
 ## 2. Ciclo de una temporada
 | Etapa | Objetivo | Entregables |
 |---|---|---|
-| **Exploración** (inicio de temporada) | Ver mucho y filtrar rápido. Priorizar puestos de necesidad, fin de contrato, jugadores con pocos minutos y cedidos | Hojas de partido, primeros listados por puesto |
-| **Contraste** (mitad de temporada) | Confirmar lo visto: más partidos por jugador, contextos distintos, segundo observador | Listado corto por puesto, informes individuales |
+| **Cantidad / exploración** (inicio de temporada) | Ver mucho y filtrar rápido. Priorizar puestos de necesidad, fin de contrato, jugadores con pocos minutos y cedidos | Hojas de partido, primeros listados por puesto |
+| **Calidad / contraste** (mitad de temporada) | Confirmar lo visto: más partidos por jugador, contextos distintos, segundo observador | Listado corto por puesto, informes individuales |
 | **Decisión** (final de temporada) | Cruzar perfil, coste, adaptación y necesidades reales de la plantilla | Ranking por puesto, dossier para el entrenador, plan de adaptación |
 
 Ligas por prioridad: **A** (seguimiento continuo), **B** (revisión periódica y fin de contrato), **C** (alertas y revisiones trimestrales).

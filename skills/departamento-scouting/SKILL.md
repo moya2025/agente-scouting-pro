@@ -15,10 +15,10 @@ metadata:
 Cubre todo lo que hace un scout/analista fuera del informe editorial de un jugador (eso es `informe-scouting-jugador`) y del vídeo (eso es `videoanalisis-scouting`). Aplica `reglas-scouting` y lee la ficha del club con `ficha-club` (perfiles, escala A/B/C, condiciones de la búsqueda). Marco: `../reglas-scouting/references/metodologia.md` (o la versión más nueva del curso en el proyecto). Lenguaje común: mismos indicadores y terminología en todos los entregables.
 
 ## Reglas comunes
-- No inventar jugadores, cifras ni observaciones; cada dato con fuente, competición y corte. Los datos de la base propia del usuario se citan como «base SQUAFINA» (nunca el proveedor). Sin dato: «falta de datos en origen».
+- No inventar jugadores, cifras ni observaciones; cada dato con fuente, competición y corte. Los datos de la base propia del usuario se citan como «base propia» (sin nombrar al proveedor si el usuario lo pide). Sin dato: «falta de datos en origen».
 - Nunca «aporte/aportar», «cohorte» (usar «grupo de comparación») ni «sin evaluar».
 - Los modelos propios del usuario (encaje por rol, similitud) sirven de apoyo cuantitativo; ninguna nota externa (p. ej. ratings de webs) sustituye la valoración propia.
-- Formato: tablas que se rellenan o filtran → hoja de cálculo (tipo Sheets si está disponible; .xlsx si lo pide); informes para leer o presentar → PDF con la línea gráfica SQUAFINA (navy #111b2e, oro #b8924a, Libre Baskerville + Inter) con `informe-scouting-jugador` (estructuras E4–E6 de su prompt maestro).
+- Formato: tablas que se rellenan o filtran → hoja de cálculo (tipo Sheets si está disponible; .xlsx si lo pide); informes para leer o presentar → PDF con la línea gráfica de los informes (navy #111b2e, oro #b8924a, Libre Baskerville + Inter) con `informe-scouting-jugador` (estructuras E4–E6 de su prompt maestro).
 
 ## 1. Fase de cantidad
 - **Hoja de scouting de partido:** categoría, competición, jornada, fecha, local/visitante, resultado; mínimo 4 jugadores por partido con equipo, dorsal, nombre, año, pierna, posición habitual y otras, valoración **A Fichar / B Seguimiento / C Observar**, nota 0–10 por técnica, táctica, física, psicológica y personalidad, observaciones.

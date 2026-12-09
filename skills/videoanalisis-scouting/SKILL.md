@@ -19,6 +19,11 @@ Aplica `reglas-scouting`. Lee la ficha del club con `ficha-club`: su botonera y 
 - `EXPORTAR_CLIPS.cmd` / `.ps1` (Windows, doble clic) y `exportar_clips.py` (cualquier sistema): cortan y rotulan clips, listas por fase/etiqueta/jugador y `videoinforme.mp4`. Requieren ffmpeg.
 - `LEEME.md` (prueba en 10 minutos) y `ejemplo/` (vídeo sintético y propuestas IA de ejemplo).
 
+**Agente de vídeo (lo que el usuario puede pedir):**
+- «Marca las transiciones / pases entre líneas / pérdidas / ABP de este partido»: genera un instrumento con esas categorías (`observacion-sistematica`), haz la primera pasada y entrega `propuestas_ia.csv` para revisar en el codificador.
+- «Quiero marcar yo lo que vea»: entrega el codificador; con la tecla **M** (marca libre) el usuario escribe cualquier etiqueta en el minuto que quiera («PASE ENTRE LÍNEAS | Creación»). Las marcas libres entran en el CSV como cualquier evento.
+- «Analiza lo que marqué»: lee `eventos.csv`, resume por fase, etiqueta, signo, contexto y tramo de 15', y propone clips para el videoinforme.
+
 Cuando el usuario quiera codificar él mismo («dame el codificador», «quiero marcar yo el partido»):
 1. Genera la botonera desde la ficha del club (bloque «Botonera») y guárdala como `botonera_club.json` con este formato: `{"botones":"<líneas tecla;fase;ETIQUETA>","pl":"<dorsal nombre por línea>","pv":"","pre":5,"post":5}`.
 2. Entrega en un solo ZIP el kit + `botonera_club.json` (el usuario la carga en ⚙ → Cargar configuración).

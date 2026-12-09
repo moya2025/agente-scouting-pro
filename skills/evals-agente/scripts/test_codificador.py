@@ -28,6 +28,12 @@ async def main():
         await pg.keyboard.press("x")  # signo −
         await pg.evaluate("v.currentTime=140"); await pg.wait_for_timeout(300)
         await pg.keyboard.press("s")
+        pg.once("dialog", lambda d: asyncio.ensure_future(d.accept("pase entre líneas | Creación")))
+        await pg.evaluate("v.currentTime=60"); await pg.wait_for_timeout(300)
+        await pg.keyboard.press("m"); await pg.wait_for_timeout(400)
+        libre = await pg.evaluate("S.ev.filter(e=>e.etiqueta==='PASE ENTRE LÍNEAS').map(e=>e.fase+'@'+Math.round(e.tc_evento))")
+        print("marca libre:", libre)
+        if libre != ["Creación@60"]: print("ERROR marca libre"); errs.append("marca libre")
         n = await pg.evaluate("S.ev.length"); print("eventos manuales:", n)
         ev = await pg.evaluate("S.ev.map(e=>[e.etiqueta,e.signo,e.jugador,e.zona,e.tc_inicio,e.tc_fin,minutoJuego(e.tc_evento).txt])"); print(ev)
         # importar propuestas IA
