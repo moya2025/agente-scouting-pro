@@ -1,6 +1,6 @@
 {
   "name": "agente-scouting",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Agente de scouting y análisis de vídeo y datos: reglas, memoria del club, agentes especialistas, orquestador, generador–evaluador, consejo de veredicto, evals y aprendizaje continuo. Informes editoriales en PDF, departamento de scouting y codificación de partidos.",
   "author": {
     "name": "Mariano (moya2025)"

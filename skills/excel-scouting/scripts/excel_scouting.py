@@ -47,11 +47,12 @@ def main():
     # 1 Base de datos
     ws = wb.active; ws.title = "Base de datos"
     cols = ["Posición", "Perfil", "Año", "Nombre", "Equipo", "Liga/Grupo", "Pie", "Contrato hasta", "Comentarios",
-            "Valoración (1-10)", "Potencial (1-5)", "Veredicto", "Conclusión", "Scout", "Última observación", "Nº visionados"]
+            "Valoración (1-10)", "Potencial (1-5)", "Veredicto", "Conclusión", "Scout", "Última observación", "Nº visionados",
+            "Comodín", "Clip (vídeo)"]
     cabecera(ws, f"BASE DE DATOS · Temporada {a.temporada} · {a.categoria}".strip(" ·"), cols,
-             [10, 12, 7, 24, 20, 14, 7, 13, 50, 10, 10, 13, 12, 12, 14, 10])
+             [10, 12, 7, 24, 20, 14, 7, 13, 50, 10, 10, 13, 18, 12, 14, 10, 14, 16])
     lista(ws, "A4:A504", pos); lista(ws, "G4:G504", ["Derecho", "Izquierdo", "Ambidiestro"])
-    lista(ws, "L4:L504", ["A Fichar", "B Seguimiento", "C Observar"]); lista(ws, "M4:M504", ["SEGUIR", "DESCARTAR", "FICHAR", "CEDER", "DUDA"])
+    lista(ws, "L4:L504", ["A Fichar", "B Seguimiento", "C Observar"]); lista(ws, "M4:M504", ["SEGUIR OBSERVANDO", "OBSERVAR", "FICHAR", "DESCARTAR", "CEDER"])
     ws.conditional_formatting.add("J4:J504", CellIsRule(operator="greaterThanOrEqual", formula=["8"], fill=PatternFill("solid", fgColor="D9EAD3")))
     ws.conditional_formatting.add("J4:J504", CellIsRule(operator="lessThan", formula=["6"], fill=PatternFill("solid", fgColor="F4CCCC")))
     if a.jugadores:
@@ -69,6 +70,17 @@ def main():
              "Tipo (directo/vídeo)", "Jugadores observados", "Informe hecho"], [12, 11, 8, 12, 14, 20, 20, 14, 40, 12])
     lista(ws, "H4:H504", ["Directo", "Vídeo"]); lista(ws, "J4:J504", ["Sí", "No"])
     for r in range(4, 505): ws.cell(row=r, column=3, value=f'=IF(B{r}="","",ISOWEEKNUM(B{r}))')
+    # 2b Supervisión del control (partidos por scout, directo/vídeo, informes pendientes)
+    ws = wb.create_sheet("Supervisión")
+    cabecera(ws, "SUPERVISIÓN DE VISIONADOS (escribe los scouts en la columna A)", ["Scout", "Partidos", "Directo", "Vídeo",
+             "Sin informe", "Mes actual"], [16, 10, 10, 10, 12, 12])
+    cp = "'Control de partidos'"
+    for r in range(4, 24):
+        ws.cell(row=r, column=2, value=f'=IF(A{r}="","",COUNTIF({cp}!$A$4:$A$504,A{r}))')
+        ws.cell(row=r, column=3, value=f'=IF(A{r}="","",COUNTIFS({cp}!$A$4:$A$504,A{r},{cp}!$H$4:$H$504,"Directo"))')
+        ws.cell(row=r, column=4, value=f'=IF(A{r}="","",COUNTIFS({cp}!$A$4:$A$504,A{r},{cp}!$H$4:$H$504,"Vídeo"))')
+        ws.cell(row=r, column=5, value=f'=IF(A{r}="","",COUNTIFS({cp}!$A$4:$A$504,A{r},{cp}!$J$4:$J$504,"No"))')
+        ws.cell(row=r, column=6, value=f'=IF(A{r}="","",COUNTIFS({cp}!$A$4:$A$504,A{r},{cp}!$B$4:$B$504,">="&(EOMONTH(TODAY(),-1)+1),{cp}!$B$4:$B$504,"<="&EOMONTH(TODAY(),0)))')
     # 3 Once del mes (rejilla tipo campo 4-3-3)
     ws = wb.create_sheet("Once del mes"); ws["A1"] = "ONCE DEL MES · competición / mes"; ws["A1"].font = T
     campo = {"DC": (5, 4), "EI": (6, 2), "ED": (6, 6), "MC1": (10, 3), "MCO": (9, 4), "MC2": (10, 5), "LI": (14, 2),

@@ -6,7 +6,7 @@ description: >
   debe usarse cuando el usuario pide «once ideal de la jornada», «listado de 10 laterales», «plantilla fantasma»,
   «DAFO del club», «informe del rival», «informe trimestral», «hoja de partido» o «ranking de candidatos».
 metadata:
-  version: "0.2.0"
+  version: "0.4.0"
 ---
 
 
@@ -56,6 +56,7 @@ Cubre todo lo que hace un scout/analista fuera del informe editorial de un jugad
 - Si Mariano quiere la versión completa para publicar → `informe-scouting-jugador`.
 
 ## 7. DAFO
+- **DAFO del propio departamento** (al final de temporada): cobertura en directo, calidad y completitud de los informes, uso de recursos, centralización de la información, comunicación, organización por ligas.
 - DAFO del club (bloque 1 de la ficha) o de un rival: cada punto con evidencia (dato, partido o fuente) y una implicación para la búsqueda o el plan de partido. Sin evidencia, se marca como hipótesis.
 
 ## 8. Calidad
@@ -64,3 +65,15 @@ Cubre todo lo que hace un scout/analista fuera del informe editorial de un jugad
 
 ## 9. Rutinas
 Si Mariano lo pide, propone tareas programadas (control semanal de partidos, once ideal mensual, informe trimestral) con las herramientas de programación de la sesión; no las crees sin que lo pida.
+## 10. Auditoría del proceso (cada temporada)
+- Qué jugadores se incorporaron en cada categoría y **de dónde vienen** (club afiliado o no, liga).
+- Cuántos fichajes salieron de una **historia completa propia** (del primer informe a la firma) y cuántos de **ofrecimientos de agentes**. Si dominan los ofrecimientos, el proceso no está funcionando.
+- Qué herramientas y fuentes produjeron candidatos que llegaron a la lista corta.
+- **Supervisión semanal**: partidos vistos por scout y semana, categorías más y menos vistas, equipos sin cubrir (hoja Control de partidos de `excel-scouting`).
+- Salida: informe de 1–2 páginas con cifras, DAFO del departamento y 3 cambios para la temporada siguiente.
+
+## 11. Roles (para repartir el trabajo del agente)
+- **Director deportivo**: decide y negocia; recibe síntesis y opciones.
+- **Secretario técnico**: filtra, organiza y sintetiza la información para el DD; domina el software y lee los datos.
+- **Scout**: conocimiento del juego, intuición con experiencia, detectar encaje con lo que el club necesita; discreción y lealtad.
+El agente adapta el formato al destinatario: síntesis y opciones para el DD, tablas y datos para la secretaría técnica, hojas de partido para el scout.

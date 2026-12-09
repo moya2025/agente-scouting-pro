@@ -6,7 +6,7 @@ description: >
   hizo», «cómo rinde fuera de casa», «es por el equipo o por él», «nivel de la liga», o siempre que otra skill compare
   rendimientos entre partidos, equipos o ligas.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Contexto de la observación
@@ -22,7 +22,9 @@ Local/visitante · marcador en cada fase · nivel del rival (posición, ELO de e
 - Momento de temporada: pretemporada, racha, cambio de entrenador, lesiones del equipo.
 
 ## Uso
-- Partidos filtrados por contexto (como hace BeSoccer Pro: perdidos, fuera de casa, rival igualado) para ver si el jugador mantiene el nivel.
+- **Regla del scout: ver al jugador un mínimo de veces y en contextos distintos.** Lista de contextos a cubrir: local / visitante · rival superior / igualado / inferior · ganando / empatando / perdiendo · titular / suplente · partido completo / sustituido · con amonestación · franja de minutos (inicio, final de partido) · competición (liga, copa, europea).
+- Partidos filtrados por contexto (como hace BeSoccer Pro: perdidos, fuera de casa, rival igualado) para ver si el jugador mantiene el nivel. En Wyscout los mismos filtros (casa/fuera, marcador, franja, amonestado) existen para exportar estadísticas: anota cuál se usó.
+- **Contexto de trayectoria**: equipos y entrenadores por los que pasó (estilo en el que se formó), ligas equivalentes y rendimiento relativo a su población (REAP si hay BeSoccer Pro).
 - En datos: comparar solo dentro del mismo grupo (misma liga, temporada y posición); entre ligas, describir sin percentiles.
 - En vídeo: el codificador guarda el campo `contexto`; resúmelo por contexto (p. ej. «6 de 8 acciones negativas, perdiendo»).
 

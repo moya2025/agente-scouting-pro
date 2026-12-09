@@ -6,7 +6,7 @@ description: >
   decide qué regla, skill o plantilla actualizar. Esta skill debe usarse cuando el usuario pasa vídeos o PDF de un curso
   y dice «extrae lo importante», «resume la clase», «apuntes para el examen», «actualiza el agente con esto».
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Ingesta de clases
@@ -16,6 +16,11 @@ Aplica `reglas-scouting`. Se extraen ideas, funciones y lógica; no se reproduce
 ## 1. Capturar
 - Pantallas: `python scripts/extraer_pantallas.py CLASE.mp4 --salida clase1` → pantallas distintas + hojas de contacto con marca de tiempo (sin GPU).
 - Audio: si este entorno no puede transcribir, el usuario ejecuta en su PC `TRANSCRIBIR.cmd` (o `python scripts/transcribir.py carpeta --modelo small`) y sube los `.txt`.
+- Problemas habituales en Windows al transcribir (resueltos en el script):
+  - `py` apunta a un Python roto o ajeno (p. ej. el de un runner de CI): crea un entorno propio con un Python sano (`python -m venv whisper-env`) y usa `whisper-env\Scripts\python.exe`.
+  - «Una directiva de Control de aplicaciones bloqueó este archivo» al importar `av`: el script decodifica con ffmpeg (`python -m pip install imageio-ffmpeg`). No hay que desactivar la protección.
+  - PowerShell como administrador no deja usar `winget` en paquetes de usuario: usa la vía de `pip`.
+- **Audio y pantallas se cruzan**: lo que se dice (criterios, umbrales, opiniones del docente, avisos) suele valer más para el examen que lo que se ve. No cierres los apuntes de una clase solo con capturas.
 - Mira las hojas una por una; amplía (recorta) las diapositivas con texto pequeño.
 
 ## 2. Ficha de extracción por clase

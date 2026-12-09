@@ -85,6 +85,29 @@ def r6():
         return k is not None, f"normaliza {' y '.join(msgs)} · cuadrantes · Excel · kappa {k}"
 
 
+def r7():
+    """Export de equipo de Wyscout: filas Promedio apartadas, efectividad calculada, hoja Supervisión."""
+    import pandas as pd
+    D = SKILLS / "datos-plataformas" / "scripts"
+    with tempfile.TemporaryDirectory() as d:
+        src = Path(d) / "equipo.xlsx"
+        pd.DataFrame({"Partido": ["Promedio", "Promedio adversarios", "A - B 2:1", "C - A 0:0"], "Equipo": ["A", "Adv", "A", "A"],
+                      "Posición": ["-", "-", "-", "-"], "Minutos jugados": [90] * 4, "Goles": [1, 0.5, 2, 0],
+                      "Remates": [12, 8, 16, 8], "xG": [1.4, 0.7, 1.9, 0.8]}).to_excel(src, index=False)
+        mp = Path(d) / "m.json"; mp.write_text('{"Partido": "jugador"}', encoding="utf-8")
+        out = Path(d) / "eq.csv"
+        subprocess.run([sys.executable, str(D / "normalizar_exportacion.py"), str(src), "--mapeo", str(mp), "--salida", str(out),
+                        "--competicion", "T", "--temporada", "T"], capture_output=True, text=True)
+        n = len(pd.read_csv(out)); res = Path(str(out).replace(".csv", "_resumen.csv"))
+        ef = pd.read_csv(out)["efectividad_tiro"].tolist()
+        if n != 2 or not res.exists() or ef[0] != 0.125: return False, f"filas {n}, resumen {res.exists()}, efectividad {ef}"
+        r = subprocess.run([sys.executable, str(SKILLS / "excel-scouting" / "scripts" / "excel_scouting.py"), "--salida", str(Path(d) / "x.xlsx")], capture_output=True, text=True)
+        import openpyxl
+        hojas = openpyxl.load_workbook(Path(d) / "x.xlsx").sheetnames
+        if "Supervisión" not in hojas: return False, f"hojas {hojas}"
+        return True, "2 filas resumen apartadas · efectividad 0.125 · hoja Supervisión"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=1); ap.add_argument("--sin-video", action="store_true"); ap.add_argument("--sin-navegador", action="store_true")
@@ -92,6 +115,7 @@ def main():
     a = ap.parse_args()
     pruebas = [("R1 validador acepta informe bueno", r1), ("R2 validador detecta informe malo", r2)]
     pruebas.append(("R6 datos, Excel y concordancia", r6))
+    pruebas.append(("R7 export de equipo y supervisión", r7))
     if not a.sin_video: pruebas.append(("R3 exportador de clips", r3))
     if not a.sin_navegador: pruebas.append(("R4 codificador en navegador", r4))
     if a.pdf_referencia:
