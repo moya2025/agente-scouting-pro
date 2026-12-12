@@ -8,7 +8,7 @@ Flujo:
                 diferencias línea a línea y una HUELLA (resumen criptográfico de lo que se va a aplicar)
   4. aplicar    SOLO con --confirmacion SI y la --huella mostrada al usuario. Si la propuesta cambió
                 después de enseñarla, la huella no coincide y no se aplica. Hace copia de seguridad,
-                aplica, registra en evolucion/REGISTRO.md y (opcional) pasa la regresión.
+                aplica, registra en evolucion/REGISTRO.md y valida los archivos de configuración.
   5. deshacer   restaura la copia de seguridad de un cambio aplicado.
 
 Uso:
@@ -19,9 +19,9 @@ Uso:
   python evolucion.py lista     --raiz CARPETA
 
 --raiz es la carpeta que se modifica: la carpeta del club (cambios sin código) o tu clon del repositorio del agente
-(cambios en skills y scripts). Nunca la copia instalada del plugin (la caché se sobrescribe al actualizar).
+(solo configuración del club). Los cambios de código requieren una revisión externa.
 """
-import argparse, datetime as dt, difflib, hashlib, json, shutil, subprocess, sys, re, os
+import argparse, datetime as dt, difflib, hashlib, json, shutil, subprocess, sys, re
 from pathlib import Path
 
 PROTEGIDAS = {"skills/reglas-scouting/SKILL.md", "skills/evolucionar-agente/scripts/evolucion.py"}
@@ -36,7 +36,7 @@ def segura(raiz, rel):
     cur = base
     for p in rel.parts:
         cur = cur / p
-        if cur.is_symlink() or getattr(cur, "is_junction", lambda: False)():
+        if cur.is_symlink() or getattr(cur, "is_junction", lambda: False)() or (cur.exists() and getattr(cur.lstat(), "st_file_attributes", 0) & 1024):
             raise SystemExit("Enlace no permitido")
     if not cur.resolve().is_relative_to(base.resolve()):
         raise SystemExit("Ruta fuera de la raíz")
@@ -56,6 +56,7 @@ def archivos_propuestos(w):
         rel = p.relative_to(base)
         segura(base, rel)
         if p.is_file():
+            if p.stat().st_nlink != 1: raise SystemExit("Enlace duro no permitido")
             if rel.as_posix() not in PERMITIDAS:
                 raise SystemExit("Archivo fuera de la lista permitida: " + rel.as_posix())
             archivos.append(rel)
@@ -68,18 +69,25 @@ def diferencias(raiz, w):
     trozos = []
     for rel in archivos_propuestos(w):
         actual = segura(raiz, rel)
+        if actual.exists() and (not actual.is_file() or actual.stat().st_nlink != 1): raise SystemExit("Destino no permitido")
+        if rel.suffix == ".json":
+            try:
+                valor = json.loads(segura(w, Path("propuesta") / rel).read_text(encoding="utf-8"))
+                if not isinstance(valor, (dict, list)): raise ValueError("JSON debe ser objeto o lista")
+            except ValueError as exc:
+                raise SystemExit("Configuración JSON inválida: " + str(exc))
         viejo = actual.read_text(encoding="utf-8").splitlines(keepends=True) if actual.exists() else []
         nuevo = (w / "propuesta" / rel).read_text(encoding="utf-8").splitlines(keepends=True)
         d = "".join(difflib.unified_diff(viejo, nuevo, f"actual/{rel}", f"propuesta/{rel}", n=2))
-        trozos.append((str(rel), "nuevo" if not actual.exists() else ("sin cambios" if not d else "modificado"), d))
+        trozos.append((rel.as_posix(), "nuevo" if not actual.exists() else ("sin cambios" if not d else "modificado"), d))
     return trozos
 
 
 def huella(trozos):
     h = hashlib.sha256()
     for rel, est, d in trozos:
-        h.update(f"{rel}|{est}|{d}".encode("utf-8"))
-    return h.hexdigest()[:12]
+        h.update(json.dumps([rel, est, d], ensure_ascii=False).encode("utf-8"))
+    return h.hexdigest()
 
 
 def registrar(raiz, linea):
@@ -96,7 +104,7 @@ def cmd_preparar(a):
     if w.exists(): sys.exit(f"Ya existe {w}. Usa otro --id o bórralo.")
     (w / "propuesta").mkdir(parents=True)
     plantilla = {"id": a.id, "titulo": a.titulo, "peticion_usuario": a.peticion, "interpretacion": "",
-                 "nivel": "1 parámetro/ficha (sin código) | 2 reglas, plantillas, botonera, skill en texto | 3 scripts o skill nueva",
+                 "nivel": "1 configuración del club (sin código)",
                  "antes": "", "despues": "", "diagrama_mermaid": "flowchart LR\n  A[Antes] --> B[Después]",
                  "impacto": [{"skill": "", "efecto": ""}], "riesgos": [], "como_probar": "", "estado": "borrador",
                  "creado": dt.datetime.now().isoformat(timespec="seconds")}
@@ -129,7 +137,7 @@ def cmd_propuesta(a):
     segura(w, "PROPUESTA.md").write_text("\n".join(md), encoding="utf-8")
     c["estado"] = "propuesto"; c["huella"] = hu; segura(w, "cambio.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"status": "ok", "summary": f"{len(trozos)} archivos · huella {hu}", "protegidos": prot,
-                      "artifacts": [strsegura(w, "PROPUESTA.md")],
+                      "artifacts": [str(segura(w, "PROPUESTA.md"))],
                       "next_actions": ["Enseña PROPUESTA.md y el esquema al usuario y pregunta si lo aplicas",
                                        f"Solo si responde SÍ: evolucion.py aplicar --id {a.id} --confirmacion SI --huella {hu}"]},
                      ensure_ascii=False, indent=1))
@@ -151,16 +159,37 @@ def cmd_aplicar(a):
             segura(resp, rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(destino, segura(resp, rel))
         else:
             nuevos.append(rel)
-        destino.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(w / "propuesta" / rel, destino)
+    registrar(a.raiz, f"- {dt.datetime.now().isoformat(timespec='seconds')} · {a.id} · inicio · {hu}")
+    escritos = []
+    try:
+        for rel, _, _ in trozos:
+            destino = segura(a.raiz, rel)
+            escritos.append(rel)
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(segura(w, Path("propuesta") / rel), destino)
+    except (OSError, SystemExit):
+        for rel in reversed(escritos):
+            destino = segura(a.raiz, rel)
+            copia = segura(resp, rel)
+            if copia.exists(): shutil.copy2(copia, destino)
+            elif destino.exists(): destino.unlink()
+        raise
     c.update(estado="aplicado", aplicado=dt.datetime.now().isoformat(timespec="seconds"), nuevos=nuevos, archivos=[str(r) for r, _, _ in trozos])
     segura(w, "cambio.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
     registrar(a.raiz, f"- {c['aplicado']} · {a.id} · aplicado · {', '.join(r for r, _, _ in trozos)} · {hu} · usuario (SÍ)")
     res = {"status": "ok", "summary": f"Aplicado {a.id}: {len(trozos)} archivos (copia en {resp})"}
     if a.pruebas:
-        reg = next((p for p in [Path(a.raiz) / "skills/evals-agente/scripts/regresion.py",
-                                Path(__file__).resolve().parents[2] / "evals-agente/scripts/regresion.py"] if p.exists()), None)
+        reg = Path(__file__).resolve().parents[2] / "evals-agente/scripts/regresion.py"
+        reg = reg if reg.is_file() else None
+        if not reg:
+            cmd_deshacer(a)
+            raise SystemExit("No se encuentra la regresión: cambio restaurado")
         if reg:
-            r = subprocess.run([sys.executable, str(reg), "--sin-video", "--sin-navegador"], capture_output=True, text=True, cwd=a.raiz)
+            try:
+                r = subprocess.run([sys.executable, str(reg), "--sin-video", "--sin-navegador"], capture_output=True, text=True, cwd=a.raiz, timeout=600)
+            except (OSError, subprocess.TimeoutExpired):
+                cmd_deshacer(a)
+                raise SystemExit("Regresión no ejecutada: cambio restaurado")
             res["pruebas"] = "pasan" if r.returncode == 0 else "FALLAN"; res["detalle_pruebas"] = r.stdout[-800:]
             if r.returncode != 0:
                 cmd_deshacer(a)
@@ -172,7 +201,14 @@ def cmd_deshacer(a):
     w = ws(a.raiz, a.id); c = json.loads(segura(w, "cambio.json").read_text(encoding="utf-8"))
     if a.confirmacion.strip().upper() not in ("SI", "SÍ"): sys.exit("No deshecho: hace falta --confirmacion SI del usuario.")
     if c.get("estado") != "aplicado": sys.exit("Solo se deshacen cambios aplicados.")
-    for rel in c.get("archivos", []):
+    if not c.get("archivos"): raise SystemExit("Registro de restauración incompatible o incompleto")
+    for rel in c["archivos"]:
+        if Path(rel).as_posix() not in PERMITIDAS: raise SystemExit("Archivo no permitido")
+        destino = segura(a.raiz, rel)
+        copia = segura(w, Path("respaldo") / rel)
+        if destino.exists() and (not destino.is_file() or destino.stat().st_nlink != 1): raise SystemExit("Destino no permitido")
+        if rel not in c.get("nuevos", []) and not copia.is_file(): raise SystemExit("Copia de respaldo ausente")
+    for rel in c["archivos"]:
         if Path(rel).as_posix() not in PERMITIDAS: raise SystemExit("Archivo no permitido")
         destino = segura(a.raiz, rel)
         if segura(w, Path("respaldo") / rel).exists(): shutil.copy2(segura(w, Path("respaldo") / rel), destino)
