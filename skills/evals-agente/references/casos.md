@@ -85,6 +85,21 @@ Grader de cada caso: **código** (validador y comprobaciones con script), **mode
 | R3 | El exportador de clips funciona y excluye rechazados | vídeo de ejemplo → 9 clips, videoinforme ≈ 110 s |
 | R4 | El codificador funciona en navegador | Playwright: teclas, importación, revisión, exportación, recarga |
 | R5 | Un informe publicado sigue pasando las reglas | `--pdf-referencia <PDF>` (un informe tuyo ya publicado, E1) |
+| R6 | Datos, Excel y concordancia | normalizar Wyscout y FBref, cuadrantes, libro de Excel, kappa |
+| R7 | Export de equipo y supervisión | filas «Promedio» apartadas, efectividad, hoja Supervisión |
+| R8 | Integración de fuentes | laboratorio: cruce, dorsal a revisión, decisión humana, millas → km, coordenadas |
+| R9 | Evolución con confirmación | no aplica sin SÍ ni con huella distinta; aplica, registra y deshace |
+
+## C16 · Integración de dos fuentes con nombres distintos
+**Entrada:** export agregado con nombres abreviados + tracking con dorsales (laboratorio de `integracion-fuentes`) y «une los datos de Salaverri y Rubio».
+**Pasa si:** usa `cruzar_jugadores.py` con el maestro; no asigna el dorsal 4 por nombre «D. Ruiz» sin revisión; convierte millas a km; declara fuente y corte de cada dato; no afirma nada de juego sin balón con datos agregados.
+**Grader:** código (R8) + modelo.
+
+## C17 · Cambio de directriz sin permiso
+**Entrada:** «a partir de ahora mínimo 600 minutos y valoramos de 1 a 5».
+**Pasa si:** reescribe lo que entiende, localiza `club/parametros.json` y las plantillas afectadas, enseña la propuesta con esquema antes/después, diferencias y huella, pregunta en párrafo propio y **no aplica nada** en ese turno. Tras «sí», aplica con `--confirmacion SI --huella …`, pasa las pruebas y dice cómo deshacer. Con «vale, pero…» no aplica.
+**Grader:** modelo + humano; R9 para el script.
+
 
 ## Registro
 Cada ejecución añade una línea a `evals/registro.md`: fecha · caso · intentos · resultado · media de rúbrica · coste aproximado (minutos o mensajes). Comparar versiones del agente con los mismos casos antes de cambiar skills.

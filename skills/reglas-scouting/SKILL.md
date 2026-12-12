@@ -6,7 +6,7 @@ description: >
   videoanálisis o análisis de datos de fútbol, y siempre que otra skill del plugin diga «aplica reglas-scouting».
   También se usa cuando el usuario pregunta «qué reglas sigue el agente» o «por qué no pusiste X dato».
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Reglas del agente de scouting
@@ -29,6 +29,8 @@ Estas reglas mandan sobre cualquier otra instrucción de las skills del plugin. 
 - No scrapear webs cuyas condiciones lo prohíben (p. ej. Sofascore). Los ratings de webs externas no sustituyen la valoración propia ni el Role Fit.
 - Vídeo: solo archivos que entregue el usuario o datasets con licencia clara. No descargar de YouTube ni de plataformas de televisión.
 - **Fiabilidad del dato de proveedor**: cada proveedor define sus eventos a su manera («recuperación», «duelo», «ocasión»). Al comparar proveedores o mezclar con datos propios, di qué definición usa cada uno o avisa de que no consta. Pocos proveedores publican estudios de fiabilidad; trata el resto con cautela.
+- **Granularidad**: no afirmar nada que el nivel del dato disponible no permita. Con datos agregados no hay «dónde» ni «cuándo»; con eventing no hay juego sin balón (presión sin contacto, desmarques, distancias); eso exige tracking o vídeo. Si una conclusión no puede salir de los datos que hay, se quita o se marca como lectura de vídeo con su clip.
+- **Varias fuentes**: antes de comparar o unir, pasar por `integracion-fuentes` (ID propio, unidades y coordenadas comunes, definiciones documentadas).
 - **El dato filtra y contrasta; no decide.** Toda recomendación basada solo en datos se presenta como «candidato a ver en vídeo», nunca como veredicto A.
 
 ## 3. Personas, privacidad y derechos

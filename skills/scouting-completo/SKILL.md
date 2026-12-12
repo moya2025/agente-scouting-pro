@@ -27,6 +27,7 @@ Aplica `reglas-scouting` antes de empezar. El orquestador no escribe el informe:
 | Contexto de partido, equipo y liga | `contexto-observacion` |
 | Seguir a un jugador durante meses, parte mensual | `seguimiento-jugador` |
 | Exportaciones, por 90, cuadrantes, radar, similares | `datos-plataformas` |
+| Varias fuentes: IDs, nombres, unidades, coordenadas | `integracion-fuentes` |
 | Vídeo: codificar, marcas libres, clips, videoinforme | `videoanalisis-scouting` |
 | Instrumento de observación y concordancia | `observacion-sistematica` |
 | Rival: fases, goles por carril, ABP, plan | `analisis-rival` |
@@ -38,6 +39,7 @@ Aplica `reglas-scouting` antes de empezar. El orquestador no escribe el informe:
 | Control de calidad | `evaluar-informe` · decisiones dudosas `consejo-veredicto` |
 | Correcciones del usuario | `aprendizaje-scout` · medir el agente `evals-agente` |
 | Material de un curso o clase | `ingesta-clases` |
+| Cambiar el agente (directrices, parámetros, skills) | `evolucionar-agente` (propone; aplica solo con SÍ) |
 
 ## 1. Encargo (1 minuto)
 Convierte la petición en un encargo explícito y muéstralo en 3–5 líneas:

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agente Scouting Pro · manual técnico</title>
+<meta name="claude:search" content="Manual técnico de un agente de IA para scouting de fútbol: mapa conceptual, arquitectura, flujos de procesos y de datos en diagramas, instalación local en Windows y ejecución manual de cada skill y script. Notas funcionales y técnicas para responder preguntas. Formato de documentación técnica de una sola columna.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--ac:light-dark(#1d2bd8,#8d97ff);--mut:light-dark(#5d6170,#a3a7b8);--ln:light-dark(#e3e5ec,#262838);--sf:light-dark(#f4f5f9,#161827);--fun:light-dark(#eef0ff,#181b3a);--tec:light-dark(#f3f4f6,#1b1c27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1}
+a{color:var(--ac)}code{font:14px "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--ac);color:#fff;padding:48px 20px 40px}.hero>div{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);margin:0 0 12px;color:#fff}.hero p{margin:0 0 8px;opacity:.92;max-width:60ch}
+.hero .k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hero .k b{display:block;font:600 40px/1 Spectral,serif}.hero .k span{font-size:13px;opacity:.85}
+.hero .k div{border-top:2px solid rgba(255,255,255,.5);padding-top:10px}
+@media(max-width:760px){.hero>div{grid-template-columns:minmax(0,1fr)}}
+nav.scroll{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--ln);background:var(--bg);white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;font-size:13.5px;padding:8px 10px;border-radius:6px;color:var(--ink)}nav.scroll a:hover{background:var(--sf)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+</style>
+<header class="hero"><div><div><h1>Agente Scouting Pro · manual técnico</h1>
+<p>Cómo está construido, cómo se instala en tu ordenador y cómo se ejecuta cada skill a mano o con Claude. Con notas funcionales y técnicas para responder preguntas.</p>
+<p style="font-size:14px;opacity:.8">v0.5.0 · 12/12/2026 · copia en GitHub: docs/MANUAL_TECNICO.md</p></div>
+<div class="k"><div><b>27</b><span>skills</span></div><div><b>5</b><span>subagentes</span></div><div><b>17</b><span>scripts Python</span></div><div><b>9</b><span>pruebas de regresión</span></div><div><b>3</b><span>modos: con IA, manual, híbrido</span></div><div><b>0</b><span>cambios sin tu SÍ</span></div></div></div></header>
+<nav class="scroll" aria-label="Secciones"><a href="#0-en-una-frase">0. En una frase</a><a href="#1-mapa-conceptual">1. Mapa conceptual</a><a href="#2-arquitectura">2. Arquitectura</a><a href="#3-flujo-de-procesos">3. Flujo de procesos</a><a href="#4-flujo-de-datos">4. Flujo de datos</a><a href="#5-instalacion-local-windows-paso-a-paso">5. Instalación local (Windows, paso a paso)</a><a href="#6-modos-de-ejecucion">6. Modos de ejecución</a><a href="#7-skills-que-hacen-y-como-se-ejecutan">7. Skills: qué hacen y cómo se ejecutan</a><a href="#8-subagentes">8. Subagentes</a><a href="#9-configuracion">9. Configuración</a><a href="#10-calidad-y-pruebas">10. Calidad y pruebas</a><a href="#11-seguridad-licencias-y-limites">11. Seguridad, licencias y límites</a><a href="#12-diagnostico-rapido">12. Diagnóstico rápido</a><a href="#13-preguntas-frecuentes-para-responder-a-terceros">13. Preguntas frecuentes (para responder a terceros)</a><a href="#14-glosario-tecnico">14. Glosario técnico</a></nav>
+<style>
+main{max-width:900px;margin:auto;padding:24px 18px 80px}main h2{font-size:clamp(26px,3.4vw,34px);margin:56px 0 14px;padding-top:12px;border-top:3px solid var(--ac)}
+main h3{font-size:21px;margin:30px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--ln)}th{font-weight:600;background:var(--sf)}
+pre{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:14px;position:relative;font-size:13.5px;line-height:1.5}pre code{font-size:13.5px}
+blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--mut);background:var(--tec);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}
+blockquote.fun{border-color:var(--ac);background:var(--fun)}
+figure.diag{margin:18px 0;padding:16px;border:1px solid var(--ln);border-radius:10px;background:light-dark(#fff,#11131f);overflow-x:auto}figure.diag pre{background:none;border:0;padding:0}
+.copy{position:absolute;top:8px;right:8px;font:600 12px Inter,sans-serif;padding:6px 10px;border-radius:6px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}
+li{margin:3px 0}
+</style>
+<main>
+<p>Versión del manual: 1.0 · 12/12/2026 · para agente-scouting <strong>v0.5.0</strong><br />
+Autor: Luis Mariano Moyano · Uso interno y soporte técnico</p>
+<p>Este manual explica cómo está construido el agente, cómo instalarlo y ejecutarlo en un ordenador propio, y cómo responder a preguntas técnicas y funcionales. Cada apartado tiene dos tipos de nota:</p>
+<ul>
+<li><strong>Funcional</strong> (recuadro azul): lo que hace y por qué importa para un departamento de scouting.</li>
+<li><strong>Técnico</strong> (recuadro gris): cómo está hecho, de qué depende y dónde puede fallar.</li>
+</ul>
+<p>El manual de uso para scouts (fichas de cada skill con ejemplos) está en el proyecto: <code>scouting/agente/MANUAL_SKILLS.md</code>.</p>
+<hr />
+<h2 id="0-en-una-frase">0. En una frase</h2>
+<p>Un <strong>plugin de Claude</strong> con 27 skills (instrucciones especializadas), 5 subagentes y 17 scripts de Python. Hace el trabajo de un departamento de scouting: investigar, analizar datos y vídeo, redactar informes, evaluarlos y aprender de las correcciones, con reglas de verdad y privacidad que no se pueden saltar.</p>
+<blockquote class="fun"><p><strong>Funcional</strong> · La IA razona y redacta; los scripts calculan, convierten y validan. Lo que tiene que ser exacto (por 90, cruces, coordenadas, validación) no lo hace la IA de memoria, lo hace un script que se puede repetir.</p>
+<p><strong>Técnico</strong> · Formato de plugin de Claude Code (<code>.claude-plugin/plugin.json</code> + <code>marketplace.json</code>), skills en <code>skills/*/SKILL.md</code> con frontmatter YAML y subagentes en <code>agents/*.md</code>. Patrones de ECC (Everything Claude Code, MIT): reglas, memoria, orquestador con recuperación iterativa, bucle generador–evaluador, consejo, evals y aprendizaje continuo.</p>
+</blockquote>
+<hr />
+<h2 id="1-mapa-conceptual">1. Mapa conceptual</h2>
+<figure class="diag"><pre class="mermaid">mindmap
+  root((Agente Scouting Pro))
+    Base
+      reglas-scouting
+      ficha-club
+      config/parametros.json
+    Proceso
+      fase-cantidad
+      fase-calidad
+      seguimiento-jugador
+    Jugador
+      investigacion-jugador
+      analisis-individual
+      perfil-persona
+      talento-cantera
+      contexto-observacion
+    Equipo
+      analisis-rival
+      once-ideal
+      departamento-scouting
+    Datos
+      datos-plataformas
+      integracion-fuentes
+      excel-scouting
+      powerbi-scouting
+    Video
+      videoanalisis-scouting
+      observacion-sistematica
+    Informes y calidad
+      informe-scouting-jugador
+      evaluar-informe
+      consejo-veredicto
+      evals-agente
+    Evolucion
+      aprendizaje-scout
+      evolucionar-agente
+      ingesta-clases
+    Orquestador
+      scouting-completo
+</pre></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Qué es</th>
+<th>Archivos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reglas</td>
+<td>Lo que el agente cumple siempre (verdad, fuentes, privacidad, estilo, granularidad)</td>
+<td><code>skills/reglas-scouting/</code></td>
+</tr>
+<tr>
+<td>Memoria del club</td>
+<td>Modelo de juego, perfiles, escala, botonera, parámetros</td>
+<td><code>club/ficha_club.md</code>, <code>club/botonera_club.json</code>, <code>club/parametros.json</code></td>
+</tr>
+<tr>
+<td>Especialistas</td>
+<td>Subagentes con contexto propio</td>
+<td><code>agents/*.md</code></td>
+</tr>
+<tr>
+<td>Skills</td>
+<td>Conocimiento y procedimiento por tema</td>
+<td><code>skills/*/SKILL.md</code> + <code>references/</code></td>
+</tr>
+<tr>
+<td>Herramientas</td>
+<td>Scripts deterministas y páginas offline</td>
+<td><code>skills/*/scripts/</code>, <code>skills/*/assets/</code></td>
+</tr>
+<tr>
+<td>Calidad</td>
+<td>Validador, rúbrica, consejo, regresión, casos</td>
+<td><code>evaluar-informe</code>, <code>consejo-veredicto</code>, <code>evals-agente</code></td>
+</tr>
+<tr>
+<td>Evolución</td>
+<td>Correcciones → instintos → cambios confirmados</td>
+<td><code>aprendizaje-scout</code>, <code>evolucionar-agente</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-arquitectura">2. Arquitectura</h2>
+<figure class="diag"><pre class="mermaid">flowchart TB
+  U[Usuario: scout, analista, DD] --&gt;|lenguaje natural| C[Claude: Claude Code o escritorio]
+  C --&gt;|carga según la petición| SK[Skills SKILL.md]
+  C --&gt;|delegación| AG[Subagentes: investigador, analista-datos, analista-video, redactor, evaluador]
+  SK --&gt; SC[Scripts Python y páginas HTML]
+  AG --&gt; SC
+  SC &lt;--&gt; WD[(Carpeta de trabajo: club/, jugadores/, partidos/, exportaciones/)]
+  C &lt;--&gt; WEB[(Web pública: solo investigación)]
+  SK -.lee.-&gt; CFG[config/parametros.json]
+  WD -.manda sobre.-&gt; CFG
+</pre></figure>
+<blockquote class="fun"><p><strong>Funcional</strong> · El usuario habla con Claude; Claude decide qué skill aplica. Los datos del club se quedan en la carpeta de trabajo del usuario.</p>
+<p><strong>Técnico</strong> · Las skills se cargan por <em>progressive disclosure</em>: Claude ve el nombre y la descripción de cada una y solo lee el <code>SKILL.md</code> completo (y sus <code>references/</code>) cuando la petición encaja. Los subagentes tienen su propia ventana de contexto. El evaluador <strong>no ve la conversación</strong> para no anclarse en el borrador. Los scripts son Python estándar y se pueden ejecutar sin IA.</p>
+</blockquote>
+<h3 id="estructura-del-repositorio">Estructura del repositorio</h3>
+<pre><code>agente-scouting-pro/
+├── .claude-plugin/plugin.json        manifiesto (nombre, versión, licencia)
+├── .claude-plugin/marketplace.json   marketplace privado «scouting-pro»
+├── agents/                           5 subagentes
+├── skills/                           27 skills (SKILL.md + references/ + scripts/ + assets/)
+├── config/parametros.json            parámetros por defecto
+├── docs/                             MANUAL_TECNICO.md (este), MANUAL_SKILLS.md
+├── CHANGELOG.md · README.md · LICENSE · NOTICE.md
+</code></pre>
+<hr />
+<h2 id="3-flujo-de-procesos">3. Flujo de procesos</h2>
+<h3 id="31-encargo-completo-orquestador-scouting-completo">3.1 Encargo completo (orquestador <code>scouting-completo</code>)</h3>
+<figure class="diag"><pre class="mermaid">flowchart LR
+  P[Petición] --&gt; E[Encargo explícito: tipo, sujeto, club, material]
+  E --&gt; F[Lee ficha-club y reglas]
+  F --&gt; I[investigador-jugador]
+  F --&gt; D[analista-datos]
+  F --&gt; V[analista-video]
+  I --&gt; R[redactor-informes]
+  D --&gt; R
+  V --&gt; R
+  R --&gt; EV{evaluador-informes}
+  EV --&gt;|NO APTO: correcciones| R
+  EV --&gt;|APTO| CV{¿veredicto dudoso?}
+  CV --&gt;|sí| CO[consejo-veredicto: 3 voces]
+  CV --&gt;|no| ENT[Entrega + seguimiento]
+  CO --&gt; ENT
+  I -.hueco que cambia el veredicto: máx. 3 ciclos.-&gt; I
+</pre></figure>
+<blockquote class="fun"><p><strong>Funcional</strong> · Igual que un departamento: el jefe reparte, cada especialista entrega su parte, alguien redacta y otro revisa. Nada se entrega sin pasar la revisión.</p>
+<p><strong>Técnico</strong> · Recuperación iterativa con un máximo de 3 ciclos de preguntas al investigador (<code>proceso.max_ciclos_investigacion</code>). Bucle generador–evaluador con un máximo de 3 iteraciones (<code>proceso.max_iteraciones_evaluador</code>). APTO = media de la rúbrica ≥ 4 y criterios críticos ≥ 4. Contrato de observación en cada paso: <code>status, summary, checks, next_actions, artifacts</code>.</p>
+</blockquote>
+<h3 id="32-ciclo-de-temporada">3.2 Ciclo de temporada</h3>
+<figure class="diag"><pre class="mermaid">flowchart LR
+  A[Cantidad · ago–dic: ver mucho, filtrar, 10 por puesto] --&gt; B[Calidad · ene–abr: 6–7 visionados, cruces, lista corta 15–20]
+  B --&gt; C[Decisión · may–jun: perfil, economía, adaptación]
+  C --&gt; D[Auditoría anual del proceso]
+  D --&gt; A
+</pre></figure>
+<h3 id="33-evolucion-del-agente-siempre-con-confirmacion">3.3 Evolución del agente (siempre con confirmación)</h3>
+<figure class="diag"><pre class="mermaid">sequenceDiagram
+  participant U as Usuario
+  participant A as Agente (evolucionar-agente)
+  participant S as evolucion.py
+  U-&gt;&gt;A: «A partir de ahora mínimo 600 minutos»
+  A-&gt;&gt;A: Entender, localizar archivos, calcular impacto
+  A-&gt;&gt;S: preparar + escribir propuesta en .evolucion/&lt;id&gt;/
+  S--&gt;&gt;A: PROPUESTA.md (esquema, diff, huella)
+  A-&gt;&gt;U: Esquema antes/después + diferencias + «¿Aplico?»
+  alt SÍ explícito
+    U-&gt;&gt;A: SÍ
+    A-&gt;&gt;S: aplicar --confirmacion SI --huella X --pruebas
+    S--&gt;&gt;A: copia de seguridad, aplicado, registro, regresión
+    A-&gt;&gt;U: Hecho + cómo deshacer
+  else cualquier otra respuesta
+    A-&gt;&gt;U: No se aplica nada
+  end
+</pre></figure>
+<blockquote class="fun"><p><strong>Funcional</strong> · Cualquiera puede adaptar el agente con sus palabras. Nunca cambia solo.</p>
+<p><strong>Técnico</strong> · La <em>huella</em> es un SHA-256 (12 caracteres) del diff mostrado. Si la propuesta cambia después de enseñarla, <code>aplicar</code> se niega. Copia de seguridad en <code>.evolucion/&lt;id&gt;/respaldo/</code> y registro en <code>evolucion/REGISTRO.md</code>. <code>deshacer</code> también pide confirmación. Prueba R9.</p>
+</blockquote>
+<hr />
+<h2 id="4-flujo-de-datos">4. Flujo de datos</h2>
+<figure class="diag"><pre class="mermaid">flowchart TB
+  subgraph Fuentes
+    W[Wyscout / InStat / BeSoccer export Excel]
+    FB[FBref CSV/Excel]
+    SB[StatsBomb Open Data eventos]
+    TR[Tracking / GPS]
+    MV[Vídeo propio .mp4]
+    WEB[Web pública]
+  end
+  W --&gt; N[normalizar_exportacion.py]
+  FB --&gt; N
+  N --&gt; IF[integracion-fuentes: cruzar_jugadores, unificar_unidades, unificar_coordenadas]
+  SB --&gt; IF
+  TR --&gt; IF
+  IF --&gt; M[(Modelo homogéneo: ID propio, unidades y coordenadas comunes)]
+  M --&gt; G[graficos_scouting.py: cuadrantes, ranking, radar]
+  M --&gt; X[excel_scouting.py]
+  M --&gt; PB[modelo_powerbi.py]
+  MV --&gt; COD[CODIFICADOR.html] --&gt; EVT[eventos.csv] --&gt; CL[exportar_clips.py: clips + videoinforme]
+  EVT --&gt; K[concordancia.py: kappa]
+  WEB --&gt; DOS[dossier.md con fuente y fecha]
+  G --&gt; INF[Informe HTML]
+  DOS --&gt; INF
+  CL --&gt; INF
+  INF --&gt; PDF[herramientas_informe.py render] --&gt; VAL[validar_informe.py] --&gt; RUB[Rúbrica del evaluador]
+</pre></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Entrada</th>
+<th>Salida</th>
+<th>Regla que protege</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normalizar</td>
+<td>Excel/CSV de plataforma</td>
+<td><code>*_normalizado.csv</code> + <code>*_calidad.json</code> (+ <code>*_resumen.csv</code>)</td>
+<td>Columnas canónicas, por 90 con mínimo de minutos, filas de promedio apartadas</td>
+</tr>
+<tr>
+<td>Integrar</td>
+<td>Varias fuentes</td>
+<td><code>cruce/</code> + datos convertidos + dibujo</td>
+<td>ID propio; el dorsal no es ID; revisión humana de dudosos; unidades y coordenadas comunes</td>
+</tr>
+<tr>
+<td>Analizar</td>
+<td>CSV normalizado</td>
+<td>PNG con población y fuente al pie</td>
+<td>Sin percentiles entre ligas; un solo modelo de xG por comparación</td>
+</tr>
+<tr>
+<td>Vídeo</td>
+<td>.mp4 propio</td>
+<td><code>eventos.csv</code>, clips, videoinforme</td>
+<td>Solo vídeo con derecho de uso; la IA propone, el analista decide</td>
+</tr>
+<tr>
+<td>Informe</td>
+<td>dossier + datos + vídeo</td>
+<td>HTML → PDF</td>
+<td>Consta frente a lectura; cada cifra con fuente y corte</td>
+</tr>
+<tr>
+<td>Calidad</td>
+<td>PDF</td>
+<td>APTO / NO APTO</td>
+<td>Validador automático + rúbrica de 8 criterios</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="tec"><p><strong>Técnico</strong> · Todos los scripts devuelven un JSON con <code>status</code> (ok / aviso / error), <code>summary</code>, <code>checks</code>, <code>next_actions</code> y <code>artifacts</code>, y un código de salida distinto de 0 si hay error. Así el agente (o un pipeline) sabe qué hacer después sin interpretar texto.</p>
+</blockquote>
+<hr />
+<h2 id="5-instalacion-local-windows-paso-a-paso">5. Instalación local (Windows, paso a paso)</h2>
+<h3 id="51-requisitos">5.1 Requisitos</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Para qué</th>
+<th>Obligatorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 3.10+ (64 bits)</td>
+<td>Todos los scripts</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>pandas openpyxl matplotlib</code></td>
+<td>Datos, Excel, gráficos</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>ffmpeg</td>
+<td>Clips, videoinforme, transcripción</td>
+<td>Para vídeo</td>
+</tr>
+<tr>
+<td>Chrome o Edge</td>
+<td>Codificador offline</td>
+<td>Para vídeo</td>
+</tr>
+<tr>
+<td><code>playwright</code> + Chromium</td>
+<td>Render de PDF y test del codificador</td>
+<td>Para informes PDF</td>
+</tr>
+<tr>
+<td>poppler (<code>pdftotext</code>, <code>pdftoppm</code>)</td>
+<td>Validador sobre PDF</td>
+<td>Recomendado</td>
+</tr>
+<tr>
+<td><code>faster-whisper</code>, <code>imageio-ffmpeg</code></td>
+<td>Transcribir clases</td>
+<td>Opcional</td>
+</tr>
+<tr>
+<td><code>rapidfuzz</code></td>
+<td>Cruce de nombres más fino (si no, usa difflib)</td>
+<td>Opcional</td>
+</tr>
+<tr>
+<td>Git + cuenta de GitHub con acceso al repo</td>
+<td>Clonar y actualizar</td>
+<td>Sí (repo privado)</td>
+</tr>
+<tr>
+<td>Claude Code o Claude escritorio</td>
+<td>Usar el agente con IA</td>
+<td>Para el modo con IA</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-comandos-powershell-normal-no-como-administrador">5.2 Comandos (PowerShell <strong>normal</strong>, no como administrador)</h3>
+<pre><code class="language-powershell"># 1. Carpeta de trabajo
+mkdir &quot;D:\ScoutingPro&quot;; cd &quot;D:\ScoutingPro&quot;
+
+# 2. Clonar el agente (repositorio privado: inicia sesión con tu cuenta)
+git clone https://github.com/moya2025/agente-scouting-pro.git
+
+# 3. Entorno de Python propio (evita Pythons rotos o ajenos)
+python -m venv venv           # si «python» no existe: winget install -e --id Python.Python.3.12
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+.\venv\Scripts\python.exe -m pip install pandas openpyxl matplotlib playwright rapidfuzz imageio-ffmpeg
+.\venv\Scripts\python.exe -m playwright install chromium
+
+# 4. ffmpeg (si no lo tienes)
+winget install -e --id Gyan.FFmpeg      # cierra y vuelve a abrir PowerShell
+
+# 5. Comprobar
+.\venv\Scripts\python.exe agente-scouting-pro\skills\evals-agente\scripts\regresion.py
+</code></pre>
+<p>Esperado: R1–R9 en <code>PASS^1</code>. Sin Playwright o ffmpeg, R3 y R4 salen como OMITIDA.</p>
+<h3 id="53-conectar-el-agente-a-claude">5.3 Conectar el agente a Claude</h3>
+<ul>
+<li><strong>Claude Code</strong> (terminal, dentro de <code>D:\ScoutingPro</code>):
+  <code>/plugin marketplace add moya2025/agente-scouting-pro      # desde GitHub
+  /plugin marketplace add D:\ScoutingPro\agente-scouting-pro # o desde tu clon local
+  /plugin install agente-scouting@scouting-pro</code>
+  Para actualizar: <code>/plugin marketplace update scouting-pro</code>.</li>
+<li><strong>Claude escritorio o web:</strong> instala el archivo <code>agente-scouting.plugin</code> desde la tarjeta del archivo.</li>
+</ul>
+<blockquote class="tec"><p><strong>Técnico</strong> · El plugin instalado vive en la caché de Claude y se sobrescribe al actualizar. Por eso las personalizaciones van en la carpeta del club (<code>club/</code>) y los cambios de código en tu clon del repo. Después se publica una versión nueva y se reinstala.</p>
+</blockquote>
+<h3 id="54-carpeta-de-trabajo">5.4 Carpeta de trabajo</h3>
+<pre><code>D:\ScoutingPro\
+├── agente-scouting-pro\        clon del agente (código)
+├── venv\                        Python del agente
+├── club\                        ficha_club.md · botonera_club.json · parametros.json · maestro.csv · equipos_alias.csv
+├── jugadores\&lt;apellido&gt;\        dossier.md · seguimiento.md · datos.md · video.md · informes\
+├── partidos\&lt;fecha_rival&gt;\      partido.mp4 · eventos.csv · clips\ · videoinforme.mp4
+├── exportaciones\               Excel/CSV de plataformas
+├── integracion\                 fuentes.md · cruce_&lt;proveedor&gt;\ · datos convertidos
+├── departamento\                Excel de scouting · cuadros de mando · onces
+└── evolucion\REGISTRO.md        cambios aplicados al agente o al club
+</code></pre>
+<h3 id="55-problemas-tipicos-en-windows-ya-vistos">5.5 Problemas típicos en Windows (ya vistos)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Could not find platform independent libraries &lt;prefix&gt;</code> / <code>No module named pip</code></td>
+<td><code>py</code> apunta a un Python ajeno o roto (p. ej. el de un runner de CI)</td>
+<td>Usa el venv: <code>.\venv\Scripts\python.exe</code></td>
+</tr>
+<tr>
+<td>«Una directiva de Control de aplicaciones bloqueó este archivo» al importar <code>av</code></td>
+<td>Smart App Control bloquea DLL sin firmar (PyAV)</td>
+<td><code>transcribir.py</code> decodifica con ffmpeg (<code>imageio-ffmpeg</code>). No desactives la protección</td>
+</tr>
+<tr>
+<td><code>The requested operation is not permitted from an administrator context</code> en winget</td>
+<td>PowerShell abierto como administrador</td>
+<td>Abre PowerShell normal o instala por <code>pip</code></td>
+</tr>
+<tr>
+<td><code>cd</code> falla con espacios</td>
+<td>Ruta sin comillas</td>
+<td><code>cd "D:\curso scouting\grabaciones"</code></td>
+</tr>
+<tr>
+<td><code>FileNotFoundError: [WinError 2]</code> al cortar clips o transcribir</td>
+<td>No hay ffmpeg en el PATH</td>
+<td>Instálalo y reabre PowerShell, o <code>pip install imageio-ffmpeg</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-modos-de-ejecucion">6. Modos de ejecución</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Qué funciona</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A · Con Claude</strong></td>
+<td>Todo: razonar, investigar, redactar, decidir, orquestar</td>
+<td>Lenguaje natural en Claude Code o escritorio, con la carpeta de trabajo abierta</td>
+</tr>
+<tr>
+<td><strong>B · Manual, sin IA</strong></td>
+<td>Todos los scripts y el codificador</td>
+<td>Comandos de la sección 7, con el Python del venv</td>
+</tr>
+<tr>
+<td><strong>C · Híbrido</strong></td>
+<td>Codificas y cortas sin conexión; Claude razona después sobre tus archivos</td>
+<td>B sin internet + A cuando hay conexión</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="fun"><p><strong>Funcional</strong> · Lo que es herramienta funciona sin internet; lo que es juicio necesita a Claude; lo que es buscar fuera necesita la web.</p>
+</blockquote>
+<hr />
+<h2 id="7-skills-que-hacen-y-como-se-ejecutan">7. Skills: qué hacen y cómo se ejecutan</h2>
+<p>Convención de los comandos: <code>PY = .\venv\Scripts\python.exe</code> y <code>S = agente-scouting-pro\skills</code>.</p>
+<h3 id="71-base">7.1 Base</h3>
+<p><strong><code>reglas-scouting</code></strong> · Normas que mandan sobre todo lo demás.
+- Funcional: no inventar, cifra con fuente y corte, consta frente a lectura, privacidad y menores, derechos de vídeo y foto, estilo, granularidad, el dato filtra pero no decide.
+- Técnico: sin script. La aplican el validador (<code>config_validador.json</code>) y la rúbrica. Las secciones 1–3 no se pueden relajar (<code>evolucionar-agente</code> lo bloquea).
+- Pídelo así: se carga sola · «¿qué reglas sigues?».</p>
+<p><strong><code>ficha-club</code></strong> · Memoria del club.
+- Funcional: identidad, modelo de juego, perfiles por puesto (imprescindibles, deseables, descartantes), escala, condiciones de la búsqueda, botonera.
+- Técnico: archivos <code>club/ficha_club.md</code> y <code>club/botonera_club.json</code>. Plantilla y ejemplo ficticio en <code>references/</code>.
+- Pídelo así: «configura mi club», «el perfil del central que buscamos».</p>
+<h3 id="72-orquestacion">7.2 Orquestación</h3>
+<p><strong><code>scouting-completo</code></strong> · Orquestador (ver 3.1).
+- Pídelo así: «informe completo de X para mi club», «necesito un lateral izquierdo sub-23».
+- Técnico: lanza subagentes en paralelo cuando no dependen entre sí. Mapa de skills en la sección 0 de su <code>SKILL.md</code>.</p>
+<h3 id="73-proceso">7.3 Proceso</h3>
+<p><strong><code>fase-cantidad</code></strong> · Ver mucho y filtrar.
+- Funcional: plan semanal sin solapes, hojas de partido, embudo trazable, búsquedas vivas, 10 por puesto.
+- Manual: <code>PY S\excel-scouting\scripts\excel_scouting.py --salida departamento\SCOUTING.xlsx</code> (hojas Control de partidos y Supervisión).</p>
+<p><strong><code>fase-calidad</code></strong> · Contrastar.
+- Funcional: 6–7 visionados en contextos distintos, un informe por partido, fiabilidad intra e interobservador, lista corta.
+- Manual: concordancia (ver <code>observacion-sistematica</code>).</p>
+<p><strong><code>seguimiento-jugador</code></strong> · Expediente vivo.
+- Funcional: entradas fechadas, tendencia (últimas 3), criterios de cambio de veredicto, alertas, parte mensual.
+- Técnico: Markdown en <code>jugadores/&lt;apellido&gt;/seguimiento.md</code> con formato en <code>references/formato_expediente.md</code>. Puede programarse como tarea mensual.</p>
+<h3 id="74-jugador">7.4 Jugador</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Funcional</th>
+<th>Técnico / modo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>investigacion-jugador</code> (subagente <code>investigador-jugador</code>)</td>
+<td>Dossier con fuente y fecha por dato, discrepancias y huecos</td>
+<td>Web pública; no rodea bloqueos ni hace scraping prohibido</td>
+</tr>
+<tr>
+<td><code>analisis-individual</code></td>
+<td>Cuatro bloques, tres factores, veredicto A/B/C y potencial</td>
+<td>Juicio de Claude con la ficha del club</td>
+</tr>
+<tr>
+<td><code>perfil-persona</code></td>
+<td>Trayectoria, entorno, adaptación, lesiones públicas</td>
+<td>Solo información pública y profesional</td>
+</tr>
+<tr>
+<td><code>talento-cantera</code></td>
+<td>Edad relativa, maduración, biobanding, juego deliberado, especialización</td>
+<td>Reglas de menores reforzadas</td>
+</tr>
+<tr>
+<td><code>contexto-observacion</code></td>
+<td>Contextos a cubrir (casa/fuera, rival, marcador, rol, liga)</td>
+<td>Usa el campo <code>contexto</code> del codificador</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="75-equipo-y-departamento">7.5 Equipo y departamento</h3>
+<p><strong><code>analisis-rival</code></strong> · Fases, goles por carril, ABP, zonas, portero rival, plan de partido.
+- Manual: hoja «Registro de goles» del Excel + <code>exportar_clips.py</code> agrupado por fase.</p>
+<p><strong><code>once-ideal</code></strong> · Onces y plantilla fantasma.
+- Manual: <code>PY S\once-ideal\scripts\once_ideal.py once.csv --sistema 4-3-3 --titulo "Once · Jornada 15" --salida departamento\once_j15</code> → SVG + PNG.</p>
+<p><strong><code>departamento-scouting</code></strong> · Listados, DAFO, ranking, trimestral, auditoría anual del proceso, roles.</p>
+<h3 id="76-datos">7.6 Datos</h3>
+<p><strong><code>datos-plataformas</code></strong> (subagente <code>analista-datos</code>)</p>
+<pre><code class="language-powershell">PY S\datos-plataformas\scripts\normalizar_exportacion.py exportaciones\wyscout.xlsx --competicion &quot;1RFEF G2&quot; --temporada 2026-27
+PY S\datos-plataformas\scripts\graficos_scouting.py cuadrantes exportaciones\wyscout_normalizado.csv --x duelos_aereos --y duelos_aereos_ganados_pct --posicion DC --min-minutos 900 --destacar &quot;Nombre&quot;
+PY S\datos-plataformas\scripts\graficos_scouting.py ranking exportaciones\wyscout_normalizado.csv --metrica goles_p90 --top 20
+PY S\datos-plataformas\scripts\graficos_scouting.py radar exportaciones\wyscout_normalizado.csv --jugadores &quot;A;B&quot; --metricas &quot;goles_p90,xg_p90,tiros_p90&quot;
+</code></pre>
+<ul>
+<li>Técnico: detecta la fuente (Wyscout, FBref, BeSoccer, genérica con <code>--mapeo</code>). FBref: <code>header=1</code> y <code>.1</code> = por 90. Aparta las filas «Promedio». Calcula <code>*_p90</code>, <code>efectividad_tiro</code>, <code>goles_menos_xg</code> y <code>muestra_suficiente</code>. El mínimo de minutos sale de <code>club/parametros.json</code>.</li>
+</ul>
+<p><strong><code>integracion-fuentes</code></strong> (nuevo en v0.5)</p>
+<pre><code class="language-powershell">PY S\integracion-fuentes\scripts\cruzar_jugadores.py --maestro club\maestro.csv --fuente exportaciones\wyscout.csv --proveedor wyscout --nombre Jugador --equipo Equipo --temporada Temporada --nacimiento Nacimiento --alias-equipos club\equipos_alias.csv --unico --salida integracion\cruce_wyscout
+PY S\integracion-fuentes\scripts\unificar_unidades.py exportaciones\gps.csv --conv &quot;Distancia (millas):millas&gt;km&quot; --conv &quot;Vel. max (mph):mph&gt;kmh&quot;
+PY S\integracion-fuentes\scripts\unificar_coordenadas.py exportaciones\eventos.csv --proveedor statsbomb --x2 end_x --y2 end_y --dibujo integracion\validacion.png
+</code></pre>
+<ul>
+<li>Funcional: une fuentes que llaman distinto al mismo jugador, miden en unidades distintas o usan otro sistema de coordenadas.</li>
+<li>Técnico:</li>
+<li>Orden de cruce: decisión humana → ID de proveedor → nacimiento + equipo → nombre parecido dentro del mismo equipo y temporada. El dorsal solo desempata.</li>
+<li>Umbrales: 90 / 75 (<code>integracion.*</code>). <code>--unico</code> detecta IDs duplicados.</li>
+<li>Las decisiones se guardan en <code>decisiones.csv</code>.</li>
+<li>Coordenadas: Opta, Wyscout, StatsBomb, Metrica y tracking centrado, a metros con origen abajo a la izquierda.</li>
+<li>Práctica: <code>references/laboratorio.md</code> con los datos de <code>assets/laboratorio/</code>.</li>
+</ul>
+<p><strong><code>excel-scouting</code></strong> · <code>PY S\excel-scouting\scripts\excel_scouting.py --salida departamento\SCOUTING_2026-27.xlsx --temporada 2026-27 [--jugadores normalizado.csv]</code>
+- Hojas: Base de datos, Control de partidos, Supervisión, Once del mes, Registro de goles, Goles rival y Seguimiento. Fórmulas <code>COUNTIFS</code>, listas desplegables y formato condicional.</p>
+<p><strong><code>powerbi-scouting</code></strong> · <code>PY S\powerbi-scouting\scripts\modelo_powerbi.py --datos a_normalizado.csv --salida departamento\modelo_pbi [--eventos eventos.csv] [--seguimiento seguimiento.csv]</code>
+- Modelo en estrella + <code>LEEME_POWERBI.md</code> con relaciones y DAX. Power BI Desktop solo en Windows.</p>
+<h3 id="77-video">7.7 Vídeo</h3>
+<p><strong><code>videoanalisis-scouting</code></strong> (subagente <code>analista-video</code>)
+- Codificador: doble clic en <code>S\videoanalisis-scouting\assets\codificador\CODIFICADOR.html</code> (Chrome o Edge, sin instalar). Teclas de la botonera, signo Z/X/C, minicampo, marca libre M, modo revisión (Intro acepta, Supr rechaza). Guarda en localStorage y exporta <code>eventos.csv</code>.
+- Clips: <code>EXPORTAR_CLIPS.cmd</code> (doble clic) o <code>PY S\videoanalisis-scouting\assets\codificador\exportar_clips.py --csv eventos.csv --video partido.mp4 --salida partidos\X\clips</code>.
+- Técnico: ffmpeg con rótulo <code>drawtext</code> (textfile, expansion=none). El videoinforme concatena por fase y excluye los eventos rechazados. Test: R3 y R4.</p>
+<p><strong><code>observacion-sistematica</code></strong> · <code>PY S\observacion-sistematica\scripts\concordancia.py A.csv B.csv --ventana 3</code> → acuerdo %, kappa de Cohen, desacuerdos. Kappa ≥ 0,61 para usar los datos.</p>
+<h3 id="78-informes-y-calidad">7.8 Informes y calidad</h3>
+<p><strong><code>informe-scouting-jugador</code></strong> (subagente <code>redactor-informes</code>)</p>
+<pre><code class="language-powershell">PY S\informe-scouting-jugador\scripts\herramientas_informe.py portada - salida_cover.jpg     # sin retrato
+PY S\informe-scouting-jugador\scripts\herramientas_informe.py render informe.html informe.pdf
+</code></pre>
+<ul>
+<li>Estructuras E1–E6 en <code>references/PROMPT_HTML_INFORMES.md</code>. Fuentes OFL incluidas.</li>
+</ul>
+<p><strong><code>evaluar-informe</code></strong> (subagente <code>evaluador-informes</code>) · <code>PY S\evaluar-informe\scripts\validar_informe.py informe.pdf --estructura E1 [--csv eventos.csv] [--json]</code> + rúbrica de 8 criterios (<code>references/rubrica.md</code>).</p>
+<p><strong><code>consejo-veredicto</code></strong> · Tres voces (escéptico, pragmático, crítico) y síntesis. Sin script.</p>
+<p><strong><code>evals-agente</code></strong> · <code>PY S\evals-agente\scripts\regresion.py [--k 3] [--sin-video] [--sin-navegador] [--pdf-referencia informe.pdf]</code>. Casos de capacidad C1–C17 en <code>references/casos.md</code>.</p>
+<h3 id="79-evolucion">7.9 Evolución</h3>
+<p><strong><code>aprendizaje-scout</code></strong> · Correcciones → instintos con confianza → propuesta de regla, que se aplica con <code>evolucionar-agente</code>.</p>
+<p><strong><code>evolucionar-agente</code></strong> (nuevo en v0.5)</p>
+<pre><code class="language-powershell">PY S\evolucionar-agente\scripts\evolucion.py preparar --raiz D:\ScoutingPro --id min600 --titulo &quot;Mínimo 600'&quot; --peticion &quot;no quiero menos de 600 minutos&quot;
+# (el agente escribe D:\ScoutingPro\.evolucion\min600\propuesta\club\parametros.json y rellena cambio.json)
+PY S\evolucionar-agente\scripts\evolucion.py propuesta --raiz D:\ScoutingPro --id min600
+PY S\evolucionar-agente\scripts\evolucion.py aplicar --raiz D:\ScoutingPro --id min600 --confirmacion SI --huella &lt;huella&gt; --pruebas
+PY S\evolucionar-agente\scripts\evolucion.py deshacer --raiz D:\ScoutingPro --id min600 --confirmacion SI
+</code></pre>
+<ul>
+<li>Niveles:</li>
+<li><strong>1</strong> · parámetro, ficha o botonera: sin código, en <code>club/</code>.</li>
+<li><strong>2</strong> · reglas, estilo, plantillas, texto de skill: en el clon del repo.</li>
+<li><strong>3</strong> · scripts o skill nueva: en el clon, con versión, CHANGELOG y prueba.</li>
+<li>Mapa de qué archivo tocar: <code>references/mapa_cambios.md</code>.</li>
+</ul>
+<p><strong><code>ingesta-clases</code></strong> · <code>PY S\ingesta-clases\scripts\extraer_pantallas.py clase.mp4 --salida clase1</code> · <code>PY S\ingesta-clases\scripts\transcribir.py "D:\curso\grabaciones" --modelo small</code>.</p>
+<hr />
+<h2 id="8-subagentes">8. Subagentes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Subagente</th>
+<th>Hace</th>
+<th>Herramientas</th>
+<th>Nota técnica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>investigador-jugador</code></td>
+<td>Dossier con fuentes</td>
+<td>Todas</td>
+<td>Responde a preguntas acotadas del orquestador (máx. 3 ciclos)</td>
+</tr>
+<tr>
+<td><code>analista-datos</code></td>
+<td>Por 90, grupos, gráficos</td>
+<td>Todas</td>
+<td>Usa <code>datos-plataformas</code> e <code>integracion-fuentes</code></td>
+</tr>
+<tr>
+<td><code>analista-video</code></td>
+<td>Codificación, clips, fotogramas</td>
+<td>Todas</td>
+<td>La IA ve fotogramas, no vídeo continuo</td>
+</tr>
+<tr>
+<td><code>redactor-informes</code></td>
+<td>Redacta y maqueta</td>
+<td>Todas</td>
+<td>Corrige solo lo que marca el evaluador</td>
+</tr>
+<tr>
+<td><code>evaluador-informes</code></td>
+<td>APTO / NO APTO</td>
+<td>Read, Grep, Glob, Bash, WebFetch, WebSearch</td>
+<td>Sin acceso a la conversación ni a los borradores</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-configuracion">9. Configuración</h2>
+<p><code>config/parametros.json</code> (por defecto) ← <code>club/parametros.json</code> (tu club, manda) ← variable de entorno <code>AGENTE_CLUB</code> (ruta a otra carpeta de club).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Clave</th>
+<th>Por defecto</th>
+<th>Lo usan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>datos.min_minutos_p90</code></td>
+<td>450</td>
+<td>normalizar_exportacion.py, rankings</td>
+</tr>
+<tr>
+<td><code>datos.min_minutos_conclusion</code></td>
+<td>900</td>
+<td>informes y lecturas</td>
+</tr>
+<tr>
+<td><code>datos.kappa_minimo</code></td>
+<td>0,61</td>
+<td>observacion-sistematica</td>
+</tr>
+<tr>
+<td><code>valoracion.escala</code> / <code>veredictos</code> / <code>potencial</code></td>
+<td>1-10 / A-B-C / 1-5</td>
+<td>evaluación, Excel, informes</td>
+</tr>
+<tr>
+<td><code>integracion.umbral_cruce_auto</code> / <code>revision</code></td>
+<td>90 / 75</td>
+<td>cruzar_jugadores.py</td>
+</tr>
+<tr>
+<td><code>integracion.campo_largo_m</code> / <code>ancho_m</code></td>
+<td>105 / 68</td>
+<td>unificar_coordenadas.py</td>
+</tr>
+<tr>
+<td><code>proceso.max_iteraciones_evaluador</code> / <code>max_ciclos_investigacion</code></td>
+<td>3 / 3</td>
+<td>orquestador</td>
+</tr>
+<tr>
+<td><code>juego.sistema_preferido</code></td>
+<td>4-3-3</td>
+<td>once-ideal, ficha</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="tec"><p><strong>Técnico</strong> · Los scripts leen el parámetro con la función <code>parametro(seccion, clave, defecto)</code>. Un argumento en la línea de comandos siempre manda sobre la configuración.</p>
+</blockquote>
+<hr />
+<h2 id="10-calidad-y-pruebas">10. Calidad y pruebas</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Protege</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 · R2</td>
+<td>Validador: acepta lo bueno y detecta 6 reglas críticas</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Exportador de clips (9 clips, excluye rechazados, videoinforme)</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Codificador en navegador (Playwright)</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Un informe publicado sigue pasando las reglas (opcional)</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Normalizar Wyscout y FBref, cuadrantes, Excel, kappa</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Export de equipo con filas «Promedio», efectividad, hoja Supervisión</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Laboratorio de integración completo</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Evolución: no aplica sin SÍ ni con huella distinta; aplica, registra y deshace</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="tec"><p><strong>Técnico</strong> · <em>pass^k</em> (todas las repeticiones deben pasar) para regresión; <em>pass@k</em> (al menos una de k) para capacidad. Ejecuta la regresión antes y después de cada cambio de nivel 2 o 3.</p>
+</blockquote>
+<hr />
+<h2 id="11-seguridad-licencias-y-limites">11. Seguridad, licencias y límites</h2>
+<ul>
+<li><strong>Datos de pago</strong> (Wyscout, Hudl, InStat, BeSoccer, Sportmonks): solo exportaciones que entrega el usuario con su licencia. No se redistribuyen a terceros (cursos, clientes) sin permiso del proveedor.</li>
+<li><strong>Web:</strong> no se rodean bloqueos ni se hace scraping de sitios que lo prohíben (Sofascore, FotMob, Transfermarkt, FBref/Opta).</li>
+<li><strong>Datos abiertos:</strong> StatsBomb Open Data (uso con atribución, condiciones propias), Wyscout Public Dataset (CC BY 4.0), Metrica y SkillCorner (datos de muestra con licencia propia).</li>
+<li><strong>Vídeo:</strong> solo propio o con derecho de uso; nada de YouTube ni de televisión.</li>
+<li><strong>Personas:</strong> sin fotos descargadas, sin datos privados, prudencia con menores.</li>
+<li><strong>Repositorio:</strong> privado y con licencia propietaria (<code>LICENSE</code>); terceros en <code>NOTICE.md</code>.</li>
+<li><strong>Límite:</strong> un agente de IA puede equivocarse; una persona revisa antes de decidir o publicar.</li>
+</ul>
+<hr />
+<h2 id="12-diagnostico-rapido">12. Diagnóstico rápido</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Dónde mirar</th>
+<th>Arreglo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El informe sale NO APTO 3 veces</td>
+<td>Nota del evaluador</td>
+<td>Falta dato clave → ciclo de investigación, o rebajar el alcance del informe</td>
+</tr>
+<tr>
+<td>Ranking con jugadores de pocos minutos</td>
+<td><code>muestra_suficiente</code> en el CSV</td>
+<td>Sube <code>datos.min_minutos_p90</code> o filtra</td>
+</tr>
+<tr>
+<td>El mismo jugador aparece dos veces</td>
+<td><code>integracion/cruce_*/revision.csv</code></td>
+<td>Decide en <code>decisiones.csv</code> y vuelve a ejecutar</td>
+</tr>
+<tr>
+<td>Tiros dibujados en la portería propia</td>
+<td>Dibujo de <code>unificar_coordenadas.py</code></td>
+<td><code>--invertir-periodo 2</code> o proveedor equivocado</td>
+</tr>
+<tr>
+<td>Valores absurdos (10.000 km)</td>
+<td>Columna <code>__orig</code></td>
+<td>Unidad de origen mal declarada en <code>--conv</code></td>
+</tr>
+<tr>
+<td>El codificador no guarda</td>
+<td>Navegador en modo privado</td>
+<td>Usa una ventana normal (localStorage)</td>
+</tr>
+<tr>
+<td>Clips sin rótulo</td>
+<td>ffmpeg sin <code>drawtext</code></td>
+<td>Usa el build completo (Gyan.FFmpeg)</td>
+</tr>
+<tr>
+<td>Un cambio rompió algo</td>
+<td><code>evolucion/REGISTRO.md</code></td>
+<td><code>evolucion.py deshacer --id … --confirmacion SI</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="13-preguntas-frecuentes-para-responder-a-terceros">13. Preguntas frecuentes (para responder a terceros)</h2>
+<p><strong>¿Es un modelo entrenado propio?</strong> No. Es Claude con instrucciones especializadas (skills), subagentes y herramientas. El valor está en el método, las reglas, las herramientas y la evaluación. Es más barato de mantener que un modelo entrenado y se actualiza editando texto.</p>
+<p><strong>¿Qué hace la IA y qué hacen los scripts?</strong> La IA entiende la petición, investiga, razona, redacta y decide qué herramienta usar. Los scripts hacen lo que tiene que ser exacto y repetible: normalizar, cruzar, convertir, calcular, cortar vídeo y validar.</p>
+<p><strong>¿Cómo se evita que invente?</strong> Con reglas que obligan a dar fuente y corte, separar dato y lectura, y no afirmar lo que el nivel del dato no permite. Además, un validador automático, un evaluador independiente que no ve el borrador y pruebas de regresión.</p>
+<p><strong>¿Funciona sin internet?</strong> Las herramientas, sí: codificador, clips, Excel, gráficos, cruce y validación. Razonar necesita Claude conectado e investigar necesita la web.</p>
+<p><strong>¿Dónde están los datos del club?</strong> En la carpeta de trabajo del usuario. El plugin no los sube a ningún sitio. Claude los lee cuando se le pide un trabajo.</p>
+<p><strong>¿Se puede adaptar a mi club sin programar?</strong> Sí. Pides el cambio con tus palabras. <code>evolucionar-agente</code> lo propone con un esquema y las diferencias, y solo lo aplica si dices SÍ. Se puede deshacer.</p>
+<p><strong>¿Cómo se une un dato de Wyscout con uno de StatsBomb y uno de GPS?</strong> Con <code>integracion-fuentes</code>: tabla maestra con ID propio, cruce por ID, nacimiento y equipo o nombre dentro del equipo (con revisión humana), unidades y coordenadas comunes, y un dibujo de validación.</p>
+<p><strong>¿Cómo se actualiza?</strong> El autor publica una versión nueva en el repositorio privado y el usuario ejecuta <code>/plugin marketplace update scouting-pro</code>. Las personalizaciones de <code>club/</code> no se pierden.</p>
+<p><strong>¿Qué relación tiene con ECC?</strong> Se inspira en sus patrones (licencia MIT). No incluye su código. Ver <code>NOTICE.md</code>.</p>
+<hr />
+<h2 id="14-glosario-tecnico">14. Glosario técnico</h2>
+<ul>
+<li><strong>Skill</strong>: carpeta con <code>SKILL.md</code> (instrucciones + descripción que decide cuándo se usa), referencias y scripts.</li>
+<li><strong>Subagente</strong>: especialista con contexto propio y herramientas limitadas.</li>
+<li><strong>Orquestador</strong>: skill que reparte el trabajo entre subagentes.</li>
+<li><strong>Generador–evaluador</strong>: uno produce y otro revisa sin ver el proceso, hasta 3 vueltas.</li>
+<li><strong>pass@k / pass^k</strong>: al menos una de k pasa / todas las k pasan.</li>
+<li><strong>Contrato de observación</strong>: JSON de salida común de los scripts.</li>
+<li><strong>Huella</strong>: resumen SHA-256 del cambio propuesto; garantiza que se aplica lo que se enseñó.</li>
+<li><strong>Modelo homogéneo</strong>: datos de varias fuentes con ID propio, unidades y coordenadas comunes.</li>
+<li><strong>Granularidad</strong>: agregado, eventing o tracking.</li>
+</ul></main>
+<script src="mermaid.min.js"></script>
+<script>{
+const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+try{mermaid.initialize({startOnLoad:false,theme:dark?'dark':'neutral',securityLevel:'strict',fontFamily:'Inter'});mermaid.run({querySelector:'pre.mermaid'});}catch(e){}
+for(const p of document.querySelectorAll('main pre:not(.mermaid)')){const b=document.createElement('button');b.className='copy';b.textContent='Copiar';
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(p.querySelector('code')?.innerText||p.innerText);b.textContent='Copiado'}catch(e){b.textContent='Selecciona y copia'}setTimeout(()=>b.textContent='Copiar',1500)});p.appendChild(b)}
+}</script></body></html>

@@ -1,0 +1,29 @@
+{
+  "_leeme": "Parámetros por defecto del agente. No edites este archivo para personalizar tu club: copia las claves que quieras cambiar a club/parametros.json en tu carpeta de trabajo (manda sobre este). La skill evolucionar-agente propone y aplica estos cambios solo con tu confirmación.",
+  "datos": {
+    "min_minutos_p90": 450,
+    "min_minutos_conclusion": 900,
+    "kappa_minimo": 0.61
+  },
+  "valoracion": {
+    "escala": "1-10",
+    "veredictos": ["A Fichar", "B Seguimiento", "C Observar"],
+    "potencial": "1-5",
+    "conclusiones_base_datos": ["SEGUIR OBSERVANDO", "OBSERVAR", "FICHAR", "DESCARTAR", "CEDER"]
+  },
+  "integracion": {
+    "umbral_cruce_auto": 90,
+    "umbral_cruce_revision": 75,
+    "campo_largo_m": 105,
+    "campo_ancho_m": 68
+  },
+  "proceso": {
+    "max_ciclos_investigacion": 3,
+    "max_iteraciones_evaluador": 3,
+    "visionados_minimos_calidad": 6,
+    "candidatos_por_puesto_cantidad": 10
+  },
+  "juego": {
+    "sistema_preferido": "4-3-3"
+  }
+}

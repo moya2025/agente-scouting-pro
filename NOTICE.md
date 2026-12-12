@@ -23,3 +23,6 @@ Cada una tiene su propia licencia y se instala aparte.
 
 ## Datos y contenido
 El Software no incluye datos de jugadores reales. Los ejemplos (jugador, clubes, cifras y fuentes) son ficticios.
+
+## Mermaid (MIT)
+`docs/manual_html/mermaid.min.js` es Mermaid 10.9.1 (https://github.com/mermaid-js/mermaid), licencia MIT, © Knut Sveidqvist y colaboradores. Solo se usa para dibujar los diagramas de la copia offline del manual.

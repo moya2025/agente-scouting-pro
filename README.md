@@ -1,4 +1,4 @@
-# Agente Scouting Pro · v0.4.0
+# Agente Scouting Pro · v0.5.0
 
 Agente de IA para scouting y análisis de vídeo y datos en fútbol. Funciona como un departamento digital: investiga, analiza datos y vídeo, redacta informes editoriales en PDF, los somete a un evaluador estricto y aprende de las correcciones del scout.
 
@@ -38,7 +38,7 @@ En Claude (escritorio o web), también se puede instalar el archivo `.plugin` qu
 
 Inspirada en los patrones de ECC (Everything Claude Code, MIT). Ver NOTICE.md.
 
-## Skills (25)
+## Skills (27)
 
 | Área | Skill | Se activa con… |
 |---|---|---|
@@ -57,6 +57,7 @@ Inspirada en los patrones de ECC (Everything Claude Code, MIT). Ver NOTICE.md.
 | Equipo | `once-ideal` | once de la jornada o del mes, plantilla fantasma |
 | Equipo | `departamento-scouting` | listados, DAFO, ranking, trimestral |
 | Datos | `datos-plataformas` | exportaciones de Wyscout, FBref, BeSoccer Pro; por 90, cuadrantes, radar, similares |
+| Datos | `integracion-fuentes` | varias fuentes: ID propio, cruce de nombres y dorsales, unidades y coordenadas comunes |
 | Datos | `excel-scouting` | libro del departamento con base de datos, control, once, goles, seguimiento |
 | Datos | `powerbi-scouting` | modelo en estrella, medidas DAX, cuadro de mando |
 | Vídeo | `videoanalisis-scouting` | vídeo o `eventos.csv`, codificador, marca libre (M), clips, videoinforme |
@@ -67,8 +68,11 @@ Inspirada en los patrones de ECC (Everything Claude Code, MIT). Ver NOTICE.md.
 | Calidad | `aprendizaje-scout` | correcciones del usuario |
 | Calidad | `evals-agente` | «pasa los tests», medir el agente |
 | Formación | `ingesta-clases` | vídeos o PDF de un curso → apuntes y mejoras del agente |
+| Evolución | `evolucionar-agente` | «a partir de ahora…», «cambia…»: propone, dibuja el cambio y solo lo aplica si dices SÍ |
 
 ## Personalizar
+- **Sin programar**: pide el cambio con tus palabras («ahora jugamos 3-5-2», «mínimo 600 minutos»). La skill `evolucionar-agente` lo interpreta, dibuja el antes y el después, enseña las diferencias y solo aplica si respondes SÍ (con copia de seguridad, registro y opción de deshacer).
+- **Parámetros**: `config/parametros.json` trae los valores por defecto; tu club los cambia en `club/parametros.json` dentro de tu carpeta de trabajo (manda sobre los de por defecto y sobrevive a las actualizaciones).
 - **Ficha del club**: todo lo que cambia de un club a otro.
 - **Libro de estilo y términos ocultos**: `skills/evaluar-informe/scripts/config_validador.json`.
 - **Estructuras de informe**: `skills/informe-scouting-jugador/references/PROMPT_HTML_INFORMES.md` (E1–E6; añade E7…).
@@ -76,7 +80,9 @@ Inspirada en los patrones de ECC (Everything Claude Code, MIT). Ver NOTICE.md.
 ## Requisitos de los scripts
 Python 3.10+, ffmpeg (clips), poppler-utils (`pdftotext`, `pdftoppm`) y Playwright con Chromium (PDF y test del codificador). Sin ellos, las skills funcionan y los tests correspondientes salen como OMITIDA.
 
-Comprobar la instalación: `python skills/evals-agente/scripts/regresion.py` (R1–R6).
+Comprobar la instalación: `python skills/evals-agente/scripts/regresion.py` (R1–R8).
+
+Manual técnico completo (mapa conceptual, flujos, instalación local, ejecución manual de cada skill): [docs/MANUAL_TECNICO.md](docs/MANUAL_TECNICO.md).
 
 Python: `pip install pandas openpyxl matplotlib playwright` y `playwright install chromium`.
 

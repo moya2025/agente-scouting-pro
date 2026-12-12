@@ -108,6 +108,59 @@ def r7():
         return True, "2 filas resumen apartadas · efectividad 0.125 · hoja Supervisión"
 
 
+def r8():
+    """Integración de fuentes: laboratorio completo (cruce, decisiones, unidades, coordenadas)."""
+    import pandas as pd, shutil
+    S = SKILLS / "integracion-fuentes" / "scripts"; L = SKILLS / "integracion-fuentes" / "assets" / "laboratorio"
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d); shutil.copy(L / "maestro.csv", d / "maestro.csv")
+        def run(*args):
+            return subprocess.run([sys.executable, *map(str, args)], capture_output=True, text=True)
+        run(S / "cruzar_jugadores.py", "--maestro", d / "maestro.csv", "--fuente", L / "fuente_a_agregado.csv", "--proveedor", "wyscout",
+            "--nombre", "Jugador", "--equipo", "Equipo", "--temporada", "Temporada", "--nacimiento", "Nacimiento",
+            "--alias-equipos", L / "equipos_alias.csv", "--unico", "--salida", d / "a")
+        ca = pd.read_csv(d / "a" / "cruce.csv")
+        if (ca["estado"] == "auto").sum() != 7 or ca.loc[ca["nombre_fuente"] == "Pablo Ferrer", "estado"].iloc[0] != "nuevo":
+            return False, "cruce A: " + str(ca["estado"].value_counts().to_dict())
+        run(S / "cruzar_jugadores.py", "--maestro", d / "maestro.csv", "--fuente", L / "fuente_c_tracking.csv", "--proveedor", "tracking",
+            "--nombre", "Nombre", "--equipo", "Equipo", "--dorsal", "Dorsal", "--alias-equipos", L / "equipos_alias.csv", "--unico", "--salida", d / "c")
+        cc = pd.read_csv(d / "c" / "cruce.csv")
+        if (cc["estado"] == "revision").sum() != 2 or "J004" not in " ".join(cc["alternativas"].fillna("")):
+            return False, "cruce C sin revisión del dorsal"
+        (d / "dec.csv").write_text("proveedor,clave_fuente,id_propio\ntracking,d ruiz|montana||4,J004\n", encoding="utf-8")
+        run(S / "cruzar_jugadores.py", "--maestro", d / "maestro.csv", "--fuente", L / "fuente_c_tracking.csv", "--proveedor", "tracking",
+            "--nombre", "Nombre", "--equipo", "Equipo", "--dorsal", "Dorsal", "--alias-equipos", L / "equipos_alias.csv", "--unico",
+            "--decisiones", d / "dec.csv", "--salida", d / "c2")
+        if (pd.read_csv(d / "c2" / "cruce.csv")["estado"] == "auto").sum() != 6: return False, "decisión humana no aplicada"
+        run(S / "unificar_unidades.py", L / "fuente_c_tracking.csv", "--conv", "Distancia (millas):millas>km", "--salida", d / "u.csv")
+        km = pd.read_csv(d / "u.csv")["Distancia (km)"].iloc[0]
+        run(S / "unificar_coordenadas.py", L / "fuente_b_eventos.csv", "--proveedor", "statsbomb", "--periodo", "periodo",
+            "--invertir-periodo", "2", "--salida", d / "e.csv")
+        e = pd.read_csv(d / "e.csv"); tiros = e[e["tipo"] == "Tiro"]
+        if abs(km - 10.3) > 0.05 or not (tiros["x_m"] > 52.5).all(): return False, f"unidades {km} / tiros {tiros['x_m'].tolist()}"
+        return True, "cruce 7 auto + 1 nuevo · dorsal a revisión y decisión aplicada · 6,4 mi = 10,3 km · tiros hacia la portería rival"
+
+
+def r9():
+    """evolucionar-agente: no aplica sin SÍ ni con huella distinta; aplica, registra y deshace."""
+    E = SKILLS / "evolucionar-agente" / "scripts" / "evolucion.py"
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d); (d / "club").mkdir(); f = d / "club" / "parametros.json"; f.write_text('{"datos":{"min_minutos_p90":450}}', encoding="utf-8")
+        run = lambda *a: subprocess.run([sys.executable, str(E), *map(str, a)], capture_output=True, text=True)
+        run("preparar", "--raiz", d, "--id", "t", "--titulo", "t", "--peticion", "600 minutos")
+        p = d / ".evolucion" / "t" / "propuesta" / "club"; p.mkdir(parents=True); (p / "parametros.json").write_text('{"datos":{"min_minutos_p90":600}}', encoding="utf-8")
+        run("propuesta", "--raiz", d, "--id", "t")
+        hu = json.loads((d / ".evolucion" / "t" / "cambio.json").read_text(encoding="utf-8"))["huella"]
+        if run("aplicar", "--raiz", d, "--id", "t", "--confirmacion", "vale", "--huella", hu).returncode == 0 or "600" in f.read_text():
+            return False, "aplicó sin SÍ"
+        if run("aplicar", "--raiz", d, "--id", "t", "--confirmacion", "SI", "--huella", "x").returncode == 0: return False, "aplicó con huella distinta"
+        if run("aplicar", "--raiz", d, "--id", "t", "--confirmacion", "SI", "--huella", hu).returncode != 0 or "600" not in f.read_text():
+            return False, "no aplicó con SÍ"
+        run("deshacer", "--raiz", d, "--id", "t", "--confirmacion", "SI")
+        if "450" not in f.read_text() or not (d / "evolucion" / "REGISTRO.md").exists(): return False, "no deshizo o no registró"
+        return True, "rechaza sin SÍ y con huella distinta · aplica con SÍ · registra · deshace"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=1); ap.add_argument("--sin-video", action="store_true"); ap.add_argument("--sin-navegador", action="store_true")
@@ -116,6 +169,8 @@ def main():
     pruebas = [("R1 validador acepta informe bueno", r1), ("R2 validador detecta informe malo", r2)]
     pruebas.append(("R6 datos, Excel y concordancia", r6))
     pruebas.append(("R7 export de equipo y supervisión", r7))
+    pruebas.append(("R8 integración de fuentes", r8))
+    pruebas.append(("R9 evolución con confirmación", r9))
     if not a.sin_video: pruebas.append(("R3 exportador de clips", r3))
     if not a.sin_navegador: pruebas.append(("R4 codificador en navegador", r4))
     if a.pdf_referencia:
