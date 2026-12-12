@@ -21,25 +21,53 @@ Uso:
 --raiz es la carpeta que se modifica: la carpeta del club (cambios sin código) o tu clon del repositorio del agente
 (cambios en skills y scripts). Nunca la copia instalada del plugin (la caché se sobrescribe al actualizar).
 """
-import argparse, datetime as dt, difflib, hashlib, json, shutil, subprocess, sys
+import argparse, datetime as dt, difflib, hashlib, json, shutil, subprocess, sys, re, os
 from pathlib import Path
 
-PROTEGIDAS = ["skills/reglas-scouting/SKILL.md"]  # secciones 1 (verdad) y 3 (personas y privacidad): no se relajan
+PROTEGIDAS = {"skills/reglas-scouting/SKILL.md", "skills/evolucionar-agente/scripts/evolucion.py"}
+# Initial autonomous boundary: only data/configuration changes, not executable code.
+PERMITIDAS = {"club/parametros.json", "club/ficha_club.md", "club/botonera_club.json"}
 
+def segura(raiz, rel):
+    base = Path(raiz).absolute()
+    rel = Path(rel)
+    if rel.is_absolute() or any(p in ("..", ".") or ":" in p for p in rel.parts):
+        raise SystemExit("Ruta no permitida")
+    cur = base
+    for p in rel.parts:
+        cur = cur / p
+        if cur.is_symlink() or getattr(cur, "is_junction", lambda: False)():
+            raise SystemExit("Enlace no permitido")
+    if not cur.resolve().is_relative_to(base.resolve()):
+        raise SystemExit("Ruta fuera de la raíz")
+    return cur
 
 def ws(raiz, ident):
-    return Path(raiz) / ".evolucion" / ident
-
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}", ident):
+        raise SystemExit("Identificador no permitido")
+    return segura(raiz, Path(".evolucion") / ident)
 
 def archivos_propuestos(w):
-    base = w / "propuesta"
-    return sorted(p.relative_to(base) for p in base.rglob("*") if p.is_file()) if base.exists() else []
+    base = segura(w, "propuesta")
+    if not base.exists():
+        return []
+    archivos = []
+    for p in base.rglob("*"):
+        rel = p.relative_to(base)
+        segura(base, rel)
+        if p.is_file():
+            if rel.as_posix() not in PERMITIDAS:
+                raise SystemExit("Archivo fuera de la lista permitida: " + rel.as_posix())
+            archivos.append(rel)
+        elif not p.is_dir():
+            raise SystemExit("Tipo de archivo no permitido")
+    return sorted(archivos)
 
 
 def diferencias(raiz, w):
     trozos = []
     for rel in archivos_propuestos(w):
-        actual = Path(raiz) / rel
+        actual = segura(raiz, rel)
         viejo = actual.read_text(encoding="utf-8").splitlines(keepends=True) if actual.exists() else []
         nuevo = (w / "propuesta" / rel).read_text(encoding="utf-8").splitlines(keepends=True)
         d = "".join(difflib.unified_diff(viejo, nuevo, f"actual/{rel}", f"propuesta/{rel}", n=2))
@@ -55,7 +83,7 @@ def huella(trozos):
 
 
 def registrar(raiz, linea):
-    reg = Path(raiz) / "evolucion" / "REGISTRO.md"
+    reg = segura(raiz, "evolucion/REGISTRO.md")
     reg.parent.mkdir(parents=True, exist_ok=True)
     if not reg.exists():
         reg.write_text("# Registro de cambios del agente\n\nFecha · id · acción · archivos · huella · quién confirmó\n\n", encoding="utf-8")
@@ -72,7 +100,7 @@ def cmd_preparar(a):
                  "antes": "", "despues": "", "diagrama_mermaid": "flowchart LR\n  A[Antes] --> B[Después]",
                  "impacto": [{"skill": "", "efecto": ""}], "riesgos": [], "como_probar": "", "estado": "borrador",
                  "creado": dt.datetime.now().isoformat(timespec="seconds")}
-    (w / "cambio.json").write_text(json.dumps(plantilla, ensure_ascii=False, indent=1), encoding="utf-8")
+    segura(w, "cambio.json").write_text(json.dumps(plantilla, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"status": "ok", "summary": f"Preparado {w}", "next_actions": [
         f"Escribe la versión nueva de cada archivo en {w / 'propuesta'}/<ruta relativa a --raiz>",
         f"Rellena {w / 'cambio.json'} (interpretación, antes/después, diagrama, impacto, riesgos, cómo probar)",
@@ -80,7 +108,7 @@ def cmd_preparar(a):
 
 
 def cmd_propuesta(a):
-    w = ws(a.raiz, a.id); c = json.loads((w / "cambio.json").read_text(encoding="utf-8"))
+    w = ws(a.raiz, a.id); c = json.loads(segura(w, "cambio.json").read_text(encoding="utf-8"))
     trozos = diferencias(a.raiz, w)
     if not trozos: sys.exit("No hay archivos en propuesta/: no hay nada que proponer.")
     hu = huella(trozos)
@@ -98,17 +126,17 @@ def cmd_propuesta(a):
     md += ["", "## Diferencias línea a línea", ""] + [f"```diff\n{d}```" for _, e, d in trozos if d] + [
            "", f"**Huella:** `{hu}`", "", "Para aplicar, el usuario debe responder **SÍ** a esta propuesta concreta. "
            "Cualquier otra respuesta (dudas, «vale, pero…», silencio) no aplica nada."]
-    (w / "PROPUESTA.md").write_text("\n".join(md), encoding="utf-8")
-    c["estado"] = "propuesto"; c["huella"] = hu; (w / "cambio.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
+    segura(w, "PROPUESTA.md").write_text("\n".join(md), encoding="utf-8")
+    c["estado"] = "propuesto"; c["huella"] = hu; segura(w, "cambio.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"status": "ok", "summary": f"{len(trozos)} archivos · huella {hu}", "protegidos": prot,
-                      "artifacts": [str(w / "PROPUESTA.md")],
+                      "artifacts": [strsegura(w, "PROPUESTA.md")],
                       "next_actions": ["Enseña PROPUESTA.md y el esquema al usuario y pregunta si lo aplicas",
                                        f"Solo si responde SÍ: evolucion.py aplicar --id {a.id} --confirmacion SI --huella {hu}"]},
                      ensure_ascii=False, indent=1))
 
 
 def cmd_aplicar(a):
-    w = ws(a.raiz, a.id); c = json.loads((w / "cambio.json").read_text(encoding="utf-8"))
+    w = ws(a.raiz, a.id); c = json.loads(segura(w, "cambio.json").read_text(encoding="utf-8"))
     if a.confirmacion.strip().upper() not in ("SI", "SÍ"):
         sys.exit("No aplicado: hace falta --confirmacion SI tras la respuesta explícita del usuario.")
     if c.get("estado") != "propuesto":
@@ -116,16 +144,16 @@ def cmd_aplicar(a):
     trozos = diferencias(a.raiz, w); hu = huella(trozos)
     if a.huella != hu or c.get("huella") != hu:
         sys.exit(f"No aplicado: la huella no coincide con la propuesta enseñada (actual {hu}, recibida {a.huella}). Si cambió algo, vuelve a generar y enseñar la propuesta.")
-    resp = w / "respaldo"; resp.mkdir(exist_ok=True); nuevos = []
+    resp = segura(w, "respaldo"); resp.mkdir(exist_ok=False); nuevos = []
     for rel, est, _ in trozos:
-        destino = Path(a.raiz) / rel
+        destino = segura(a.raiz, rel)
         if destino.exists():
-            (resp / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(destino, resp / rel)
+            segura(resp, rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(destino, segura(resp, rel))
         else:
             nuevos.append(rel)
         destino.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(w / "propuesta" / rel, destino)
-    c.update(estado="aplicado", aplicado=dt.datetime.now().isoformat(timespec="seconds"), nuevos=nuevos)
-    (w / "cambio.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
+    c.update(estado="aplicado", aplicado=dt.datetime.now().isoformat(timespec="seconds"), nuevos=nuevos, archivos=[str(r) for r, _, _ in trozos])
+    segura(w, "cambio.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
     registrar(a.raiz, f"- {c['aplicado']} · {a.id} · aplicado · {', '.join(r for r, _, _ in trozos)} · {hu} · usuario (SÍ)")
     res = {"status": "ok", "summary": f"Aplicado {a.id}: {len(trozos)} archivos (copia en {resp})"}
     if a.pruebas:
@@ -135,28 +163,30 @@ def cmd_aplicar(a):
             r = subprocess.run([sys.executable, str(reg), "--sin-video", "--sin-navegador"], capture_output=True, text=True, cwd=a.raiz)
             res["pruebas"] = "pasan" if r.returncode == 0 else "FALLAN"; res["detalle_pruebas"] = r.stdout[-800:]
             if r.returncode != 0:
-                res["status"] = "aviso"; res["next_actions"] = [f"Las pruebas fallan: propone deshacer con evolucion.py deshacer --id {a.id}"]
+                cmd_deshacer(a)
+                raise SystemExit("Regresión fallida: cambio restaurado")
     print(json.dumps(res, ensure_ascii=False, indent=1))
 
 
 def cmd_deshacer(a):
-    w = ws(a.raiz, a.id); c = json.loads((w / "cambio.json").read_text(encoding="utf-8"))
+    w = ws(a.raiz, a.id); c = json.loads(segura(w, "cambio.json").read_text(encoding="utf-8"))
     if a.confirmacion.strip().upper() not in ("SI", "SÍ"): sys.exit("No deshecho: hace falta --confirmacion SI del usuario.")
     if c.get("estado") != "aplicado": sys.exit("Solo se deshacen cambios aplicados.")
-    for rel in archivos_propuestos(w):
-        destino = Path(a.raiz) / rel
-        if (w / "respaldo" / rel).exists(): shutil.copy2(w / "respaldo" / rel, destino)
+    for rel in c.get("archivos", []):
+        if Path(rel).as_posix() not in PERMITIDAS: raise SystemExit("Archivo no permitido")
+        destino = segura(a.raiz, rel)
+        if segura(w, Path("respaldo") / rel).exists(): shutil.copy2(segura(w, Path("respaldo") / rel), destino)
         elif str(rel) in c.get("nuevos", []) and destino.exists(): destino.unlink()
-    c["estado"] = "deshecho"; (w / "cambio.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
+    c["estado"] = "deshecho"; segura(w, "cambio.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
     registrar(a.raiz, f"- {dt.datetime.now().isoformat(timespec='seconds')} · {a.id} · deshecho · — · {c.get('huella')} · usuario (SÍ)")
     print(json.dumps({"status": "ok", "summary": f"Deshecho {a.id}"}, ensure_ascii=False))
 
 
 def cmd_lista(a):
-    base = Path(a.raiz) / ".evolucion"
+    base = segura(a.raiz, ".evolucion")
     filas = []
     for p in sorted(base.glob("*/cambio.json")) if base.exists() else []:
-        c = json.loads(p.read_text(encoding="utf-8")); filas.append({k: c.get(k) for k in ("id", "titulo", "estado", "huella")})
+        c = json.loads(segura(base, p.relative_to(base)).read_text(encoding="utf-8")); filas.append({k: c.get(k) for k in ("id", "titulo", "estado", "huella")})
     print(json.dumps(filas, ensure_ascii=False, indent=1))
 
 
