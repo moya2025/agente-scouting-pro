@@ -67,6 +67,23 @@ CONTEO = ["goles", "asistencias", "xg", "npxg", "xa", "tiros", "pases", "duelos"
           "recuperaciones", "intercepciones"]
 
 
+
+def parametro(seccion, clave, defecto):
+    """Lee un parámetro: club/parametros.json (carpeta de trabajo o AGENTE_CLUB) > config/parametros.json del agente > defecto."""
+    import json as _j, os as _o
+    from pathlib import Path as _P
+    rutas = []
+    if _o.environ.get("AGENTE_CLUB"): rutas.append(_P(_o.environ["AGENTE_CLUB"]) / "parametros.json")
+    rutas.append(_P.cwd() / "club" / "parametros.json")
+    rutas += [p / "config" / "parametros.json" for p in _P(__file__).resolve().parents]
+    for r in rutas:
+        try:
+            v = _j.loads(r.read_text(encoding="utf-8")).get(seccion, {}).get(clave)
+            if v is not None: return v
+        except (OSError, ValueError):
+            continue
+    return defecto
+
 def norm(s):
     s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower().strip()
     return re.sub(r"\s+", " ", s)
@@ -139,7 +156,7 @@ def a_num(s):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("archivo"); ap.add_argument("--fuente", default="auto"); ap.add_argument("--mapeo")
-    ap.add_argument("--competicion"); ap.add_argument("--temporada"); ap.add_argument("--min-minutos", type=float, default=450)
+    ap.add_argument("--competicion"); ap.add_argument("--temporada"); ap.add_argument("--min-minutos", type=float, default=float(parametro("datos", "min_minutos_p90", 450)))
     ap.add_argument("--salida")
     a = ap.parse_args()
     mapeo = json.loads(Path(a.mapeo).read_text(encoding="utf-8")) if a.mapeo else None

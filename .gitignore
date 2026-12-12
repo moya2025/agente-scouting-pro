@@ -5,3 +5,6 @@ __pycache__/
 salida*/
 *.plugin
 evals/registro.md
+
+# espacio de trabajo de evolucionar-agente (las propuestas no se suben; el registro sí)
+.evolucion/

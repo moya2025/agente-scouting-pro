@@ -1,0 +1,1 @@
+Copia offline del manual técnico. Abre index.html en el navegador (diagramas con mermaid.min.js, MIT). Para regenerarla tras editar ../MANUAL_TECNICO.md: python generar_html.py (requiere pip install markdown).

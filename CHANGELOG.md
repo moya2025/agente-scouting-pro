@@ -1,5 +1,21 @@
 # Cambios
 
+## 0.5.0 · 2026-12-12 · integración de fuentes y evolución con confirmación
+- Skill nueva **integracion-fuentes**: tabla maestra con ID propio, `cruzar_jugadores.py` (decisión humana → ID de
+  proveedor → nacimiento + equipo → nombre parecido dentro de equipo y temporada; el dorsal solo desempata; revisión de
+  dudosos y de IDs duplicados; decisiones guardadas), `unificar_unidades.py` (millas, yardas, mph, pies, texto de
+  valor, fracciones) y `unificar_coordenadas.py` (Opta, Wyscout, StatsBomb, Metrica, tracking centrado → metros, con
+  normalización de dirección y dibujo de validación). Laboratorio del curso con datos ficticios.
+- Skill nueva **evolucionar-agente**: interpreta nuevas directrices, localiza qué cambiar, dibuja el antes y el
+  después, enseña las diferencias con huella y solo aplica tras un SÍ explícito (`evolucion.py`: preparar, propuesta,
+  aplicar, deshacer), con copia de seguridad, registro y pruebas. Reglas de verdad y privacidad no se relajan.
+- `config/parametros.json` + `club/parametros.json`: parámetros centralizados que leen los scripts (mínimo de minutos,
+  umbrales de cruce, medidas del campo…).
+- reglas-scouting: regla de granularidad (no afirmar lo que el nivel del dato no permite) y paso obligado por
+  integracion-fuentes con varias fuentes.
+- Manual técnico (`docs/MANUAL_TECNICO.md` + copia HTML offline con diagramas en `docs/manual_html/`).
+- Regresión R8 (integración) y R9 (evolución con confirmación); casos C16–C17.
+
 ## 0.4.0 · 2026-12-09 · lo aprendido en las partes 2 y 3 del curso (con audio)
 - 13 skills afinadas con los criterios dichos en clase: reglas-scouting (fiabilidad del dato de proveedor; el dato
   filtra y contrasta, no decide), datos-plataformas (trampas de exportación por plataforma, REAP y métricas propias,

@@ -38,3 +38,6 @@ Enseña el cambio exacto (antes → después) y aplícalo solo si el usuario ace
 
 ## 4. Revisión
 Con «qué has aprendido»: tabla de instintos activos (disparador, acción, confianza, evidencias), los listos para promover y los que se contradicen.
+
+
+Cuando un instinto se repite y propones subirlo a regla, ficha o skill, el cambio se hace con `evolucionar-agente`: propuesta con esquema y diferencias, y se aplica solo con el SÍ del usuario.

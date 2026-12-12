@@ -7,7 +7,7 @@ description: >
   datos», «compara laterales», «cuadrantes de duelos aéreos», «ranking de goles por 90», «radar de X vs Y»,
   «búsqueda avanzada», «jugadores similares», o pregunta cómo exportar de una plataforma.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Datos de plataformas
@@ -25,6 +25,8 @@ Trampas conocidas por plataforma (detalle en `references/plataformas.md`):
 - **InStat** sí exporta la liga entera de equipos y separa porteros de jugadores de campo.
 - **FBref**: «Get as Excel Workbook» descarga un archivo que hay que abrir y «Guardar como» libro de Excel antes de leerlo.
 - Filtros de contexto que ya traen las plataformas (casa/fuera, marcador, franja de minutos, jugando con amarilla, posición específica): pregunta con cuál se exportó y anótalo en el corte.
+
+Si los datos vienen de **varias fuentes**, primero `integracion-fuentes` (ID propio, unidades y coordenadas comunes).
 
 ## 3. Analizar
 - **Grupo de comparación** declarado siempre: misma posición, liga y temporada, minutos mínimos, n.
