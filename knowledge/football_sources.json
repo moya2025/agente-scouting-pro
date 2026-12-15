@@ -1,0 +1,185 @@
+{
+  "reviewed": "2026-12-15",
+  "sources": [
+    {
+      "id": "fbref",
+      "url": "https://www.sports-reference.com/data_use.html",
+      "access": "restricted",
+      "granularity": "aggregate",
+      "notes": "No advanced provider feed since 2026-01-20; AI use requires permission",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "sofascore",
+      "url": "https://www.sofascore.com/",
+      "access": "reference_only",
+      "granularity": "aggregate, match",
+      "notes": "No authorized bulk adapter established",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "fotmob",
+      "url": "https://www.fotmob.com/",
+      "access": "restricted",
+      "granularity": "match, shots",
+      "notes": "Programmatic access requires prior permission",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "footystats",
+      "url": "https://footystats.org/api",
+      "access": "official_api",
+      "granularity": "aggregate, match",
+      "notes": "Test key available; plan and reuse rights vary",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "futbolme",
+      "url": "https://www.futbolme.com/",
+      "access": "reference_only",
+      "granularity": "results, fixtures",
+      "notes": "Spanish lower tiers; bulk rights unverified",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "statsbomb",
+      "url": "https://github.com/hudl/open-data",
+      "access": "open_dataset",
+      "granularity": "events, selected 360",
+      "notes": "Check dataset terms; attribution; commercial rights not assumed",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "api-football",
+      "url": "https://www.api-football.com/documentation-v3",
+      "access": "official_api",
+      "granularity": "aggregate, match",
+      "notes": "User key and plan; verify endpoint coverage",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "5dollarfootball",
+      "url": "https://5dollarfootballapi.com/docs",
+      "access": "official_api",
+      "granularity": "results, match",
+      "notes": "Check plan and attribution",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "playerank",
+      "url": "https://figshare.com/collections/4415000",
+      "access": "research_dataset",
+      "granularity": "events, ratings",
+      "notes": "Public Wyscout dataset distinct from commercial feed; CC BY 4.0 dataset",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "relevo-stats",
+      "url": "https://www.relevo.com/",
+      "access": "reference_only",
+      "granularity": "editorial",
+      "notes": "Current service availability not verified",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "football-data-uk",
+      "url": "https://www.football-data.co.uk/",
+      "access": "download_candidate",
+      "granularity": "results, match",
+      "notes": "CSV downloads; verify reuse terms",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "whoscored",
+      "url": "https://www.whoscored.com/",
+      "access": "reference_only",
+      "granularity": "aggregate, events",
+      "notes": "No authorized bulk adapter established",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "transfermarkt",
+      "url": "https://www.transfermarkt.com/",
+      "access": "reference_only",
+      "granularity": "market, contracts",
+      "notes": "Market estimates not actual transfer prices; rights unverified",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "understat",
+      "url": "https://understat.com/",
+      "access": "reference_only",
+      "granularity": "shots, xG",
+      "notes": "Unofficial library does not establish permission",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "opta-analyst",
+      "url": "https://theanalyst.com/",
+      "access": "reference_only",
+      "granularity": "editorial",
+      "notes": "Not a raw data feed",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "sportmonks",
+      "url": "https://docs.sportmonks.com/v3",
+      "access": "official_api",
+      "granularity": "aggregate, match",
+      "notes": "Existing SQUAFINA snapshots; plan-specific fields",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "metrica",
+      "url": "https://github.com/metrica-sports/sample-data",
+      "access": "research_dataset",
+      "granularity": "tracking, events",
+      "notes": "Sample use; verify redistribution license",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    },
+    {
+      "id": "skillcorner",
+      "url": "https://github.com/SkillCorner/opendata",
+      "access": "research_dataset",
+      "granularity": "tracking, dynamic events",
+      "notes": "Check applicable terms and attribution",
+      "network_default": false,
+      "commercial_approval": "unverified",
+      "adapter_status": "NOT RUN"
+    }
+  ]
+}
