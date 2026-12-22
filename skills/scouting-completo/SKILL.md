@@ -27,6 +27,7 @@ Aplica `reglas-scouting` antes de empezar. El orquestador no escribe el informe:
 | Contexto de partido, equipo y liga | `contexto-observacion` |
 | Seguir a un jugador durante meses, parte mensual | `seguimiento-jugador` |
 | Exportaciones, por 90, cuadrantes, radar, similares | `datos-plataformas` |
+| Conectarse a fuentes gratuitas, caché, base de ligas | `conectores-fuentes` (sin conexión por defecto; pide permiso) |
 | Varias fuentes: IDs, nombres, unidades, coordenadas | `integracion-fuentes` |
 | Vídeo: codificar, marcas libres, clips, videoinforme | `videoanalisis-scouting` |
 | Instrumento de observación y concordancia | `observacion-sistematica` |
@@ -47,6 +48,7 @@ Convierte la petición en un encargo explícito y muéstralo en 3–5 líneas:
 - **Sujeto**: jugador(es), puesto o equipo.
 - **Club destino**: lee la ficha con `ficha-club`. Sin ficha, dilo y sigue con criterio genérico.
 - **Material del usuario**: vídeo, `eventos.csv`, exportaciones de plataformas, notas, foto.
+- **Datos que faltan**: `conectores-fuentes` → `plan-liga` (sin red) dice qué falta en la caché. Si hay que descargar, pregunta una sola vez «¿Me conecto a …?» junto con el encargo; sin sí, se trabaja con lo que hay.
 - **Criterio de terminado**: qué debe contener el entregable para darlo por bueno (de la rúbrica de `evaluar-informe`).
 Pregunta solo lo que cambia el resultado y no se puede deducir (por ejemplo, el club destino si hay varios). Si el usuario no está, elige lo razonable y dilo arriba del entregable.
 

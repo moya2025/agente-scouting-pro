@@ -7,9 +7,19 @@
   },
   "valoracion": {
     "escala": "1-10",
-    "veredictos": ["A Fichar", "B Seguimiento", "C Observar"],
+    "veredictos": [
+      "A Fichar",
+      "B Seguimiento",
+      "C Observar"
+    ],
     "potencial": "1-5",
-    "conclusiones_base_datos": ["SEGUIR OBSERVANDO", "OBSERVAR", "FICHAR", "DESCARTAR", "CEDER"]
+    "conclusiones_base_datos": [
+      "SEGUIR OBSERVANDO",
+      "OBSERVAR",
+      "FICHAR",
+      "DESCARTAR",
+      "CEDER"
+    ]
   },
   "integracion": {
     "umbral_cruce_auto": 90,
@@ -25,5 +35,14 @@
   },
   "juego": {
     "sistema_preferido": "4-3-3"
+  },
+  "conexion": {
+    "modo": "offline",
+    "carpeta_datos": "datos",
+    "pausa_segundos": 1.0,
+    "api_football_max_dia": 90,
+    "max_partidos_eventos": 20,
+    "fuentes_permitidas": "todas",
+    "agente_usuario": "agente-scouting/0.6 (uso personal; contacto en el repositorio)"
   }
 }

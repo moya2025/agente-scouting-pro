@@ -1,5 +1,22 @@
 # Cambios
 
+## 0.6.0 · 2026-12-22 · conectores de fuentes gratuitas y base de ligas
+- Skill nueva **conectores-fuentes**:
+  - Catálogo `config/fuentes.json` con las 28 fuentes y herramientas del directorio de fuentes de fútbol, clasificadas por tipo de acceso (abierta, clave, manual, librería, herramienta), con licencia y atribución.
+  - `conectar.py`: estado, plan y plan-liga sin red; preparar (registro guiado, claves en el llavero sin mostrarlas); probar; descargar; importar exportaciones manuales; abrir.
+  - Sin conexión por defecto: no sale sin `--online` y confirmación, y `AGENTE_SIN_RED=1` lo bloquea todo.
+  - Caché con manifiesto (sha256, licencia), cuota y paginación de API-Football. Los errores 401, 403 y 429 paran sin reintentar.
+  - Adaptadores para StatsBomb Open Data, OpenFootball, Football-Data.co.uk, ClubElo, API-Football, Kaggle y SoccerNet.
+  - FBref, Transfermarkt, Sofascore, FotMob, WhoScored, Understat y similares quedan como consulta y exportación manual.
+- `base_ligas.py`: base SQLite con 35 ligas de interés y sus códigos por fuente.
+  - Verifica los códigos y manda a revisión los que apuntan a otro país o género.
+  - Carga partidos, equipos (con clave común entre fuentes) y Elo.
+  - Consultas de cobertura y exportación a CSV.
+- `servidor_muestras.py` y muestras ficticias en el formato de cada fuente, para el laboratorio sin internet.
+- Sección `conexion` en `config/parametros.json`.
+- `scouting-completo` y `datos-plataformas` enlazan con la skill nueva.
+- Regresión R10 (permiso de red), R11 (5 fuentes contra muestras) y R12 (base de ligas).
+
 ## 0.5.0 · 2026-12-12 · integración de fuentes y evolución con confirmación
 - Skill nueva **integracion-fuentes**: tabla maestra con ID propio, `cruzar_jugadores.py` (decisión humana → ID de
   proveedor → nacimiento + equipo → nombre parecido dentro de equipo y temporada; el dorsal solo desempata; revisión de

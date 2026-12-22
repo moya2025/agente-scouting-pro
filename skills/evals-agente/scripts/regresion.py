@@ -6,6 +6,7 @@ Ejecuta, sin red y en segundos:
   R2  validador: el informe malo falla en las 6 reglas críticas esperadas
   R3  exportador de clips: genera clips, listas y videoinforme con el vídeo de ejemplo y el CSV del codificador
   R4  codificador (opcional, requiere Playwright): flujo completo en Chrome
+  R10–R12 conectores de fuentes y base de ligas (servidor local de muestras, sin internet)
 
 Uso:  python regresion.py [--k 1] [--sin-video] [--sin-navegador] [--pdf-referencia INFORME.pdf --estructura E1]
 Salida: tabla PASS/FAIL, pass^k por prueba y línea para evals/registro.md.
@@ -161,6 +162,104 @@ def r9():
         return True, "rechaza sin SÍ y con huella distinta · aplica con SÍ · registra · deshace"
 
 
+CF = SKILLS / "conectores-fuentes" / "scripts"
+
+
+def _con(datos, *args, extra_env=None):
+    import os
+    env = {**os.environ, "AGENTE_DATOS": str(datos), **(extra_env or {})}
+    if not (extra_env or {}).get("AGENTE_SIN_RED"): env.pop("AGENTE_SIN_RED", None)
+    return subprocess.run([sys.executable, *map(str, args)], capture_output=True, text=True, env=env, stdin=subprocess.DEVNULL)
+
+
+def r10():
+    """Conectores: sin conexión por defecto; no sale sin --online, sin confirmación ni con AGENTE_SIN_RED=1."""
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d); C = CF / "conectar.py"
+        casos = [_con(d, C, "descargar", "openfootball", "temporada", "--codigo", "es.1", "--temporada", "2024-25"),
+                 _con(d, C, "descargar", "openfootball", "temporada", "--codigo", "es.1", "--temporada", "2024-25", "--online"),
+                 _con(d, C, "descargar", "openfootball", "temporada", "--codigo", "es.1", "--temporada", "2024-25", "--online", "--si", extra_env={"AGENTE_SIN_RED": "1"}),
+                 _con(d, C, "probar", "--todas")]
+        codigos = [c.returncode for c in casos]
+        hay = list((d / "crudo").rglob("*.json")) + ([d / "manifiesto.csv"] if (d / "manifiesto.csv").exists() else [])
+        if codigos != [3, 3, 3, 3] or hay: return False, f"códigos {codigos} · archivos {len(hay)}"
+        e = json.loads(_con(d, C, "estado", "--json").stdout)
+        if e["modo"] != "offline": return False, "modo por defecto no es offline"
+        return True, "4 intentos sin permiso bloqueados (sin --online, sin SÍ, red bloqueada, probar) · 0 archivos · modo offline"
+
+
+def r11():
+    """Conectores: descarga de 5 fuentes contra el servidor de muestras, caché, paginación, cuota y errores sin insistir."""
+    sys.path.insert(0, str(CF)); import servidor_muestras as sm
+    srv, url, hits = sm.arrancar()
+    env = {f"AGENTE_BASE_URL_{k}": f"{url}/{v}" for k, v in (("STATSBOMB", "statsbomb"), ("OPENFOOTBALL", "openfootball"),
+           ("FOOTBALL_DATA", "football-data"), ("CLUBELO", "clubelo"), ("API_FOOTBALL", "api-football"))}
+    env["APIFOOTBALL_KEY"] = sm.CLAVE_PRUEBA
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); C = CF / "conectar.py"; club = d / "club"; club.mkdir()
+            (club / "parametros.json").write_text('{"conexion": {"pausa_segundos": 0}}', encoding="utf-8")
+            env["AGENTE_CLUB"] = str(club)
+            run = lambda *a, e=None: _con(d, C, *a, "--online", "--si", extra_env={**env, **(e or {})})
+            ordenes = [("statsbomb", "competiciones"), ("statsbomb", "partidos", "--competicion", "11", "--temporada", "2020-21"),
+                       ("openfootball", "temporada", "--codigo", "es.1", "--temporada", "2024-25"),
+                       ("football-data", "temporada", "--codigo", "SP1", "--temporada", "2024-25"),
+                       ("football-data", "temporada", "--codigo", "ARG", "--temporada", "2024"),
+                       ("clubelo", "fecha", "--fecha", "2025-01-15"), ("api-football", "ligas"),
+                       ("api-football", "partidos", "--codigo", "140", "--temporada", "2023-24"),
+                       ("api-football", "jugadores", "--codigo", "140", "--temporada", "2023-24")]
+            for o in ordenes:
+                r = run("descargar", *o)
+                if r.returncode != 0: return False, f"{o[0]} {o[1]}: {r.stdout[-200:]}{r.stderr[-200:]}"
+            n1 = len(hits)
+            if not (d / "crudo" / "api-football" / "players_140_2023_p2.json").exists(): return False, "no siguió la paginación"
+            for o in ordenes: run("descargar", *o)
+            if len(hits) != n1: return False, f"repite descargas en caché ({len(hits) - n1})"
+            err = run("descargar", "api-football", "partidos", "--codigo", "140", "--temporada", "2025-26")
+            mala = run("descargar", "api-football", "status", e={"APIFOOTBALL_KEY": "otra"})
+            if err.returncode == 0 or "Free plans" not in err.stdout or mala.returncode == 0 or "401" not in mala.stdout:
+                return False, "errores de plan o de clave no detectados"
+            manifiesto = (d / "manifiesto.csv").read_text(encoding="utf-8")
+            if sm.CLAVE_PRUEBA in manifiesto + err.stdout + mala.stdout + err.stderr + mala.stderr: return False, "la clave aparece en manifiesto o salida"
+            usadas = json.loads(next((d / ".cuota").glob("api-football-*.json")).read_text())["usadas"]
+            filas = len((d / "manifiesto.csv").read_text(encoding="utf-8").splitlines()) - 1
+            return True, f"{n1} peticiones a 5 fuentes · 2.ª pasada 0 (caché) · 2 páginas de jugadores · error de plan y clave rechazada sin reintentos · cuota {usadas} · {filas} filas de manifiesto sin claves"
+    finally:
+        srv.shutdown()
+
+
+def r12():
+    """Base de ligas: semilla, verificación de códigos (uno a revisión), carga de 6 fuentes y cruce de equipos."""
+    import sqlite3, shutil as sh
+    M = SKILLS / "conectores-fuentes" / "assets" / "muestras"
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d); crudo = d / "crudo"
+        for f in M.rglob("*"):
+            if f.is_file() and f.name != "LEEME.md":
+                rel = f.relative_to(M); fuente = rel.parts[0]; resto = Path(*rel.parts[1:])
+                if fuente == "clubelo": resto = Path(f"elo_{resto}.csv")
+                if fuente == "api-football":
+                    n = resto.name
+                    resto = Path({"leagues": "leagues.json", "status": "status.json"}.get(n, n.replace("__league-", "_").replace("__season-", "_").replace("__page-", "_p") + ".json"))
+                destino = crudo / fuente / resto; destino.parent.mkdir(parents=True, exist_ok=True); sh.copy(f, destino)
+        B = CF / "base_ligas.py"
+        for o in ("sembrar", "resolver", "cargar"):
+            r = _con(d, B, o)
+            if r.returncode != 0: return False, f"{o}: {r.stderr[-300:]}"
+        con = sqlite3.connect(d / "ligas.sqlite")
+        rev = con.execute("SELECT liga_id, fuente FROM codigos WHERE estado='revision'").fetchall()
+        cuenta = dict(con.execute("SELECT fuente || ' ' || liga_id || ' ' || temporada, count(*) FROM partidos GROUP BY 1").fetchall())
+        esperado = {"football-data ES1 2024-25": 4, "football-data ARG1 2024": 2, "football-data ARG1 2023": 1, "openfootball ES1 2024-25": 3,
+                    "statsbomb ES1 2020-21": 2, "api-football ES1 2023-24": 2}
+        elo = con.execute("SELECT count(*), sum(liga_id IS NOT NULL) FROM elo").fetchone()
+        claves = {r[0] for r in con.execute("SELECT clave FROM equipos")}
+        if rev != [("ARG1", "api-football")]: return False, f"revisión {rev}"
+        if cuenta != esperado: return False, f"partidos {cuenta}"
+        if elo != (4, 4): return False, f"elo {elo}"
+        if not {"atlantico", "montana"} <= claves or len([c for c in claves if "atlantico" in c]) != 1: return False, f"equipos {sorted(claves)}"
+        return True, "35 ligas · ARG1/API-Football a revisión por país distinto · 14 partidos de 4 fuentes · 4 Elo con liga · «CD Atlántico» = «CD Atlantico»"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=1); ap.add_argument("--sin-video", action="store_true"); ap.add_argument("--sin-navegador", action="store_true")
@@ -171,6 +270,9 @@ def main():
     pruebas.append(("R7 export de equipo y supervisión", r7))
     pruebas.append(("R8 integración de fuentes", r8))
     pruebas.append(("R9 evolución con confirmación", r9))
+    pruebas.append(("R10 conectores sin red por defecto", r10))
+    pruebas.append(("R11 conectores de 5 fuentes", r11))
+    pruebas.append(("R12 base de ligas", r12))
     if not a.sin_video: pruebas.append(("R3 exportador de clips", r3))
     if not a.sin_navegador: pruebas.append(("R4 codificador en navegador", r4))
     if a.pdf_referencia:

@@ -15,7 +15,7 @@ metadata:
 Aplica `reglas-scouting`. La plataforma da la tabla; el análisis se hace aquí, con trazabilidad.
 
 ## 1. Exportar (qué pedir al usuario)
-Rutas en `references/plataformas.md`: Wyscout (Estadísticas o Advanced search → Exportar en Excel), FBref (Share & Export → Excel/CSV; desde 2026 solo datos básicos), BeSoccer Pro (búsqueda → columnas → guardar selección/exportar), InStat/Hudl (tablas y XML con licencia), Gesdep y LincePlus (exportaciones propias). Pide también competición, temporada y fecha de corte.
+Rutas en `references/plataformas.md`: Wyscout (Estadísticas o Advanced search → Exportar en Excel), FBref (Share & Export → Excel/CSV; desde 2026 solo datos básicos), BeSoccer Pro (búsqueda → columnas → guardar selección/exportar), InStat/Hudl (tablas y XML con licencia), Gesdep y LincePlus (exportaciones propias). Pide también competición, temporada y fecha de corte. Las fuentes gratuitas con descarga automática (football-data, StatsBomb, API-Football, ClubElo, OpenFootball) las gestiona `conectores-fuentes`; las exportaciones manuales (FBref) entran con `conectar.py importar fbref archivo.csv` para que queden en el manifiesto.
 
 ## 2. Normalizar
 `python scripts/normalizar_exportacion.py archivo.xlsx --competicion "…" --temporada 2026-27 [--min-minutos 450]` → CSV con columnas canónicas, `*_p90` calculadas, `muestra_suficiente` y un JSON de calidad. Detecta la fuente; si no, `--mapeo mapeo.json` (`{"columna original": "canónica"}`). Resuelve cabeceras dobles de FBref y columnas duplicadas por 90 (`xG.1` = xG por 90). Aparta las filas «Promedio», «Promedio adversarios» y totales (exportación de equipo de Wyscout) en `*_resumen.csv`. Calcula `efectividad_tiro` (goles / remates) y `goles_menos_xg`, que en los informes se marcan con *.

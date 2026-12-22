@@ -1,0 +1,35 @@
+{
+ "name": "Liga ficticia 2024/25",
+ "matches": [
+  {
+   "round": "Jornada 1",
+   "date": "2024-08-16",
+   "team1": "CD Atlántico",
+   "team2": "Real Montaña",
+   "score": {
+    "ft": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "round": "Jornada 1",
+   "date": "2024-08-17",
+   "team1": "UD Ribera",
+   "team2": "Club Sierra",
+   "score": {
+    "ft": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "round": "Jornada 2",
+   "date": "2024-08-24",
+   "team1": "Real Montaña",
+   "team2": "UD Ribera"
+  }
+ ]
+}
