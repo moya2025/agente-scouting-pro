@@ -7,7 +7,7 @@ description: >
   datos», «compara laterales», «cuadrantes de duelos aéreos», «ranking de goles por 90», «radar de X vs Y»,
   «búsqueda avanzada», «jugadores similares», o pregunta cómo exportar de una plataforma.
 metadata:
-  version: "0.5.0"
+  version: "0.7.0"
 ---
 
 # Datos de plataformas
@@ -34,11 +34,17 @@ Si los datos vienen de **varias fuentes**, primero `integracion-fuentes` (ID pro
 - `… ranking --metrica goles_p90 --top 20` · `… radar --jugadores "A;B" --metricas "goles_p90,xg_p90,…"` (percentiles en el grupo).
 - **Similares**: distancia entre perfiles de percentiles en 6–10 métricas del puesto; muestra el % de similitud y en qué se parecen y en qué no.
 - **Búsqueda avanzada**: filtros de la ficha del club (edad, contrato, valor, minutos) + umbrales de métricas del perfil.
+- **Dominancia y estilo antes de comparar:** un volumen por 90 alto puede ser del equipo, no del jugador (más posesión, más acciones). Compara dentro de equipos de estilo parecido o controla por posesión/acciones del equipo, y dilo en la lectura.
+- **Dobles posiciones:** solo cuentan los minutos en cada puesto, con mínimo de 45 por partido, y distinguiendo sistema (carrilero de línea de tres ≠ lateral de línea de cuatro).
+- **Definiciones del proveedor:** antes de cruzar dos fuentes, comprueba cómo define cada una la métrica (p. ej. duelo ganado) — ver `integracion-fuentes`.
+- **Contexto de rival:** cuando sea posible, separa el rendimiento contra los primeros clasificados del resto.
 - Reglas: no comparar entre ligas con percentiles; xG de un solo modelo por comparación; nada de por 90 con < 450 min.
 - **Analizar «toda la liga» no tiene sentido**: filtra siempre por posición específica, minutos y edad antes de graficar.
 - **Dispersión**: elige dos variables relacionadas (remates × goles, duelos aéreos/90 × % ganados, pases largos intentados × completados) y dibuja las líneas de media. Con el mismo porcentaje, vale más quien sostiene más volumen.
 - **Métricas propias de plataforma** (ELO, REAP, potencial y valor de BeSoccer Pro; índice InStat): se citan con su nombre y proveedor, no se mezclan con la valoración del scout. Umbrales REAP: > 1,5 destaca; 1–1,5 a tener en cuenta; < 1 no destaca.
 - **Porteros** (para rival o fichaje): PSxG recibido, % de pases largos (> 40 yardas), centros recibidos frente a centros detenidos.
+
+- Definiciones y requisitos de xG, PSxG, xT, xBU, Packing, PPDA, field tilt y otras: `references/metricas_avanzadas.md`.
 
 ## 4. Salida
 Tabla, gráficos PNG con grupo y fuente al pie, y 3 lecturas con su límite. Para cuadros de mando, `powerbi-scouting`; para hojas de trabajo, `excel-scouting`.

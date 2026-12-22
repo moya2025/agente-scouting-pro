@@ -7,6 +7,7 @@ Ejecuta, sin red y en segundos:
   R3  exportador de clips: genera clips, listas y videoinforme con el vídeo de ejemplo y el CSV del codificador
   R4  codificador (opcional, requiere Playwright): flujo completo en Chrome
   R10–R12 conectores de fuentes y base de ligas (servidor local de muestras, sin internet)
+  R13 contenido metodológico mínimo de las skills (reglas, rival, calidad, métricas) y libro de estilo
 
 Uso:  python regresion.py [--k 1] [--sin-video] [--sin-navegador] [--pdf-referencia INFORME.pdf --estructura E1]
 Salida: tabla PASS/FAIL, pass^k por prueba y línea para evals/registro.md.
@@ -260,6 +261,30 @@ def r12():
         return True, "35 ligas · ARG1/API-Football a revisión por país distinto · 14 partidos de 4 fuentes · 4 Elo con liga · «CD Atlántico» = «CD Atlantico»"
 
 
+def r13():
+    """Las skills conservan las reglas de método que no deben perderse al editar."""
+    import re
+    exigido = {
+        "reglas-scouting/SKILL.md": ["Muestra insuficiente", "Conclusión en una frase", "Según el destinatario"],
+        "analisis-rival/SKILL.md": ["diez cajas", "qué hacemos nosotros", "Espacios de fase", "10–20 min"],
+        "fase-calidad/SKILL.md": ["Varios observadores", "Profecía autocumplida", "jugador propio del puesto"],
+        "datos-plataformas/SKILL.md": ["Dominancia y estilo", "Dobles posiciones", "metricas_avanzadas.md"],
+        "datos-plataformas/references/metricas_avanzadas.md": ["Packing", "PPDA", "Field tilt", "xBU", "PSxG", "Comparar ligas"],
+    }
+    for rel, frases in exigido.items():
+        f = SKILLS / rel
+        if not f.exists(): return False, f"falta {rel}"
+        texto = f.read_text(encoding="utf-8")
+        for fr in frases:
+            if fr not in texto: return False, f"{rel}: falta «{fr}»"
+    prohibidas = re.compile(r"\b(aport\w*|cohorte\w*)\b", re.I)
+    for f in list(SKILLS.glob("*/SKILL.md")) + list(SKILLS.glob("*/references/*.md")):
+        lineas = [l for l in f.read_text(encoding="utf-8").splitlines() if "nunca" not in l.lower() and "no se usan" not in l.lower()]
+        m = prohibidas.search("\n".join(lineas))
+        if m: return False, f"{f.relative_to(SKILLS)}: palabra prohibida «{m.group(0)}»"
+    return True, f"{sum(len(v) for v in exigido.values())} reglas de método presentes · libro de estilo sin palabras prohibidas"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=1); ap.add_argument("--sin-video", action="store_true"); ap.add_argument("--sin-navegador", action="store_true")
@@ -273,6 +298,7 @@ def main():
     pruebas.append(("R10 conectores sin red por defecto", r10))
     pruebas.append(("R11 conectores de 5 fuentes", r11))
     pruebas.append(("R12 base de ligas", r12))
+    pruebas.append(("R13 contenido metodológico", r13))
     if not a.sin_video: pruebas.append(("R3 exportador de clips", r3))
     if not a.sin_navegador: pruebas.append(("R4 codificador en navegador", r4))
     if a.pdf_referencia:
