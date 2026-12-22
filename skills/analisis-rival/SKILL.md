@@ -6,7 +6,7 @@ description: >
   rival», «análisis del Real X», «goles del rival por carril», «ABP del rival», «videoinforme del rival», o pasa
   vídeo, datos o informes de partido (p. ej. PDF de Wyscout) de un equipo contrario.
 metadata:
-  version: "0.4.0"
+  version: "0.7.0"
 ---
 
 # Análisis del rival
@@ -24,6 +24,10 @@ Aplica `reglas-scouting`. El destinatario es el cuerpo técnico: concreto, accio
 - Goles a favor y en contra en la hoja **Registro de goles** (`excel-scouting`): carril (izquierdo, central, derecho) × tipo (combinatorio, directo, contraataque, estrategia). La hoja «Goles rival» calcula la matriz.
 
 ## 3. Analizar
+- **Orden del informe (diez cajas):** contexto (meteorología, terreno, árbitro, bajas, forma de los últimos 5 partidos propios y del rival) → once más probable con dudas puesto a puesto y variantes → DAFO del rival (sus debilidades = nuestras oportunidades) → jugadores clave (alto potencial, contextuales —el equipo juega distinto sin ellos—, bajo potencial —dónde hacer daño—) con pie dominante → ataque por fases 1-2-3 → transición ataque-defensa → defensa por bloque alto/medio/bajo → transición defensa-ataque → goles a favor y en contra por zona del área y tipo → ABP por tipo (córner por lado, faltas frontales/laterales cercanas/lejanas, saques de banda, penaltis con lado y altura por lanzador).
+- **Valor añadido obligatorio:** cada patrón del rival lleva debajo «qué hacemos nosotros», en el lenguaje del modelo de juego de la ficha. Un informe que solo describe no está terminado.
+- **Espacios de fase** al describir presión y defensa: intervención (cerca del balón), ayuda mutua, cooperación (lado débil, carreras a la espalda).
+- **Del patrón a la tarea:** si la matriz de goles concentra varios goles en un mismo carril y tipo, nómbralo y propón el contexto de entrenamiento que lo trabaja.
 - Modelo por fases y comportamientos por bloque; estructura ofensiva y defensiva con imágenes anotadas.
 - Patrones: por dónde ataca y por dónde le hacen daño (matriz de goles), intensidad de presión (PPDA si hay dato), zonas de recuperación y pérdida.
 - Jugadores influyentes y decisivos: rol, perfil, pie, fortalezas y cómo neutralizarlos.
@@ -33,6 +37,8 @@ Aplica `reglas-scouting`. El destinatario es el cuerpo técnico: concreto, accio
 - Si el club tiene cantera, pide al entrenador los rivales destacados del partido: alimentan a la vez el informe y la base de datos de scouting.
 
 ## 4. Salida
+- **Visual, corto y práctico:** píldoras de vídeo de 2–3 min, sesión total de 10–20 min; 2 campogramas y unas 6 métricas, no más. Siglas traducidas para jugadores («no presiona arriba», no «PPDA alto»).
+- **Calendario:** el rival se prepara con 1–2 semanas de antelación; con partido entre semana, versión reducida (contexto, once, 3 claves, ABP).
 - Informe estructura **E4** (`informe-scouting-jugador/references/PROMPT_HTML_INFORMES.md`) o resumen de 2 páginas.
 - Videoinforme rival por fases con `EXPORTAR_CLIPS` (agrupar por fase).
 - Cierre: 3–5 claves para el plan de partido (qué explotar, qué neutralizar) y 3 preguntas para el entrenador.

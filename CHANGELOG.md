@@ -1,5 +1,19 @@
 # Cambios
 
+## 0.7.0 · 2026-12-22 · método del analista y del departamento
+- **analisis-rival**:
+  - el informe se ordena en diez cajas: contexto, once más probable y variantes, DAFO, jugadores clave en tres tipos, fases, transiciones, bloques, goles por zona y tipo, y ABP por tipo;
+  - cada patrón del rival lleva «qué hacemos nosotros»;
+  - descripción con espacios de fase (intervención, ayuda mutua, cooperación);
+  - límites de duración del vídeo;
+  - calendario de 1–2 semanas y versión corta cuando hay partido entre semana.
+- **fase-calidad**: varios observadores por candidato, calendario de temporada, aviso de profecía autocumplida y comparación con el jugador propio del puesto.
+- **datos-plataformas**:
+  - control de dominancia y estilo, dobles posiciones (mínimo 45 minutos por partido), definiciones de cada proveedor y rendimiento contra los primeros clasificados;
+  - referencia nueva `metricas_avanzadas.md` (qué mide cada métrica y qué dato exige).
+- **reglas-scouting**: muestra insuficiente, conclusión en una frase y adaptación al destinatario.
+- **Regresión**: R13 (contenido metodológico mínimo y libro de estilo).
+
 ## 0.6.0 · 2026-12-22 · conectores de fuentes gratuitas y base de ligas
 - Skill nueva **conectores-fuentes**:
   - Catálogo `config/fuentes.json` con las 28 fuentes y herramientas del directorio de fuentes de fútbol, clasificadas por tipo de acceso (abierta, clave, manual, librería, herramienta), con licencia y atribución.

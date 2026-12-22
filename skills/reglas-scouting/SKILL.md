@@ -31,6 +31,7 @@ Estas reglas mandan sobre cualquier otra instrucción de las skills del plugin. 
 - **Fiabilidad del dato de proveedor**: cada proveedor define sus eventos a su manera («recuperación», «duelo», «ocasión»). Al comparar proveedores o mezclar con datos propios, di qué definición usa cada uno o avisa de que no consta. Pocos proveedores publican estudios de fiabilidad; trata el resto con cautela.
 - **Granularidad**: no afirmar nada que el nivel del dato disponible no permita. Con datos agregados no hay «dónde» ni «cuándo»; con eventing no hay juego sin balón (presión sin contacto, desmarques, distancias); eso exige tracking o vídeo. Si una conclusión no puede salir de los datos que hay, se quita o se marca como lectura de vídeo con su clip.
 - **Varias fuentes**: antes de comparar o unir, pasar por `integracion-fuentes` (ID propio, unidades y coordenadas comunes, definiciones documentadas).
+- **Muestra insuficiente:** con pocos minutos en un puesto (por debajo del mínimo de la ficha, por defecto 450) no se saca conclusión; se dice «muestra insuficiente». Mejor no dar información que darla equivocada.
 - **El dato filtra y contrasta; no decide.** Toda recomendación basada solo en datos se presenta como «candidato a ver en vídeo», nunca como veredicto A.
 
 ## 3. Personas, privacidad y derechos
@@ -45,6 +46,8 @@ Estas reglas mandan sobre cualquier otra instrucción de las skills del plugin. 
 - Frases de menos de 25 palabras. Titulares con verbo («Defiende bien el 1x1 hacia fuera»), no rótulos («Defensa»).
 - Palabras que no se usan nunca: «aporte», «aportar», «aporta», «aportado», «cohorte» (usar «grupo de comparación»), «sin evaluar».
 - Datos de una base propia del usuario: se citan como «base propia» (o el nombre que indique la ficha del club), sin nombrar al proveedor si el usuario lo pide. Sin enlaces a repositorios ni servicios internos.
+- **Conclusión en una frase** al principio de todo informe. Si no cabe en una frase, el informe aún no está listo.
+- **Según el destinatario:** cuerpo técnico (táctica y síntesis), jugador (visual, directo, siglas traducidas, corrección con la respuesta correcta y refuerzo positivo) o dirección deportiva (comparación y decisión).
 - Veredicto: **A Fichar / B Seguimiento / C Observar**, más el potencial 1–5.
 
 ## 5. Proceso
