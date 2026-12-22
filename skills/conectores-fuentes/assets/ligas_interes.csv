@@ -1,0 +1,36 @@
+id,nombre,pais,nivel,genero,calendario,interes,football_data,openfootball,api_football,statsbomb,clubelo
+ES1,LaLiga,España,1,masculino,europeo,1,SP1,es.1,140,11,ESP
+ES2,LaLiga Hypermotion,España,2,masculino,europeo,1,SP2,es.2,141,,ESP
+ENG1,Premier League,Inglaterra,1,masculino,europeo,1,E0,en.1,39,2,ENG
+ENG2,Championship,Inglaterra,2,masculino,europeo,2,E1,en.2,40,,ENG
+ENG3,League One,Inglaterra,3,masculino,europeo,3,E2,en.3,41,,
+ENG4,League Two,Inglaterra,4,masculino,europeo,3,E3,en.4,42,,
+ENG5,National League,Inglaterra,5,masculino,europeo,3,EC,,43,,
+GER1,Bundesliga,Alemania,1,masculino,europeo,1,D1,de.1,78,9,GER
+GER2,2. Bundesliga,Alemania,2,masculino,europeo,2,D2,de.2,79,,GER
+ITA1,Serie A,Italia,1,masculino,europeo,1,I1,it.1,135,12,ITA
+ITA2,Serie B,Italia,2,masculino,europeo,2,I2,it.2,136,,ITA
+FRA1,Ligue 1,Francia,1,masculino,europeo,1,F1,fr.1,61,7,FRA
+FRA2,Ligue 2,Francia,2,masculino,europeo,2,F2,fr.2,62,,FRA
+NED1,Eredivisie,Países Bajos,1,masculino,europeo,1,N1,nl.1,88,,NED
+POR1,Primeira Liga,Portugal,1,masculino,europeo,1,P1,pt.1,94,,POR
+BEL1,Pro League,Bélgica,1,masculino,europeo,1,B1,be.1,144,,BEL
+SCO1,Scottish Premiership,Escocia,1,masculino,europeo,1,SC0,sco.1,179,,SCO
+SCO2,Scottish Championship,Escocia,2,masculino,europeo,2,SC1,,180,,SCO
+TUR1,Süper Lig,Turquía,1,masculino,europeo,2,T1,tr.1,203,,TUR
+GRE1,Super League,Grecia,1,masculino,europeo,2,G1,gr.1,197,,GRE
+AUT1,Bundesliga austriaca,Austria,1,masculino,europeo,2,AUT,at.1,218,,AUT
+SUI1,Super League suiza,Suiza,1,masculino,europeo,2,SWZ,,207,,SUI
+DEN1,Superliga,Dinamarca,1,masculino,europeo,2,DNK,,119,,DEN
+POL1,Ekstraklasa,Polonia,1,masculino,europeo,2,POL,,106,,POL
+SWE1,Allsvenskan,Suecia,1,masculino,anual,2,SWE,,113,,SWE
+NOR1,Eliteserien,Noruega,1,masculino,anual,2,NOR,,103,,NOR
+ARG1,Liga Profesional,Argentina,1,masculino,anual,1,ARG,,128,81,
+BRA1,Brasileirão Serie A,Brasil,1,masculino,anual,1,BRA,,71,,
+MEX1,Liga MX,México,1,masculino,europeo,2,MEX,mx.1,262,,
+USA1,MLS,Estados Unidos,1,masculino,anual,2,USA,,253,44,
+JPN1,J1 League,Japón,1,masculino,anual,3,JPN,,98,,
+UCL,UEFA Champions League,Europa,0,masculino,europeo,1,,,2,16,
+UEL,UEFA Europa League,Europa,0,masculino,europeo,2,,,3,35,
+ESF1,Liga F,España,1,femenino,europeo,2,,,,182,
+ENGF1,Women's Super League,Inglaterra,1,femenino,europeo,2,,,,37,

@@ -1,0 +1,26 @@
+[
+ {
+  "competition_id": 11,
+  "season_id": 90,
+  "country_name": "Spain",
+  "competition_name": "La Liga",
+  "competition_gender": "male",
+  "season_name": "2020/2021"
+ },
+ {
+  "competition_id": 182,
+  "season_id": 281,
+  "country_name": "Spain",
+  "competition_name": "Liga F",
+  "competition_gender": "female",
+  "season_name": "2023/2024"
+ },
+ {
+  "competition_id": 81,
+  "season_id": 48,
+  "country_name": "Argentina",
+  "competition_name": "Liga Profesional",
+  "competition_gender": "male",
+  "season_name": "1997/1998"
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "get": "players",
+ "errors": [],
+ "paging": {
+  "current": 1,
+  "total": 2
+ },
+ "response": [
+  {
+   "player": {
+    "id": 10,
+    "name": "Jugador ficticio 1"
+   },
+   "statistics": [
+    {
+     "games": {
+      "minutes": 900
+     }
+    }
+   ]
+  }
+ ]
+}

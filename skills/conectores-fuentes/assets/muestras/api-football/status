@@ -1,0 +1,17 @@
+{
+ "get": "status",
+ "errors": [],
+ "response": {
+  "account": {
+   "firstname": "Prueba"
+  },
+  "subscription": {
+   "plan": "Free",
+   "active": true
+  },
+  "requests": {
+   "current": 1,
+   "limit_day": 100
+  }
+ }
+}

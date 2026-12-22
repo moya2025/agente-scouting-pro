@@ -8,3 +8,6 @@ evals/registro.md
 
 # espacio de trabajo de evolucionar-agente (las propuestas no se suben; el registro sí)
 .evolucion/
+
+# datos descargados por conectores-fuentes (caché local, manifiesto y base de ligas: no se suben)
+datos/

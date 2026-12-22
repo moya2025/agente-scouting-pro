@@ -1,0 +1,32 @@
+[
+ {
+  "match_id": 1,
+  "match_date": "2020-09-27",
+  "home_team": {
+   "home_team_name": "CD Atlántico"
+  },
+  "away_team": {
+   "away_team_name": "Real Montaña"
+  },
+  "home_score": 2,
+  "away_score": 0,
+  "season": {
+   "season_name": "2020/2021"
+  }
+ },
+ {
+  "match_id": 2,
+  "match_date": "2020-10-04",
+  "home_team": {
+   "home_team_name": "UD Ribera"
+  },
+  "away_team": {
+   "away_team_name": "CD Atlántico"
+  },
+  "home_score": 1,
+  "away_score": 1,
+  "season": {
+   "season_name": "2020/2021"
+  }
+ }
+]

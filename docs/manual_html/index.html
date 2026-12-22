@@ -40,7 +40,7 @@ figure.diag{margin:18px 0;padding:16px;border:1px solid var(--ln);border-radius:
 li{margin:3px 0}
 </style>
 <main>
-<p>Versión del manual: 1.0 · 12/12/2026 · para agente-scouting <strong>v0.5.0</strong><br />
+<p>Versión del manual: 1.1 · 22/12/2026 · para agente-scouting <strong>v0.6.0</strong><br />
 Autor: Luis Mariano Moyano · Uso interno y soporte técnico</p>
 <p>Este manual explica cómo está construido el agente, cómo instalarlo y ejecutarlo en un ordenador propio, y cómo responder a preguntas técnicas y funcionales. Cada apartado tiene dos tipos de nota:</p>
 <ul>
@@ -50,7 +50,7 @@ Autor: Luis Mariano Moyano · Uso interno y soporte técnico</p>
 <p>El manual de uso para scouts (fichas de cada skill con ejemplos) está en el proyecto: <code>scouting/agente/MANUAL_SKILLS.md</code>.</p>
 <hr />
 <h2 id="0-en-una-frase">0. En una frase</h2>
-<p>Un <strong>plugin de Claude</strong> con 27 skills (instrucciones especializadas), 5 subagentes y 17 scripts de Python. Hace el trabajo de un departamento de scouting: investigar, analizar datos y vídeo, redactar informes, evaluarlos y aprender de las correcciones, con reglas de verdad y privacidad que no se pueden saltar.</p>
+<p>Un <strong>plugin de Claude</strong> con 28 skills (instrucciones especializadas), 5 subagentes y 21 scripts de Python. Hace el trabajo de un departamento de scouting: investigar, analizar datos y vídeo, redactar informes, evaluarlos y aprender de las correcciones, con reglas de verdad y privacidad que no se pueden saltar.</p>
 <blockquote class="fun"><p><strong>Funcional</strong> · La IA razona y redacta; los scripts calculan, convierten y validan. Lo que tiene que ser exacto (por 90, cruces, coordenadas, validación) no lo hace la IA de memoria, lo hace un script que se puede repetir.</p>
 <p><strong>Técnico</strong> · Formato de plugin de Claude Code (<code>.claude-plugin/plugin.json</code> + <code>marketplace.json</code>), skills en <code>skills/*/SKILL.md</code> con frontmatter YAML y subagentes en <code>agents/*.md</code>. Patrones de ECC (Everything Claude Code, MIT): reglas, memoria, orquestador con recuperación iterativa, bucle generador–evaluador, consejo, evals y aprendizaje continuo.</p>
 </blockquote>
@@ -163,7 +163,7 @@ Autor: Luis Mariano Moyano · Uso interno y soporte técnico</p>
 ├── .claude-plugin/plugin.json        manifiesto (nombre, versión, licencia)
 ├── .claude-plugin/marketplace.json   marketplace privado «scouting-pro»
 ├── agents/                           5 subagentes
-├── skills/                           27 skills (SKILL.md + references/ + scripts/ + assets/)
+├── skills/                           28 skills (SKILL.md + references/ + scripts/ + assets/)
 ├── config/parametros.json            parámetros por defecto
 ├── docs/                             MANUAL_TECNICO.md (este), MANUAL_SKILLS.md
 ├── CHANGELOG.md · README.md · LICENSE · NOTICE.md
@@ -551,6 +551,34 @@ PY S\datos-plataformas\scripts\graficos_scouting.py radar exportaciones\wyscout_
 <ul>
 <li>Técnico: detecta la fuente (Wyscout, FBref, BeSoccer, genérica con <code>--mapeo</code>). FBref: <code>header=1</code> y <code>.1</code> = por 90. Aparta las filas «Promedio». Calcula <code>*_p90</code>, <code>efectividad_tiro</code>, <code>goles_menos_xg</code> y <code>muestra_suficiente</code>. El mínimo de minutos sale de <code>club/parametros.json</code>.</li>
 </ul>
+<p><strong><code>conectores-fuentes</code></strong> (nuevo en v0.6)</p>
+<pre><code class="language-powershell">PY -m pip install keyring                                   # claves en el Administrador de credenciales de Windows
+PY S\conectores-fuentes\scripts\conectar.py preparar --todas --instalar   # una vez: abre los registros y pide las claves sin mostrarlas
+PY S\conectores-fuentes\scripts\conectar.py probar --todas --online       # una petición mínima a cada fuente
+PY S\conectores-fuentes\scripts\conectar.py estado                       # sin red: qué hay en caché y qué claves faltan
+PY S\conectores-fuentes\scripts\conectar.py plan-liga --liga ES1 --temporada 2024-25 --necesito resultados,eventos,jugadores,elo
+PY S\conectores-fuentes\scripts\conectar.py descargar football-data temporada --codigo SP1 --temporada 2024-25 --online
+PY S\conectores-fuentes\scripts\conectar.py importar fbref exportaciones\fbref_laterales.csv
+PY S\conectores-fuentes\scripts\base_ligas.py sembrar ; PY S\conectores-fuentes\scripts\base_ligas.py resolver ; PY S\conectores-fuentes\scripts\base_ligas.py cargar
+PY S\conectores-fuentes\scripts\base_ligas.py consultar cobertura
+PY S\conectores-fuentes\scripts\base_ligas.py exportar partidos          # CSV para Power BI
+</code></pre>
+<ul>
+<li>Funcional:</li>
+<li>El agente trabaja sin conexión.</li>
+<li>Cuando un informe necesita datos que no están en la caché, pregunta una sola vez a qué fuentes conectarse y cuántas descargas son.</li>
+<li>Tiene 4 fuentes sin cuenta (StatsBomb, OpenFootball, Football-Data, ClubElo) y 3 con cuenta gratuita, que crea el usuario: API-Football, Kaggle y SoccerNet.</li>
+<li>Las fuentes que no permiten automatizar (FBref, Transfermarkt, Sofascore…) quedan como consulta y exportación manual.</li>
+<li>Técnico:</li>
+<li><strong>Permiso de red:</strong> sin <code>--online</code> sale con código 3. Con <code>--online</code> pide SI en la terminal, o <code>--si</code> si el usuario ya confirmó en el chat. <code>AGENTE_SIN_RED=1</code> bloquea todo.</li>
+<li><strong>Claves:</strong> se leen del llavero (<code>keyring</code>) o de variables de entorno. Nunca se guardan en archivos ni en el manifiesto.</li>
+<li><strong>Caché:</strong> <code>datos/crudo/&lt;fuente&gt;/</code> no repite descargas. <code>datos/manifiesto.csv</code> guarda fecha, URL sin clave, sha256 y licencia.</li>
+<li><strong>Cuota y pausas:</strong> cuota diaria de API-Football en <code>datos/.cuota/</code> (tope 90 de 100), con paginación automática. Pausa entre peticiones.</li>
+<li><strong>Errores:</strong> 401, 403 y 429 paran sin reintentar ni buscar rodeos.</li>
+<li><strong>Base de ligas:</strong> <code>datos/ligas.sqlite</code> (tablas ligas, codigos, partidos, equipos, elo). Los códigos que apuntan a otro país o género van a revisión.</li>
+<li><strong>Muestras sin internet:</strong> <code>servidor_muestras.py</code> sirve las muestras para el laboratorio. Cada fuente se redirige con <code>AGENTE_BASE_URL_&lt;FUENTE&gt;</code>.</li>
+<li>Análisis de las 28 fuentes: <code>skills/conectores-fuentes/references/fuentes.md</code>.</li>
+</ul>
 <p><strong><code>integracion-fuentes</code></strong> (nuevo en v0.5)</p>
 <pre><code class="language-powershell">PY S\integracion-fuentes\scripts\cruzar_jugadores.py --maestro club\maestro.csv --fuente exportaciones\wyscout.csv --proveedor wyscout --nombre Jugador --equipo Equipo --temporada Temporada --nacimiento Nacimiento --alias-equipos club\equipos_alias.csv --unico --salida integracion\cruce_wyscout
 PY S\integracion-fuentes\scripts\unificar_unidades.py exportaciones\gps.csv --conv &quot;Distancia (millas):millas&gt;km&quot; --conv &quot;Vel. max (mph):mph&gt;kmh&quot;
@@ -699,6 +727,21 @@ PY S\evolucionar-agente\scripts\evolucion.py deshacer --raiz D:\ScoutingPro --id
 <td>4-3-3</td>
 <td>once-ideal, ficha</td>
 </tr>
+<tr>
+<td><code>conexion.modo</code></td>
+<td>offline</td>
+<td>conectar.py (sin conexión hasta que el usuario lo autoriza)</td>
+</tr>
+<tr>
+<td><code>conexion.pausa_segundos</code> / <code>api_football_max_dia</code> / <code>max_partidos_eventos</code></td>
+<td>1 / 90 / 20</td>
+<td>conectar.py</td>
+</tr>
+<tr>
+<td><code>conexion.fuentes_permitidas</code></td>
+<td>todas</td>
+<td>conectar.py (el club puede limitar a qué fuentes se conecta)</td>
+</tr>
 </tbody>
 </table></div>
 <blockquote class="tec"><p><strong>Técnico</strong> · Los scripts leen el parámetro con la función <code>parametro(seccion, clave, defecto)</code>. Un argumento en la línea de comandos siempre manda sobre la configuración.</p>
@@ -745,6 +788,18 @@ PY S\evolucionar-agente\scripts\evolucion.py deshacer --raiz D:\ScoutingPro --id
 <td>R9</td>
 <td>Evolución: no aplica sin SÍ ni con huella distinta; aplica, registra y deshace</td>
 </tr>
+<tr>
+<td>R10</td>
+<td>Conectores: no salen a internet sin --online, sin confirmación ni con AGENTE_SIN_RED=1</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Conectores de 5 fuentes contra el servidor de muestras: caché, paginación, cuota, error de plan y clave rechazada; claves fuera del manifiesto</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Base de ligas: semilla, código a revisión, carga de 4 fuentes de partidos y Elo, equipos unidos entre fuentes</td>
+</tr>
 </tbody>
 </table></div>
 <blockquote class="tec"><p><strong>Técnico</strong> · <em>pass^k</em> (todas las repeticiones deben pasar) para regresión; <em>pass@k</em> (al menos una de k) para capacidad. Ejecuta la regresión antes y después de cada cambio de nivel 2 o 3.</p>
@@ -753,7 +808,8 @@ PY S\evolucionar-agente\scripts\evolucion.py deshacer --raiz D:\ScoutingPro --id
 <h2 id="11-seguridad-licencias-y-limites">11. Seguridad, licencias y límites</h2>
 <ul>
 <li><strong>Datos de pago</strong> (Wyscout, Hudl, InStat, BeSoccer, Sportmonks): solo exportaciones que entrega el usuario con su licencia. No se redistribuyen a terceros (cursos, clientes) sin permiso del proveedor.</li>
-<li><strong>Web:</strong> no se rodean bloqueos ni se hace scraping de sitios que lo prohíben (Sofascore, FotMob, Transfermarkt, FBref/Opta).</li>
+<li><strong>Web:</strong> no se rodean bloqueos ni se hace scraping de sitios que lo prohíben (FBref, Transfermarkt, Sofascore, FotMob, WhoScored, Understat, WorldFootball, StatBunker, Soccerway, Flashscore). <code>conectores-fuentes</code> solo automatiza fuentes abiertas o con API oficial.</li>
+<li><strong>Claves de API:</strong> en el llavero del sistema o en variables de entorno; nunca en archivos, logs ni en el repositorio. Las cuentas las crea el usuario.</li>
 <li><strong>Datos abiertos:</strong> StatsBomb Open Data (uso con atribución, condiciones propias), Wyscout Public Dataset (CC BY 4.0), Metrica y SkillCorner (datos de muestra con licencia propia).</li>
 <li><strong>Vídeo:</strong> solo propio o con derecho de uso; nada de YouTube ni de televisión.</li>
 <li><strong>Personas:</strong> sin fotos descargadas, sin datos privados, prudencia con menores.</li>
@@ -805,6 +861,26 @@ PY S\evolucionar-agente\scripts\evolucion.py deshacer --raiz D:\ScoutingPro --id
 <td>Clips sin rótulo</td>
 <td>ffmpeg sin <code>drawtext</code></td>
 <td>Usa el build completo (Gyan.FFmpeg)</td>
+</tr>
+<tr>
+<td>«Modo sin conexión» al descargar</td>
+<td>Es lo esperado</td>
+<td>Autoriza y repite con <code>--online</code></td>
+</tr>
+<tr>
+<td>API-Football «Free plans do not have access to this season»</td>
+<td>Plan gratuito</td>
+<td>Usa una temporada permitida o football-data</td>
+</tr>
+<tr>
+<td>«falta la credencial APIFOOTBALL_KEY»</td>
+<td><code>conectar.py estado</code></td>
+<td><code>conectar.py preparar api-football</code></td>
+</tr>
+<tr>
+<td>Un código de liga en «revisión»</td>
+<td><code>base_ligas.py consultar ligas</code></td>
+<td>Corrige el código en <code>club/ligas_interes.csv</code> y vuelve a sembrar</td>
 </tr>
 <tr>
 <td>Un cambio rompió algo</td>
