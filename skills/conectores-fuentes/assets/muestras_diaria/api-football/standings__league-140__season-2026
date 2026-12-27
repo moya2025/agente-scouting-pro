@@ -1,0 +1,103 @@
+{
+ "get": "standings",
+ "errors": [],
+ "results": 1,
+ "response": [
+  {
+   "league": {
+    "id": 140,
+    "name": "LaLiga",
+    "country": "Spain",
+    "season": 2026,
+    "standings": [
+     [
+      {
+       "rank": 1,
+       "team": {
+        "id": 501,
+        "name": "CD Atlántico"
+       },
+       "points": 10,
+       "goalsDiff": 3,
+       "group": "LaLiga",
+       "form": "WWDLW",
+       "all": {
+        "played": 5,
+        "win": 3,
+        "draw": 1,
+        "lose": 1,
+        "goals": {
+         "for": 8,
+         "against": 5
+        }
+       }
+      },
+      {
+       "rank": 2,
+       "team": {
+        "id": 502,
+        "name": "Real Montaña"
+       },
+       "points": 8,
+       "goalsDiff": 2,
+       "group": "LaLiga",
+       "form": "WWDLW",
+       "all": {
+        "played": 5,
+        "win": 3,
+        "draw": 1,
+        "lose": 1,
+        "goals": {
+         "for": 7,
+         "against": 5
+        }
+       }
+      },
+      {
+       "rank": 3,
+       "team": {
+        "id": 503,
+        "name": "UD Ribera"
+       },
+       "points": 6,
+       "goalsDiff": 1,
+       "group": "LaLiga",
+       "form": "WWDLW",
+       "all": {
+        "played": 5,
+        "win": 2,
+        "draw": 1,
+        "lose": 2,
+        "goals": {
+         "for": 6,
+         "against": 5
+        }
+       }
+      },
+      {
+       "rank": 4,
+       "team": {
+        "id": 504,
+        "name": "Club Sierra"
+       },
+       "points": 4,
+       "goalsDiff": 0,
+       "group": "LaLiga",
+       "form": "WWDLW",
+       "all": {
+        "played": 5,
+        "win": 2,
+        "draw": 1,
+        "lose": 2,
+        "goals": {
+         "for": 5,
+         "against": 5
+        }
+       }
+      }
+     ]
+    ]
+   }
+  }
+ ]
+}

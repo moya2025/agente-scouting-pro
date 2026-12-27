@@ -1,0 +1,123 @@
+{
+ "get": "fixtures",
+ "errors": [],
+ "results": 4,
+ "response": [
+  {
+   "fixture": {
+    "id": 9101,
+    "date": "2026-12-26T18:00:00+00:00",
+    "status": {
+     "short": "FT"
+    }
+   },
+   "league": {
+    "id": 140,
+    "name": "LaLiga",
+    "country": "Spain",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 501,
+     "name": "CD Atlántico"
+    },
+    "away": {
+     "id": 502,
+     "name": "Real Montaña"
+    }
+   },
+   "goals": {
+    "home": 2,
+    "away": 1
+   }
+  },
+  {
+   "fixture": {
+    "id": 9102,
+    "date": "2026-12-26T18:00:00+00:00",
+    "status": {
+     "short": "FT"
+    }
+   },
+   "league": {
+    "id": 140,
+    "name": "LaLiga",
+    "country": "Spain",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 503,
+     "name": "UD Ribera"
+    },
+    "away": {
+     "id": 504,
+     "name": "Club Sierra"
+    }
+   },
+   "goals": {
+    "home": 0,
+    "away": 0
+   }
+  },
+  {
+   "fixture": {
+    "id": 9201,
+    "date": "2026-12-26T18:00:00+00:00",
+    "status": {
+     "short": "FT"
+    }
+   },
+   "league": {
+    "id": 233,
+    "name": "Premier League",
+    "country": "Egypt",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 601,
+     "name": "Nilo SC"
+    },
+    "away": {
+     "id": 602,
+     "name": "Delta FC"
+    }
+   },
+   "goals": {
+    "home": 1,
+    "away": 0
+   }
+  },
+  {
+   "fixture": {
+    "id": 9901,
+    "date": "2026-12-26T18:00:00+00:00",
+    "status": {
+     "short": "FT"
+    }
+   },
+   "league": {
+    "id": 999,
+    "name": "Liga ajena",
+    "country": "Nowhere",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 901,
+     "name": "Otro Uno"
+    },
+    "away": {
+     "id": 902,
+     "name": "Otro Dos"
+    }
+   },
+   "goals": {
+    "home": 3,
+    "away": 3
+   }
+  }
+ ]
+}

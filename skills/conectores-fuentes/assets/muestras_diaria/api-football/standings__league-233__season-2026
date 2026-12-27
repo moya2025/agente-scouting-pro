@@ -1,0 +1,61 @@
+{
+ "get": "standings",
+ "errors": [],
+ "results": 1,
+ "response": [
+  {
+   "league": {
+    "id": 233,
+    "name": "Premier League",
+    "country": "Egypt",
+    "season": 2026,
+    "standings": [
+     [
+      {
+       "rank": 1,
+       "team": {
+        "id": 601,
+        "name": "Nilo SC"
+       },
+       "points": 10,
+       "goalsDiff": 3,
+       "group": "Premier League",
+       "form": "WWDLW",
+       "all": {
+        "played": 5,
+        "win": 3,
+        "draw": 1,
+        "lose": 1,
+        "goals": {
+         "for": 8,
+         "against": 5
+        }
+       }
+      },
+      {
+       "rank": 2,
+       "team": {
+        "id": 602,
+        "name": "Delta FC"
+       },
+       "points": 8,
+       "goalsDiff": 2,
+       "group": "Premier League",
+       "form": "WWDLW",
+       "all": {
+        "played": 5,
+        "win": 3,
+        "draw": 1,
+        "lose": 1,
+        "goals": {
+         "for": 7,
+         "against": 5
+        }
+       }
+      }
+     ]
+    ]
+   }
+  }
+ ]
+}

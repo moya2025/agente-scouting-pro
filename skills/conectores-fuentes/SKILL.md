@@ -1,6 +1,6 @@
 ---
 name: conectores-fuentes
-description: Conecta el agente con fuentes de datos de fútbol gratuitas y abiertas (StatsBomb Open Data, OpenFootball, Football-Data.co.uk, ClubElo, API-Football, Kaggle, SoccerNet), guarda lo descargado en una caché local con manifiesto y mantiene una base de datos de ligas de interés. El agente trabaja sin conexión y pide permiso antes de conectarse. Esta skill debe usarse cuando el usuario pide “conéctate a…”, “descarga los datos de la liga…”, “qué fuentes tenemos”, “prepara las fuentes”, “base de datos de ligas”, “necesito datos para el informe”, cuando otra skill necesita datos que no están en la caché, o cuando el usuario pasa una exportación manual (FBref, notas de Transfermarkt).
+description: Conecta el agente con fuentes de datos de fútbol gratuitas y abiertas (StatsBomb Open Data, OpenFootball, Football-Data.co.uk, ClubElo, API-Football, Kaggle, SoccerNet), guarda lo descargado en una caché local con manifiesto y mantiene una base de datos de ligas de interés con extracción diaria programable. El agente trabaja sin conexión y pide permiso antes de conectarse. Esta skill debe usarse cuando el usuario pide “conéctate a…”, “descarga los datos de la liga…”, “qué fuentes tenemos”, “prepara las fuentes”, “base de datos de ligas”, “extracción diaria”, “actualiza la base todos los días”, “necesito datos para el informe”, cuando otra skill necesita datos que no están en la caché, o cuando el usuario pasa una exportación manual (FBref, notas de Transfermarkt).
 ---
 
 # Conectores de fuentes y base de ligas
@@ -59,7 +59,7 @@ python base_ligas.py resolver
 
 ## Base de datos de ligas de interés
 
-- **Semilla:** 35 ligas, de 1.ª y 2.ª de las grandes, ligas europeas medias, Sudamérica, MLS, Japón, competiciones UEFA y dos ligas femeninas. Lleva los códigos de cada fuente. Cada club la cambia copiando `assets/ligas_interes.csv` a `club/ligas_interes.csv`, o con `evolucionar-agente`.
+- **Semilla:** 69 ligas: las cinco grandes y sus segundas; otras segundas europeas (Portugal, Países Bajos, Bélgica, Turquía, Austria, Suiza, Dinamarca, Suecia, Noruega, Polonia, Escocia); primeras de Europa media y del este; las mejores de África (Egipto, Marruecos, Sudáfrica, Argelia, Túnez, Nigeria) con las copas CAF; Sudamérica (Argentina y Brasil con sus segundas, Uruguay, Colombia, Libertadores y Sudamericana); y MLS, Liga MX, Japón, UEFA y dos ligas femeninas. Los códigos de API-Football nuevos entran como **propuestos**: `resolver` los verifica con la lista de ligas de la API, y `sugerir --liga X` enseña las candidatas si alguno no cuadra. Lleva los códigos de cada fuente. Cada club la cambia copiando `assets/ligas_interes.csv` a `club/ligas_interes.csv`, o con `evolucionar-agente`.
 - **Verificación con `resolver`:** comprueba cada código con lo ya descargado. Un código que apunta a otro país o a otro género va a **revisión**, igual que en el cruce de jugadores, y lo decide una persona.
 - **Carga con `cargar`:** llena las tablas `partidos`, `equipos` (con su clave para unir fuentes; los alias del club van en `club/equipos_alias.csv`) y `elo`.
 - **Consultas:**
@@ -71,6 +71,31 @@ python base_ligas.py resolver
 
 Modelo de tablas y ejemplos de consulta: `references/base_ligas.md`.
 
+## Extracción diaria (todas las ligas de interés)
+
+`scripts/extraccion_diaria.py` actualiza la base cada día con las fuentes autorizadas:
+- `plan`: sin red, muestra lo que haría hoy.
+- `ejecutar --online --si`: descarga y carga la base.
+- `estado`: últimas extracciones y huecos pendientes.
+- `programar [--crear]`: crea la tarea diaria de Windows o da la línea de cron.
+
+Prioridades dentro de la cuota de API-Football (`conexion.api_football_max_dia` menos `extraccion.reserva_api`):
+1. Los partidos de ayer y de hoy, con **una petición por fecha para todo el mundo**.
+2. El **detalle** de los terminados (estadísticas, alineaciones, eventos y jugadores), en **lotes de 20 por petición**.
+3. La clasificación de las ligas que jugaron.
+4. Con lo que sobre: el calendario de la temporada, el detalle de partidos ya jugados y los jugadores por temporada. Este paso se reanuda al día siguiente donde lo dejó.
+
+Football-Data, OpenFootball y ClubElo no gastan cuota y se refrescan una vez al día.
+
+Reglas:
+- Si el plan gratuito no cubre una temporada, se anota («sin acceso en tu plan») y se sigue con el resto.
+- Crear la tarea programada es el permiso del usuario para conectarse a diario. Por eso la tarea lleva `--si`, y la clave nunca va escrita en ella.
+- `AGENTE_SIN_RED=1` sigue bloqueándolo todo.
+
+**Webs de consulta manual** (FBref, Transfermarkt, Sofascore, FotMob, WhoScored, Understat, Opta Analyst, WorldFootball, StatBunker, Soccerway, Flashscore):
+- No se automatizan, porque sus condiciones lo prohíben o bloquean los bots.
+- Lo que el usuario exporte a mano entra con `conectar.py importar FUENTE archivo.csv`, queda en la tabla `datos_manuales` y se consulta con `base_ligas.py consultar manual` o con `sql` y `json_extract`.
+
 ## Reglas de esta skill
 
 - **Sin conexión por defecto** (`conexion.modo = offline`). Sin `--online` no sale nada a internet, y sin confirmación (o `--si`) tampoco. `AGENTE_SIN_RED=1` bloquea la red del todo, útil en aulas y en clubes con datos sensibles.
@@ -80,4 +105,5 @@ Modelo de tablas y ejemplos de consulta: `references/base_ligas.md`.
 - **Granularidad:** football-data y OpenFootball son partido a partido; StatsBomb son eventos con coordenadas. xG, xT, PPDA o VAEP **solo** se calculan con StatsBomb (ver `integracion-fuentes`).
 - **Cobertura de StatsBomb:** los datos abiertos de StatsBomb son una selección (en LaLiga, temporadas con partidos concretos). Comprueba con `consultar cobertura` antes de prometer un análisis por eventos.
 - **Material del curso:** los datasets de Kaggle sin licencia abierta, y los que proceden de webs que no permiten extraer datos, solo se usan para practicar. No van en material que se venda.
+- **Nada de scraping de webs que lo prohíben** ni de rodear bloqueos, aunque se pida: se ofrece la fuente autorizada que cubre lo mismo, o la exportación manual.
 - **Nueva fuente:** se añade al catálogo con `evolucionar-agente`, y solo se pone en `abierta` o `clave` si sus condiciones permiten el acceso automático.

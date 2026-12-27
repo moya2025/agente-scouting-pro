@@ -1,6 +1,6 @@
-# Agente Scouting Pro · v0.7.0
+# Agente Scouting Pro · v0.8.0
 
-Agente de IA para scouting y análisis de vídeo y datos en fútbol. Funciona como un departamento digital: investiga, analiza datos y vídeo, redacta informes editoriales en PDF, los somete a un evaluador estricto y aprende de las correcciones del scout.
+Agente de IA para scouting y análisis de fútbol (jugadores, equipos, rivales, posiciones, sistemas y deficiencias), con vídeo y datos. Funciona como un departamento digital: investiga, analiza datos y vídeo, redacta informes editoriales en PDF, los somete a un evaluador estricto y aprende de las correcciones del scout.
 
 > Software propietario. Uso sujeto a [LICENSE](LICENSE). Componentes de terceros en [NOTICE.md](NOTICE.md).
 
@@ -57,7 +57,9 @@ Inspirada en los patrones de ECC (Everything Claude Code, MIT). Ver NOTICE.md.
 | Equipo | `once-ideal` | once de la jornada o del mes, plantilla fantasma |
 | Equipo | `departamento-scouting` | listados, DAFO, ranking, trimestral |
 | Datos | `datos-plataformas` | exportaciones de Wyscout, FBref, BeSoccer Pro; por 90, cuadrantes, radar, similares |
-| Datos | `conectores-fuentes` | fuentes gratuitas (StatsBomb, OpenFootball, Football-Data, ClubElo, API-Football, Kaggle, SoccerNet): sin conexión por defecto, pide permiso, caché, base de ligas |
+| Datos | `conectores-fuentes` | fuentes gratuitas (StatsBomb, OpenFootball, Football-Data, ClubElo, API-Football, Kaggle, SoccerNet): sin conexión por defecto, pide permiso, caché, base de 69 ligas y extracción diaria programable |
+| Juego | `conocimiento-juego` | posiciones, roles, sistemas, principios, técnica y catálogo de deficiencias (síntoma → dato → causa → corrección) |
+| Equipos | `analisis-equipo` | cualquier equipo frente a su liga: señales y fortalezas con evidencia, tramos de goles, sistemas, plan de mejora |
 | Datos | `integracion-fuentes` | varias fuentes: ID propio, cruce de nombres y dorsales, unidades y coordenadas comunes |
 | Datos | `excel-scouting` | libro del departamento con base de datos, control, once, goles, seguimiento |
 | Datos | `powerbi-scouting` | modelo en estrella, medidas DAX, cuadro de mando |

@@ -1,0 +1,5799 @@
+{
+ "get": "fixtures",
+ "errors": [],
+ "results": 4,
+ "response": [
+  {
+   "fixture": {
+    "id": 9101,
+    "date": "2026-12-26T18:00:00+00:00",
+    "status": {
+     "short": "FT"
+    }
+   },
+   "league": {
+    "id": 140,
+    "name": "LaLiga",
+    "country": "Spain",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 501,
+     "name": "CD Atlántico"
+    },
+    "away": {
+     "id": 502,
+     "name": "Real Montaña"
+    }
+   },
+   "goals": {
+    "home": 2,
+    "away": 1
+   },
+   "events": [
+    {
+     "time": {
+      "elapsed": 20,
+      "extra": null
+     },
+     "team": {
+      "name": "CD Atlántico"
+     },
+     "player": {
+      "id": 50109,
+      "name": "Atlántico J10"
+     },
+     "assist": {
+      "name": "Atlántico J7"
+     },
+     "type": "Goal",
+     "detail": "Normal Goal"
+    },
+    {
+     "time": {
+      "elapsed": 50,
+      "extra": null
+     },
+     "team": {
+      "name": "CD Atlántico"
+     },
+     "player": {
+      "id": 50109,
+      "name": "Atlántico J10"
+     },
+     "assist": {
+      "name": "Atlántico J7"
+     },
+     "type": "Goal",
+     "detail": "Normal Goal"
+    },
+    {
+     "time": {
+      "elapsed": 55,
+      "extra": null
+     },
+     "team": {
+      "name": "Real Montaña"
+     },
+     "player": {
+      "id": 50209,
+      "name": "Montaña J10"
+     },
+     "assist": {
+      "name": null
+     },
+     "type": "Goal",
+     "detail": "Normal Goal"
+    },
+    {
+     "time": {
+      "elapsed": 44,
+      "extra": null
+     },
+     "team": {
+      "name": "Real Montaña"
+     },
+     "player": {
+      "id": 50204,
+      "name": "Montaña J5"
+     },
+     "assist": {
+      "name": null
+     },
+     "type": "Card",
+     "detail": "Yellow Card"
+    }
+   ],
+   "lineups": [
+    {
+     "team": {
+      "name": "CD Atlántico"
+     },
+     "formation": "4-3-3",
+     "coach": {
+      "name": "Entrenador Atlántico"
+     },
+     "startXI": [
+      {
+       "player": {
+        "id": 50100,
+        "name": "Atlántico J1",
+        "number": 1,
+        "pos": "G",
+        "grid": "1:0"
+       }
+      },
+      {
+       "player": {
+        "id": 50101,
+        "name": "Atlántico J2",
+        "number": 2,
+        "pos": "D",
+        "grid": "2:1"
+       }
+      },
+      {
+       "player": {
+        "id": 50102,
+        "name": "Atlántico J3",
+        "number": 3,
+        "pos": "D",
+        "grid": "2:2"
+       }
+      },
+      {
+       "player": {
+        "id": 50103,
+        "name": "Atlántico J4",
+        "number": 4,
+        "pos": "D",
+        "grid": "2:3"
+       }
+      },
+      {
+       "player": {
+        "id": 50104,
+        "name": "Atlántico J5",
+        "number": 5,
+        "pos": "D",
+        "grid": "2:4"
+       }
+      },
+      {
+       "player": {
+        "id": 50105,
+        "name": "Atlántico J6",
+        "number": 6,
+        "pos": "M",
+        "grid": "2:5"
+       }
+      },
+      {
+       "player": {
+        "id": 50106,
+        "name": "Atlántico J7",
+        "number": 7,
+        "pos": "M",
+        "grid": "2:6"
+       }
+      },
+      {
+       "player": {
+        "id": 50107,
+        "name": "Atlántico J8",
+        "number": 8,
+        "pos": "M",
+        "grid": "2:7"
+       }
+      },
+      {
+       "player": {
+        "id": 50108,
+        "name": "Atlántico J9",
+        "number": 9,
+        "pos": "F",
+        "grid": "2:8"
+       }
+      },
+      {
+       "player": {
+        "id": 50109,
+        "name": "Atlántico J10",
+        "number": 10,
+        "pos": "F",
+        "grid": "2:9"
+       }
+      },
+      {
+       "player": {
+        "id": 50110,
+        "name": "Atlántico J11",
+        "number": 11,
+        "pos": "F",
+        "grid": "2:10"
+       }
+      }
+     ],
+     "substitutes": [
+      {
+       "player": {
+        "id": 50150,
+        "name": "Atlántico S1",
+        "number": 12,
+        "pos": "M",
+        "grid": null
+       }
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "Real Montaña"
+     },
+     "formation": "4-4-2",
+     "coach": {
+      "name": "Entrenador Montaña"
+     },
+     "startXI": [
+      {
+       "player": {
+        "id": 50200,
+        "name": "Montaña J1",
+        "number": 1,
+        "pos": "G",
+        "grid": "1:0"
+       }
+      },
+      {
+       "player": {
+        "id": 50201,
+        "name": "Montaña J2",
+        "number": 2,
+        "pos": "D",
+        "grid": "2:1"
+       }
+      },
+      {
+       "player": {
+        "id": 50202,
+        "name": "Montaña J3",
+        "number": 3,
+        "pos": "D",
+        "grid": "2:2"
+       }
+      },
+      {
+       "player": {
+        "id": 50203,
+        "name": "Montaña J4",
+        "number": 4,
+        "pos": "D",
+        "grid": "2:3"
+       }
+      },
+      {
+       "player": {
+        "id": 50204,
+        "name": "Montaña J5",
+        "number": 5,
+        "pos": "D",
+        "grid": "2:4"
+       }
+      },
+      {
+       "player": {
+        "id": 50205,
+        "name": "Montaña J6",
+        "number": 6,
+        "pos": "M",
+        "grid": "2:5"
+       }
+      },
+      {
+       "player": {
+        "id": 50206,
+        "name": "Montaña J7",
+        "number": 7,
+        "pos": "M",
+        "grid": "2:6"
+       }
+      },
+      {
+       "player": {
+        "id": 50207,
+        "name": "Montaña J8",
+        "number": 8,
+        "pos": "M",
+        "grid": "2:7"
+       }
+      },
+      {
+       "player": {
+        "id": 50208,
+        "name": "Montaña J9",
+        "number": 9,
+        "pos": "F",
+        "grid": "2:8"
+       }
+      },
+      {
+       "player": {
+        "id": 50209,
+        "name": "Montaña J10",
+        "number": 10,
+        "pos": "F",
+        "grid": "2:9"
+       }
+      },
+      {
+       "player": {
+        "id": 50210,
+        "name": "Montaña J11",
+        "number": 11,
+        "pos": "F",
+        "grid": "2:10"
+       }
+      }
+     ],
+     "substitutes": [
+      {
+       "player": {
+        "id": 50250,
+        "name": "Montaña S1",
+        "number": 12,
+        "pos": "M",
+        "grid": null
+       }
+      }
+     ]
+    }
+   ],
+   "statistics": [
+    {
+     "team": {
+      "name": "CD Atlántico"
+     },
+     "statistics": [
+      {
+       "type": "Shots on Goal",
+       "value": 5
+      },
+      {
+       "type": "Total Shots",
+       "value": 12
+      },
+      {
+       "type": "Ball Possession",
+       "value": "56%"
+      },
+      {
+       "type": "Corner Kicks",
+       "value": 6
+      },
+      {
+       "type": "expected_goals",
+       "value": "1.62"
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "Real Montaña"
+     },
+     "statistics": [
+      {
+       "type": "Shots on Goal",
+       "value": 3
+      },
+      {
+       "type": "Total Shots",
+       "value": 8
+      },
+      {
+       "type": "Ball Possession",
+       "value": "44%"
+      },
+      {
+       "type": "Corner Kicks",
+       "value": 2
+      },
+      {
+       "type": "expected_goals",
+       "value": "0.81"
+      }
+     ]
+    }
+   ],
+   "players": [
+    {
+     "team": {
+      "name": "CD Atlántico"
+     },
+     "players": [
+      {
+       "player": {
+        "id": 50100,
+        "name": "Atlántico J1"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "G",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50101,
+        "name": "Atlántico J2"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50102,
+        "name": "Atlántico J3"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50103,
+        "name": "Atlántico J4"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50104,
+        "name": "Atlántico J5"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50105,
+        "name": "Atlántico J6"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50106,
+        "name": "Atlántico J7"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 1
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50107,
+        "name": "Atlántico J8"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50108,
+        "name": "Atlántico J9"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50109,
+        "name": "Atlántico J10"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 2,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50110,
+        "name": "Atlántico J11"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "Real Montaña"
+     },
+     "players": [
+      {
+       "player": {
+        "id": 50200,
+        "name": "Montaña J1"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "G",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50201,
+        "name": "Montaña J2"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50202,
+        "name": "Montaña J3"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50203,
+        "name": "Montaña J4"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50204,
+        "name": "Montaña J5"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 1,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50205,
+        "name": "Montaña J6"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50206,
+        "name": "Montaña J7"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50207,
+        "name": "Montaña J8"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50208,
+        "name": "Montaña J9"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50209,
+        "name": "Montaña J10"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 1,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50210,
+        "name": "Montaña J11"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fixture": {
+    "id": 9102,
+    "date": "2026-12-26T18:00:00+00:00",
+    "status": {
+     "short": "FT"
+    }
+   },
+   "league": {
+    "id": 140,
+    "name": "LaLiga",
+    "country": "Spain",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 503,
+     "name": "UD Ribera"
+    },
+    "away": {
+     "id": 504,
+     "name": "Club Sierra"
+    }
+   },
+   "goals": {
+    "home": 0,
+    "away": 0
+   },
+   "events": [
+    {
+     "time": {
+      "elapsed": 44,
+      "extra": null
+     },
+     "team": {
+      "name": "Club Sierra"
+     },
+     "player": {
+      "id": 50404,
+      "name": "Sierra J5"
+     },
+     "assist": {
+      "name": null
+     },
+     "type": "Card",
+     "detail": "Yellow Card"
+    }
+   ],
+   "lineups": [
+    {
+     "team": {
+      "name": "UD Ribera"
+     },
+     "formation": "4-3-3",
+     "coach": {
+      "name": "Entrenador Ribera"
+     },
+     "startXI": [
+      {
+       "player": {
+        "id": 50300,
+        "name": "Ribera J1",
+        "number": 1,
+        "pos": "G",
+        "grid": "1:0"
+       }
+      },
+      {
+       "player": {
+        "id": 50301,
+        "name": "Ribera J2",
+        "number": 2,
+        "pos": "D",
+        "grid": "2:1"
+       }
+      },
+      {
+       "player": {
+        "id": 50302,
+        "name": "Ribera J3",
+        "number": 3,
+        "pos": "D",
+        "grid": "2:2"
+       }
+      },
+      {
+       "player": {
+        "id": 50303,
+        "name": "Ribera J4",
+        "number": 4,
+        "pos": "D",
+        "grid": "2:3"
+       }
+      },
+      {
+       "player": {
+        "id": 50304,
+        "name": "Ribera J5",
+        "number": 5,
+        "pos": "D",
+        "grid": "2:4"
+       }
+      },
+      {
+       "player": {
+        "id": 50305,
+        "name": "Ribera J6",
+        "number": 6,
+        "pos": "M",
+        "grid": "2:5"
+       }
+      },
+      {
+       "player": {
+        "id": 50306,
+        "name": "Ribera J7",
+        "number": 7,
+        "pos": "M",
+        "grid": "2:6"
+       }
+      },
+      {
+       "player": {
+        "id": 50307,
+        "name": "Ribera J8",
+        "number": 8,
+        "pos": "M",
+        "grid": "2:7"
+       }
+      },
+      {
+       "player": {
+        "id": 50308,
+        "name": "Ribera J9",
+        "number": 9,
+        "pos": "F",
+        "grid": "2:8"
+       }
+      },
+      {
+       "player": {
+        "id": 50309,
+        "name": "Ribera J10",
+        "number": 10,
+        "pos": "F",
+        "grid": "2:9"
+       }
+      },
+      {
+       "player": {
+        "id": 50310,
+        "name": "Ribera J11",
+        "number": 11,
+        "pos": "F",
+        "grid": "2:10"
+       }
+      }
+     ],
+     "substitutes": [
+      {
+       "player": {
+        "id": 50350,
+        "name": "Ribera S1",
+        "number": 12,
+        "pos": "M",
+        "grid": null
+       }
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "Club Sierra"
+     },
+     "formation": "4-4-2",
+     "coach": {
+      "name": "Entrenador Sierra"
+     },
+     "startXI": [
+      {
+       "player": {
+        "id": 50400,
+        "name": "Sierra J1",
+        "number": 1,
+        "pos": "G",
+        "grid": "1:0"
+       }
+      },
+      {
+       "player": {
+        "id": 50401,
+        "name": "Sierra J2",
+        "number": 2,
+        "pos": "D",
+        "grid": "2:1"
+       }
+      },
+      {
+       "player": {
+        "id": 50402,
+        "name": "Sierra J3",
+        "number": 3,
+        "pos": "D",
+        "grid": "2:2"
+       }
+      },
+      {
+       "player": {
+        "id": 50403,
+        "name": "Sierra J4",
+        "number": 4,
+        "pos": "D",
+        "grid": "2:3"
+       }
+      },
+      {
+       "player": {
+        "id": 50404,
+        "name": "Sierra J5",
+        "number": 5,
+        "pos": "D",
+        "grid": "2:4"
+       }
+      },
+      {
+       "player": {
+        "id": 50405,
+        "name": "Sierra J6",
+        "number": 6,
+        "pos": "M",
+        "grid": "2:5"
+       }
+      },
+      {
+       "player": {
+        "id": 50406,
+        "name": "Sierra J7",
+        "number": 7,
+        "pos": "M",
+        "grid": "2:6"
+       }
+      },
+      {
+       "player": {
+        "id": 50407,
+        "name": "Sierra J8",
+        "number": 8,
+        "pos": "M",
+        "grid": "2:7"
+       }
+      },
+      {
+       "player": {
+        "id": 50408,
+        "name": "Sierra J9",
+        "number": 9,
+        "pos": "F",
+        "grid": "2:8"
+       }
+      },
+      {
+       "player": {
+        "id": 50409,
+        "name": "Sierra J10",
+        "number": 10,
+        "pos": "F",
+        "grid": "2:9"
+       }
+      },
+      {
+       "player": {
+        "id": 50410,
+        "name": "Sierra J11",
+        "number": 11,
+        "pos": "F",
+        "grid": "2:10"
+       }
+      }
+     ],
+     "substitutes": [
+      {
+       "player": {
+        "id": 50450,
+        "name": "Sierra S1",
+        "number": 12,
+        "pos": "M",
+        "grid": null
+       }
+      }
+     ]
+    }
+   ],
+   "statistics": [
+    {
+     "team": {
+      "name": "UD Ribera"
+     },
+     "statistics": [
+      {
+       "type": "Shots on Goal",
+       "value": 5
+      },
+      {
+       "type": "Total Shots",
+       "value": 12
+      },
+      {
+       "type": "Ball Possession",
+       "value": "56%"
+      },
+      {
+       "type": "Corner Kicks",
+       "value": 6
+      },
+      {
+       "type": "expected_goals",
+       "value": "1.62"
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "Club Sierra"
+     },
+     "statistics": [
+      {
+       "type": "Shots on Goal",
+       "value": 3
+      },
+      {
+       "type": "Total Shots",
+       "value": 8
+      },
+      {
+       "type": "Ball Possession",
+       "value": "44%"
+      },
+      {
+       "type": "Corner Kicks",
+       "value": 2
+      },
+      {
+       "type": "expected_goals",
+       "value": "0.81"
+      }
+     ]
+    }
+   ],
+   "players": [
+    {
+     "team": {
+      "name": "UD Ribera"
+     },
+     "players": [
+      {
+       "player": {
+        "id": 50300,
+        "name": "Ribera J1"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "G",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50301,
+        "name": "Ribera J2"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50302,
+        "name": "Ribera J3"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50303,
+        "name": "Ribera J4"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50304,
+        "name": "Ribera J5"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50305,
+        "name": "Ribera J6"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50306,
+        "name": "Ribera J7"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50307,
+        "name": "Ribera J8"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50308,
+        "name": "Ribera J9"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50309,
+        "name": "Ribera J10"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50310,
+        "name": "Ribera J11"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "Club Sierra"
+     },
+     "players": [
+      {
+       "player": {
+        "id": 50400,
+        "name": "Sierra J1"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "G",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50401,
+        "name": "Sierra J2"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50402,
+        "name": "Sierra J3"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50403,
+        "name": "Sierra J4"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50404,
+        "name": "Sierra J5"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 1,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50405,
+        "name": "Sierra J6"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50406,
+        "name": "Sierra J7"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50407,
+        "name": "Sierra J8"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50408,
+        "name": "Sierra J9"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50409,
+        "name": "Sierra J10"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50410,
+        "name": "Sierra J11"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fixture": {
+    "id": 9103,
+    "date": "2026-12-27T18:00:00+00:00",
+    "status": {
+     "short": "FT"
+    }
+   },
+   "league": {
+    "id": 140,
+    "name": "LaLiga",
+    "country": "Spain",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 502,
+     "name": "Real Montaña"
+    },
+    "away": {
+     "id": 503,
+     "name": "UD Ribera"
+    }
+   },
+   "goals": {
+    "home": 1,
+    "away": 1
+   },
+   "events": [
+    {
+     "time": {
+      "elapsed": 20,
+      "extra": null
+     },
+     "team": {
+      "name": "Real Montaña"
+     },
+     "player": {
+      "id": 50209,
+      "name": "Montaña J10"
+     },
+     "assist": {
+      "name": "Montaña J7"
+     },
+     "type": "Goal",
+     "detail": "Normal Goal"
+    },
+    {
+     "time": {
+      "elapsed": 55,
+      "extra": null
+     },
+     "team": {
+      "name": "UD Ribera"
+     },
+     "player": {
+      "id": 50309,
+      "name": "Ribera J10"
+     },
+     "assist": {
+      "name": null
+     },
+     "type": "Goal",
+     "detail": "Normal Goal"
+    },
+    {
+     "time": {
+      "elapsed": 44,
+      "extra": null
+     },
+     "team": {
+      "name": "UD Ribera"
+     },
+     "player": {
+      "id": 50304,
+      "name": "Ribera J5"
+     },
+     "assist": {
+      "name": null
+     },
+     "type": "Card",
+     "detail": "Yellow Card"
+    }
+   ],
+   "lineups": [
+    {
+     "team": {
+      "name": "Real Montaña"
+     },
+     "formation": "4-3-3",
+     "coach": {
+      "name": "Entrenador Montaña"
+     },
+     "startXI": [
+      {
+       "player": {
+        "id": 50200,
+        "name": "Montaña J1",
+        "number": 1,
+        "pos": "G",
+        "grid": "1:0"
+       }
+      },
+      {
+       "player": {
+        "id": 50201,
+        "name": "Montaña J2",
+        "number": 2,
+        "pos": "D",
+        "grid": "2:1"
+       }
+      },
+      {
+       "player": {
+        "id": 50202,
+        "name": "Montaña J3",
+        "number": 3,
+        "pos": "D",
+        "grid": "2:2"
+       }
+      },
+      {
+       "player": {
+        "id": 50203,
+        "name": "Montaña J4",
+        "number": 4,
+        "pos": "D",
+        "grid": "2:3"
+       }
+      },
+      {
+       "player": {
+        "id": 50204,
+        "name": "Montaña J5",
+        "number": 5,
+        "pos": "D",
+        "grid": "2:4"
+       }
+      },
+      {
+       "player": {
+        "id": 50205,
+        "name": "Montaña J6",
+        "number": 6,
+        "pos": "M",
+        "grid": "2:5"
+       }
+      },
+      {
+       "player": {
+        "id": 50206,
+        "name": "Montaña J7",
+        "number": 7,
+        "pos": "M",
+        "grid": "2:6"
+       }
+      },
+      {
+       "player": {
+        "id": 50207,
+        "name": "Montaña J8",
+        "number": 8,
+        "pos": "M",
+        "grid": "2:7"
+       }
+      },
+      {
+       "player": {
+        "id": 50208,
+        "name": "Montaña J9",
+        "number": 9,
+        "pos": "F",
+        "grid": "2:8"
+       }
+      },
+      {
+       "player": {
+        "id": 50209,
+        "name": "Montaña J10",
+        "number": 10,
+        "pos": "F",
+        "grid": "2:9"
+       }
+      },
+      {
+       "player": {
+        "id": 50210,
+        "name": "Montaña J11",
+        "number": 11,
+        "pos": "F",
+        "grid": "2:10"
+       }
+      }
+     ],
+     "substitutes": [
+      {
+       "player": {
+        "id": 50250,
+        "name": "Montaña S1",
+        "number": 12,
+        "pos": "M",
+        "grid": null
+       }
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "UD Ribera"
+     },
+     "formation": "4-4-2",
+     "coach": {
+      "name": "Entrenador Ribera"
+     },
+     "startXI": [
+      {
+       "player": {
+        "id": 50300,
+        "name": "Ribera J1",
+        "number": 1,
+        "pos": "G",
+        "grid": "1:0"
+       }
+      },
+      {
+       "player": {
+        "id": 50301,
+        "name": "Ribera J2",
+        "number": 2,
+        "pos": "D",
+        "grid": "2:1"
+       }
+      },
+      {
+       "player": {
+        "id": 50302,
+        "name": "Ribera J3",
+        "number": 3,
+        "pos": "D",
+        "grid": "2:2"
+       }
+      },
+      {
+       "player": {
+        "id": 50303,
+        "name": "Ribera J4",
+        "number": 4,
+        "pos": "D",
+        "grid": "2:3"
+       }
+      },
+      {
+       "player": {
+        "id": 50304,
+        "name": "Ribera J5",
+        "number": 5,
+        "pos": "D",
+        "grid": "2:4"
+       }
+      },
+      {
+       "player": {
+        "id": 50305,
+        "name": "Ribera J6",
+        "number": 6,
+        "pos": "M",
+        "grid": "2:5"
+       }
+      },
+      {
+       "player": {
+        "id": 50306,
+        "name": "Ribera J7",
+        "number": 7,
+        "pos": "M",
+        "grid": "2:6"
+       }
+      },
+      {
+       "player": {
+        "id": 50307,
+        "name": "Ribera J8",
+        "number": 8,
+        "pos": "M",
+        "grid": "2:7"
+       }
+      },
+      {
+       "player": {
+        "id": 50308,
+        "name": "Ribera J9",
+        "number": 9,
+        "pos": "F",
+        "grid": "2:8"
+       }
+      },
+      {
+       "player": {
+        "id": 50309,
+        "name": "Ribera J10",
+        "number": 10,
+        "pos": "F",
+        "grid": "2:9"
+       }
+      },
+      {
+       "player": {
+        "id": 50310,
+        "name": "Ribera J11",
+        "number": 11,
+        "pos": "F",
+        "grid": "2:10"
+       }
+      }
+     ],
+     "substitutes": [
+      {
+       "player": {
+        "id": 50350,
+        "name": "Ribera S1",
+        "number": 12,
+        "pos": "M",
+        "grid": null
+       }
+      }
+     ]
+    }
+   ],
+   "statistics": [
+    {
+     "team": {
+      "name": "Real Montaña"
+     },
+     "statistics": [
+      {
+       "type": "Shots on Goal",
+       "value": 5
+      },
+      {
+       "type": "Total Shots",
+       "value": 12
+      },
+      {
+       "type": "Ball Possession",
+       "value": "56%"
+      },
+      {
+       "type": "Corner Kicks",
+       "value": 6
+      },
+      {
+       "type": "expected_goals",
+       "value": "1.62"
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "UD Ribera"
+     },
+     "statistics": [
+      {
+       "type": "Shots on Goal",
+       "value": 3
+      },
+      {
+       "type": "Total Shots",
+       "value": 8
+      },
+      {
+       "type": "Ball Possession",
+       "value": "44%"
+      },
+      {
+       "type": "Corner Kicks",
+       "value": 2
+      },
+      {
+       "type": "expected_goals",
+       "value": "0.81"
+      }
+     ]
+    }
+   ],
+   "players": [
+    {
+     "team": {
+      "name": "Real Montaña"
+     },
+     "players": [
+      {
+       "player": {
+        "id": 50200,
+        "name": "Montaña J1"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "G",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50201,
+        "name": "Montaña J2"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50202,
+        "name": "Montaña J3"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50203,
+        "name": "Montaña J4"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50204,
+        "name": "Montaña J5"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50205,
+        "name": "Montaña J6"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50206,
+        "name": "Montaña J7"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 1
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50207,
+        "name": "Montaña J8"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50208,
+        "name": "Montaña J9"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50209,
+        "name": "Montaña J10"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 1,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50210,
+        "name": "Montaña J11"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "UD Ribera"
+     },
+     "players": [
+      {
+       "player": {
+        "id": 50300,
+        "name": "Ribera J1"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "G",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50301,
+        "name": "Ribera J2"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50302,
+        "name": "Ribera J3"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50303,
+        "name": "Ribera J4"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50304,
+        "name": "Ribera J5"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 1,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50305,
+        "name": "Ribera J6"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50306,
+        "name": "Ribera J7"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50307,
+        "name": "Ribera J8"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50308,
+        "name": "Ribera J9"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50309,
+        "name": "Ribera J10"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 1,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 50310,
+        "name": "Ribera J11"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fixture": {
+    "id": 9201,
+    "date": "2026-12-26T18:00:00+00:00",
+    "status": {
+     "short": "FT"
+    }
+   },
+   "league": {
+    "id": 233,
+    "name": "Premier League",
+    "country": "Egypt",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 601,
+     "name": "Nilo SC"
+    },
+    "away": {
+     "id": 602,
+     "name": "Delta FC"
+    }
+   },
+   "goals": {
+    "home": 1,
+    "away": 0
+   },
+   "events": [
+    {
+     "time": {
+      "elapsed": 20,
+      "extra": null
+     },
+     "team": {
+      "name": "Nilo SC"
+     },
+     "player": {
+      "id": 60109,
+      "name": "SC J10"
+     },
+     "assist": {
+      "name": "SC J7"
+     },
+     "type": "Goal",
+     "detail": "Normal Goal"
+    },
+    {
+     "time": {
+      "elapsed": 44,
+      "extra": null
+     },
+     "team": {
+      "name": "Delta FC"
+     },
+     "player": {
+      "id": 60204,
+      "name": "FC J5"
+     },
+     "assist": {
+      "name": null
+     },
+     "type": "Card",
+     "detail": "Yellow Card"
+    }
+   ],
+   "lineups": [
+    {
+     "team": {
+      "name": "Nilo SC"
+     },
+     "formation": "4-3-3",
+     "coach": {
+      "name": "Entrenador SC"
+     },
+     "startXI": [
+      {
+       "player": {
+        "id": 60100,
+        "name": "SC J1",
+        "number": 1,
+        "pos": "G",
+        "grid": "1:0"
+       }
+      },
+      {
+       "player": {
+        "id": 60101,
+        "name": "SC J2",
+        "number": 2,
+        "pos": "D",
+        "grid": "2:1"
+       }
+      },
+      {
+       "player": {
+        "id": 60102,
+        "name": "SC J3",
+        "number": 3,
+        "pos": "D",
+        "grid": "2:2"
+       }
+      },
+      {
+       "player": {
+        "id": 60103,
+        "name": "SC J4",
+        "number": 4,
+        "pos": "D",
+        "grid": "2:3"
+       }
+      },
+      {
+       "player": {
+        "id": 60104,
+        "name": "SC J5",
+        "number": 5,
+        "pos": "D",
+        "grid": "2:4"
+       }
+      },
+      {
+       "player": {
+        "id": 60105,
+        "name": "SC J6",
+        "number": 6,
+        "pos": "M",
+        "grid": "2:5"
+       }
+      },
+      {
+       "player": {
+        "id": 60106,
+        "name": "SC J7",
+        "number": 7,
+        "pos": "M",
+        "grid": "2:6"
+       }
+      },
+      {
+       "player": {
+        "id": 60107,
+        "name": "SC J8",
+        "number": 8,
+        "pos": "M",
+        "grid": "2:7"
+       }
+      },
+      {
+       "player": {
+        "id": 60108,
+        "name": "SC J9",
+        "number": 9,
+        "pos": "F",
+        "grid": "2:8"
+       }
+      },
+      {
+       "player": {
+        "id": 60109,
+        "name": "SC J10",
+        "number": 10,
+        "pos": "F",
+        "grid": "2:9"
+       }
+      },
+      {
+       "player": {
+        "id": 60110,
+        "name": "SC J11",
+        "number": 11,
+        "pos": "F",
+        "grid": "2:10"
+       }
+      }
+     ],
+     "substitutes": [
+      {
+       "player": {
+        "id": 60150,
+        "name": "SC S1",
+        "number": 12,
+        "pos": "M",
+        "grid": null
+       }
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "Delta FC"
+     },
+     "formation": "4-4-2",
+     "coach": {
+      "name": "Entrenador FC"
+     },
+     "startXI": [
+      {
+       "player": {
+        "id": 60200,
+        "name": "FC J1",
+        "number": 1,
+        "pos": "G",
+        "grid": "1:0"
+       }
+      },
+      {
+       "player": {
+        "id": 60201,
+        "name": "FC J2",
+        "number": 2,
+        "pos": "D",
+        "grid": "2:1"
+       }
+      },
+      {
+       "player": {
+        "id": 60202,
+        "name": "FC J3",
+        "number": 3,
+        "pos": "D",
+        "grid": "2:2"
+       }
+      },
+      {
+       "player": {
+        "id": 60203,
+        "name": "FC J4",
+        "number": 4,
+        "pos": "D",
+        "grid": "2:3"
+       }
+      },
+      {
+       "player": {
+        "id": 60204,
+        "name": "FC J5",
+        "number": 5,
+        "pos": "D",
+        "grid": "2:4"
+       }
+      },
+      {
+       "player": {
+        "id": 60205,
+        "name": "FC J6",
+        "number": 6,
+        "pos": "M",
+        "grid": "2:5"
+       }
+      },
+      {
+       "player": {
+        "id": 60206,
+        "name": "FC J7",
+        "number": 7,
+        "pos": "M",
+        "grid": "2:6"
+       }
+      },
+      {
+       "player": {
+        "id": 60207,
+        "name": "FC J8",
+        "number": 8,
+        "pos": "M",
+        "grid": "2:7"
+       }
+      },
+      {
+       "player": {
+        "id": 60208,
+        "name": "FC J9",
+        "number": 9,
+        "pos": "F",
+        "grid": "2:8"
+       }
+      },
+      {
+       "player": {
+        "id": 60209,
+        "name": "FC J10",
+        "number": 10,
+        "pos": "F",
+        "grid": "2:9"
+       }
+      },
+      {
+       "player": {
+        "id": 60210,
+        "name": "FC J11",
+        "number": 11,
+        "pos": "F",
+        "grid": "2:10"
+       }
+      }
+     ],
+     "substitutes": [
+      {
+       "player": {
+        "id": 60250,
+        "name": "FC S1",
+        "number": 12,
+        "pos": "M",
+        "grid": null
+       }
+      }
+     ]
+    }
+   ],
+   "statistics": [
+    {
+     "team": {
+      "name": "Nilo SC"
+     },
+     "statistics": [
+      {
+       "type": "Shots on Goal",
+       "value": 5
+      },
+      {
+       "type": "Total Shots",
+       "value": 12
+      },
+      {
+       "type": "Ball Possession",
+       "value": "56%"
+      },
+      {
+       "type": "Corner Kicks",
+       "value": 6
+      },
+      {
+       "type": "expected_goals",
+       "value": "1.62"
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "Delta FC"
+     },
+     "statistics": [
+      {
+       "type": "Shots on Goal",
+       "value": 3
+      },
+      {
+       "type": "Total Shots",
+       "value": 8
+      },
+      {
+       "type": "Ball Possession",
+       "value": "44%"
+      },
+      {
+       "type": "Corner Kicks",
+       "value": 2
+      },
+      {
+       "type": "expected_goals",
+       "value": "0.81"
+      }
+     ]
+    }
+   ],
+   "players": [
+    {
+     "team": {
+      "name": "Nilo SC"
+     },
+     "players": [
+      {
+       "player": {
+        "id": 60100,
+        "name": "SC J1"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "G",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60101,
+        "name": "SC J2"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60102,
+        "name": "SC J3"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60103,
+        "name": "SC J4"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60104,
+        "name": "SC J5"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60105,
+        "name": "SC J6"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60106,
+        "name": "SC J7"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 1
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60107,
+        "name": "SC J8"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60108,
+        "name": "SC J9"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60109,
+        "name": "SC J10"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 1,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60110,
+        "name": "SC J11"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "team": {
+      "name": "Delta FC"
+     },
+     "players": [
+      {
+       "player": {
+        "id": 60200,
+        "name": "FC J1"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "G",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60201,
+        "name": "FC J2"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60202,
+        "name": "FC J3"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60203,
+        "name": "FC J4"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60204,
+        "name": "FC J5"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "D",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 1,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60205,
+        "name": "FC J6"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60206,
+        "name": "FC J7"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60207,
+        "name": "FC J8"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "M",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60208,
+        "name": "FC J9"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60209,
+        "name": "FC J10"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      },
+      {
+       "player": {
+        "id": 60210,
+        "name": "FC J11"
+       },
+       "statistics": [
+        {
+         "games": {
+          "minutes": 90,
+          "position": "F",
+          "rating": "7.1"
+         },
+         "goals": {
+          "total": 0,
+          "assists": 0
+         },
+         "shots": {
+          "total": 2,
+          "on": 1
+         },
+         "passes": {
+          "total": 40,
+          "key": 1,
+          "accuracy": "84"
+         },
+         "tackles": {
+          "total": 2,
+          "interceptions": 1
+         },
+         "duels": {
+          "total": 10,
+          "won": 6
+         },
+         "dribbles": {
+          "attempts": 3,
+          "success": 2
+         },
+         "fouls": {
+          "committed": 1,
+          "drawn": 2
+         },
+         "cards": {
+          "yellow": 0,
+          "red": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

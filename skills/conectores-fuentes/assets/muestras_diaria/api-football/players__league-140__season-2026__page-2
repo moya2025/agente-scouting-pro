@@ -1,0 +1,39 @@
+{
+ "get": "players",
+ "errors": [],
+ "results": 1,
+ "paging": {
+  "current": 2,
+  "total": 2
+ },
+ "response": [
+  {
+   "player": {
+    "id": 7020,
+    "name": "Nico Arenal",
+    "age": 21,
+    "nationality": "Spain"
+   },
+   "statistics": [
+    {
+     "team": {
+      "name": "CD Atlántico"
+     },
+     "league": {
+      "id": 140
+     },
+     "games": {
+      "appearences": 16,
+      "minutes": 1300,
+      "position": "Midfielder",
+      "rating": "7.0"
+     },
+     "goals": {
+      "total": 0,
+      "assists": 1
+     }
+    }
+   ]
+  }
+ ]
+}

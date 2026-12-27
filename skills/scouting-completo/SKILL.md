@@ -32,6 +32,8 @@ Aplica `reglas-scouting` antes de empezar. El orquestador no escribe el informe:
 | Vídeo: codificar, marcas libres, clips, videoinforme | `videoanalisis-scouting` |
 | Instrumento de observación y concordancia | `observacion-sistematica` |
 | Rival: fases, goles por carril, ABP, plan | `analisis-rival` |
+| Equipo propio o ajeno sin fichaje: cómo juega, puntos fuertes y débiles frente a su liga | `analisis-equipo` |
+| Conceptos, posiciones, sistemas, técnica y catálogo de deficiencias | `conocimiento-juego` |
 | Once ideal, plantilla fantasma | `once-ideal` |
 | Listados, DAFO, ranking, trimestral | `departamento-scouting` |
 | Excel del departamento | `excel-scouting` |

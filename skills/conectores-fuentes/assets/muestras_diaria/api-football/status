@@ -1,0 +1,10 @@
+{
+ "get": "status",
+ "errors": [],
+ "response": {
+  "requests": {
+   "current": 0,
+   "limit_day": 100
+  }
+ }
+}

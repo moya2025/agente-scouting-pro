@@ -43,6 +43,15 @@
     "api_football_max_dia": 90,
     "max_partidos_eventos": 20,
     "fuentes_permitidas": "todas",
-    "agente_usuario": "agente-scouting/0.6 (uso personal; contacto en el repositorio)"
+    "agente_usuario": "agente-scouting/0.8 (uso personal; contacto en el repositorio)"
+  },
+  "extraccion": {
+    "interes_max": 3,
+    "dias_atras": 1,
+    "reserva_api": 5,
+    "hora": "07:15"
+  },
+  "analisis_equipo": {
+    "min_partidos": 5
   }
 }

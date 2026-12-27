@@ -1,0 +1,17 @@
+{
+ "name": "Liga 2026/27",
+ "matches": [
+  {
+   "round": "Jornada 17",
+   "date": "2026-12-26",
+   "team1": "CD Atlántico",
+   "team2": "Real Montaña",
+   "score": {
+    "ft": [
+     2,
+     1
+    ]
+   }
+  }
+ ]
+}

@@ -504,6 +504,13 @@ def cmd_importar(a):
     registrar(datos, {"fecha_utc": _ahora(), "fuente": a.fuente, "url": "exportación manual", "archivo": str(destino.relative_to(datos)), "bytes": len(b),
                       "sha256": hashlib.sha256(b).hexdigest()[:16], "estado": "manual", "licencia": cfgs[a.fuente].get("licencia", "")})
     print(f"Importado: {destino}")
+    if destino.suffix.lower() == ".csv":
+        import base_ligas as bl, contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()): bl.cmd_cargar(argparse.Namespace())
+        n = bl.conectar_bd(datos).execute("SELECT filas FROM importaciones WHERE archivo=?", (str(destino.relative_to(datos / "crudo")),)).fetchone()
+        print(f"Cargado en la base (tabla datos_manuales): {n[0] if n else 0} filas. Consulta:  base_ligas.py consultar manual")
+    else:
+        print("Guardado en la caché. Solo los CSV se cargan en la base; exporta la tabla como CSV si quieres consultarla.")
 
 
 def cmd_abrir(a):

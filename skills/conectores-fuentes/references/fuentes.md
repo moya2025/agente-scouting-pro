@@ -25,7 +25,7 @@ Revisado el 22-12-2026. Las condiciones de cada web pueden cambiar: antes de ven
 
 | Fuente | Por qué | Qué hacer |
 |---|---|---|
-| **FBref** | Sus condiciones prohíben el acceso automatizado sin permiso. Desde el 20-01-2026 no publica estadísticas avanzadas | Exportar a mano una tabla («Share & Export») → `conectar.py importar fbref archivo.csv` → `datos-plataformas` |
+| **FBref** | Sus condiciones (Sports Reference, revisadas el 27-12-2026) piden permiso escrito para el acceso automatizado, prohíben crear bases de datos o herramientas con lo extraído y prohíben usar el contenido para dar instrucciones o *prompts* a modelos de IA. Desde el 20-01-2026 no publica estadísticas avanzadas | Exportar a mano una tabla («Share & Export») → `conectar.py importar fbref archivo.csv` → `datos-plataformas` |
 | **Transfermarkt** | Sus condiciones prohíben bots y el uso para IA | Anotar en la ficha valor, contrato y agente, con fecha |
 | **Sofascore, FotMob, WhoScored** | Sin acceso automatizado autorizado; bloquean bots | Consultar la forma reciente y las alineaciones |
 | **Understat** | Sin API oficial | Contrastar a mano goles frente a xG. El xG propio se calcula con StatsBomb |
