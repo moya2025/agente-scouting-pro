@@ -210,7 +210,7 @@ def cmd_cargar(a):
         s = f.parent.name; temp = f"20{s[:2]}-{s[2:]}"
         for r in _leer_csv(f):
             if not r.get("HomeTeam"): continue
-            extra = {k: r[k] for k in ("HS", "AS", "HST", "AST", "HC", "AC", "HF", "AF", "HY", "AY", "HR", "AR") if r.get(k) not in (None, "")}
+            extra = {k: r[k] for k in ("HxG", "AxG", "HS", "AS", "HST", "AST", "HC", "AC", "HF", "AF", "HY", "AY", "HR", "AR", "Referee") if r.get(k) not in (None, "")}
             partido("football-data", liga[0], temp, _fecha(r["Date"]), r["HomeTeam"], r["AwayTeam"], _int(r.get("FTHG")), _int(r.get("FTAG")), extra=extra)
     # football-data (ligas extra): new/ARG.csv, todas las temporadas
     for f in (crudo / "football-data").glob("new/*.csv"):

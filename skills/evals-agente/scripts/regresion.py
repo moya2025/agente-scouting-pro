@@ -324,6 +324,7 @@ def r14():
                 "clasificacion": q("SELECT count(*) FROM clasificacion WHERE liga_id='ES1'") == [(4,)],
                 "jugadores temporada (2 páginas)": q("SELECT count(*) FROM jugadores_temporada") == [(3,)],
                 "football-data y openfootball": q("SELECT count(*) FROM partidos WHERE fuente IN ('football-data','openfootball')") == [(4,)],
+                "xG de football-data": q("SELECT json_extract(extra,'$.HxG') FROM partidos WHERE fuente='football-data' AND fecha='2026-12-26'") == [("1.74",)],
                 "códigos verificados": q("SELECT count(*) FROM codigos WHERE fuente='api-football' AND estado='verificado'") == [(3,)],
                 "cuota 11": c1 == 11,
                 "error de plan sin parar": "league=128&season=2026" in r1.stdout,

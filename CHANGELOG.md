@@ -11,6 +11,7 @@
 - **Base de ligas**:
   - siete tablas nuevas: estadísticas por equipo y partido, alineaciones, eventos, jugadores por partido, clasificación, jugadores por temporada y exportaciones manuales;
   - órdenes `sugerir` y nuevas consultas.
+- **Football-Data:** carga también `HxG`, `AxG` y el árbitro, que ahora vienen en sus CSV.
 - **Semilla de 69 ligas**: segundas de Europa, Europa media y del este, África y Sudamérica.
 - **Importación manual**: los CSV exportados de webs de consulta (FBref y otras) se cargan en la base.
 - `analisis-individual` y el orquestador enlazan con las skills nuevas.

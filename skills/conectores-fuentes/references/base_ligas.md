@@ -56,6 +56,10 @@ SELECT fecha, local, visitante FROM partidos WHERE fuente='statsbomb' AND json_e
 -- Fuerza media de cada liga según ClubElo en una fecha
 SELECT liga_id, round(avg(elo)) AS elo_medio, count(*) AS clubes FROM elo WHERE fecha='2025-01-15' GROUP BY 1 ORDER BY 2 DESC;
 
+-- xG por partido de Football-Data (columnas HxG y AxG, en extra)
+SELECT local, round(avg(json_extract(extra,'$.HxG')),2) AS xg_casa, round(avg(json_extract(extra,'$.AxG')),2) AS xg_contra_casa FROM partidos
+WHERE fuente='football-data' AND liga_id='ENG1' GROUP BY 1 ORDER BY 2 DESC;
+
 -- Tiros y tiros a puerta del local (football-data, en extra)
 SELECT local, sum(json_extract(extra,'$.HS')) AS tiros, sum(json_extract(extra,'$.HST')) AS a_puerta FROM partidos
 WHERE fuente='football-data' AND liga_id='ES1' GROUP BY 1;
