@@ -6,7 +6,7 @@ description: >
   «qué tal es X como lateral», «valora a X para nuestro modelo», «fortalezas y debilidades de X», «nota de X», o
   cuando `informe-scouting-jugador` o `scouting-completo` necesitan el juicio antes de redactar.
 metadata:
-  version: "0.3.0"
+  version: "0.8.0"
 ---
 
 # Análisis individual
@@ -22,6 +22,8 @@ Dossier (`investigacion-jugador`), datos con grupo de comparación (`datos-plata
 - **Tres factores**: adaptación, condiciones económicas, rentabilidad futura.
 - **Encaje con la ficha**: tabla rasgo · tipo (imprescindible/deseable/descartante) · estado (cumple/no cumple/sin evidencia) · evidencia (partido, minuto o dato).
 - **Contexto**: en qué condiciones rinde y en cuáles no (rival, marcador, bloque del equipo).
+- **Deficiencias**: cada una con el formato del catálogo de `conocimiento-juego` (síntoma, dato o clip, causas posibles, corrección). Las técnicas, solo con vídeo; los criterios de ejecución están en `conocimiento-juego/references/tecnica.md`.
+- **Datos de la base local** (si hay): `base_ligas.py consultar jugadores --liga X` y la tabla `jugadores_partido` dan minutos, posición y producción partido a partido.
 - **Margen de mejora** y edad/maduración (`talento-cantera` si es joven).
 
 ## 3. Veredicto

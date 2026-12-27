@@ -1,0 +1,46 @@
+{
+ "get": "leagues",
+ "errors": [],
+ "response": [
+  {
+   "league": {
+    "id": 140,
+    "name": "La Liga",
+    "type": "League"
+   },
+   "country": {
+    "name": "Spain"
+   }
+  },
+  {
+   "league": {
+    "id": 128,
+    "name": "Liga Profesional Argentina",
+    "type": "League"
+   },
+   "country": {
+    "name": "Argentina"
+   }
+  },
+  {
+   "league": {
+    "id": 233,
+    "name": "Premier League",
+    "type": "League"
+   },
+   "country": {
+    "name": "Egypt"
+   }
+  },
+  {
+   "league": {
+    "id": 234,
+    "name": "Egypt Cup",
+    "type": "Cup"
+   },
+   "country": {
+    "name": "Egypt"
+   }
+  }
+ ]
+}

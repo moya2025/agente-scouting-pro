@@ -500,6 +500,9 @@ PY S\evolucionar-agente\scripts\evolucion.py deshacer --raiz D:\ScoutingPro --id
 | R10 | Conectores: no salen a internet sin --online, sin confirmación ni con AGENTE_SIN_RED=1 |
 | R11 | Conectores de 5 fuentes contra el servidor de muestras: caché, paginación, cuota, error de plan y clave rechazada; claves fuera del manifiesto |
 | R12 | Base de ligas: semilla, código a revisión, carga de 4 fuentes de partidos y Elo, equipos unidos entre fuentes |
+| R13 | Contenido metodológico mínimo de las skills y libro de estilo |
+| R14 | Extracción diaria: sin permiso no sale; prioridades, lotes de 20, cuota, errores de plan, reanudación, sin duplicados e importación manual a la base |
+| R15 | Análisis de equipo: señales frente a la liga, muestra mínima y skills de conocimiento del juego |
 
 > **Técnico** · *pass^k* (todas las repeticiones deben pasar) para regresión; *pass@k* (al menos una de k) para capacidad. Ejecuta la regresión antes y después de cada cambio de nivel 2 o 3.
 

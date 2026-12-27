@@ -1,0 +1,67 @@
+{
+ "get": "players",
+ "errors": [],
+ "results": 2,
+ "paging": {
+  "current": 1,
+  "total": 2
+ },
+ "response": [
+  {
+   "player": {
+    "id": 7010,
+    "name": "Iker Prado",
+    "age": 21,
+    "nationality": "Spain"
+   },
+   "statistics": [
+    {
+     "team": {
+      "name": "CD Atlántico"
+     },
+     "league": {
+      "id": 140
+     },
+     "games": {
+      "appearences": 16,
+      "minutes": 1300,
+      "position": "Midfielder",
+      "rating": "7.0"
+     },
+     "goals": {
+      "total": 0,
+      "assists": 1
+     }
+    }
+   ]
+  },
+  {
+   "player": {
+    "id": 7011,
+    "name": "Marco Salaverri",
+    "age": 22,
+    "nationality": "Spain"
+   },
+   "statistics": [
+    {
+     "team": {
+      "name": "CD Atlántico"
+     },
+     "league": {
+      "id": 140
+     },
+     "games": {
+      "appearences": 16,
+      "minutes": 1350,
+      "position": "Midfielder",
+      "rating": "7.0"
+     },
+     "goals": {
+      "total": 1,
+      "assists": 1
+     }
+    }
+   ]
+  }
+ ]
+}

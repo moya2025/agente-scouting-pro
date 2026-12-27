@@ -1,5 +1,21 @@
 # Cambios
 
+## 0.8.0 · 2026-12-27 · análisis más allá del scouting y extracción diaria
+- **Skill nueva `conocimiento-juego`**:
+  - posiciones y roles, sistemas (cómo atacarlos y defenderlos), fases y principios, y fundamentos técnicos con sus criterios de ejecución;
+  - **catálogo de deficiencias**: síntoma, dato que lo confirma, causas posibles y corrección.
+- **Skill nueva `analisis-equipo`**: cualquier equipo, propio o ajeno. `perfil_equipo.py` lo compara con su liga y marca señales (cuartil peor) y fortalezas, sin conclusiones por debajo del mínimo de partidos. Añade goles por tramos, sistemas y local frente a visitante.
+- **`extraccion_diaria.py`** (conectores-fuentes):
+  - actualización diaria de la base local con API-Football, Football-Data, OpenFootball, ClubElo y StatsBomb;
+  - prioridades dentro de la cuota, detalle en lotes de 20, relleno de huecos que se reanuda y tarea programada (Windows o cron).
+- **Base de ligas**:
+  - siete tablas nuevas: estadísticas por equipo y partido, alineaciones, eventos, jugadores por partido, clasificación, jugadores por temporada y exportaciones manuales;
+  - órdenes `sugerir` y nuevas consultas.
+- **Semilla de 69 ligas**: segundas de Europa, Europa media y del este, África y Sudamérica.
+- **Importación manual**: los CSV exportados de webs de consulta (FBref y otras) se cargan en la base.
+- `analisis-individual` y el orquestador enlazan con las skills nuevas.
+- **Regresión**: R14 y R15.
+
 ## 0.7.0 · 2026-12-22 · método del analista y del departamento
 - **analisis-rival**:
   - el informe se ordena en diez cajas: contexto, once más probable y variantes, DAFO, jugadores clave en tres tipos, fases, transiciones, bloques, goles por zona y tipo, y ABP por tipo;

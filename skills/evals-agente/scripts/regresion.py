@@ -8,6 +8,8 @@ Ejecuta, sin red y en segundos:
   R4  codificador (opcional, requiere Playwright): flujo completo en Chrome
   R10–R12 conectores de fuentes y base de ligas (servidor local de muestras, sin internet)
   R13 contenido metodológico mínimo de las skills (reglas, rival, calidad, métricas) y libro de estilo
+  R15 análisis de equipo: perfil frente a la liga, señales con muestra mínima y skills de conocimiento del juego
+  R14 extracción diaria a la base local (servidor de muestras): prioridades, lotes de 20, cuota, errores de plan, reanudación e importación manual
 
 Uso:  python regresion.py [--k 1] [--sin-video] [--sin-navegador] [--pdf-referencia INFORME.pdf --estructura E1]
 Salida: tabla PASS/FAIL, pass^k por prueba y línea para evals/registro.md.
@@ -258,7 +260,7 @@ def r12():
         if cuenta != esperado: return False, f"partidos {cuenta}"
         if elo != (4, 4): return False, f"elo {elo}"
         if not {"atlantico", "montana"} <= claves or len([c for c in claves if "atlantico" in c]) != 1: return False, f"equipos {sorted(claves)}"
-        return True, "35 ligas · ARG1/API-Football a revisión por país distinto · 14 partidos de 4 fuentes · 4 Elo con liga · «CD Atlántico» = «CD Atlantico»"
+        return True, "semilla de ligas · ARG1/API-Football a revisión por país distinto · 14 partidos de 4 fuentes · 4 Elo con liga · «CD Atlántico» = «CD Atlantico»"
 
 
 def r13():
@@ -285,6 +287,107 @@ def r13():
     return True, f"{sum(len(v) for v in exigido.values())} reglas de método presentes · libro de estilo sin palabras prohibidas"
 
 
+def r14():
+    """Extracción diaria contra el servidor de muestras: sin permiso no sale; con permiso llena la base y respeta la cuota."""
+    import sqlite3
+    sys.path.insert(0, str(CF)); import servidor_muestras as sm
+    raiz = SKILLS / "conectores-fuentes" / "assets" / "muestras_diaria"
+    srv, url, hits = sm.arrancar(0, raiz)
+    env = {f"AGENTE_BASE_URL_{k}": f"{url}/{v}" for k, v in (("STATSBOMB", "statsbomb"), ("OPENFOOTBALL", "openfootball"),
+           ("FOOTBALL_DATA", "football-data"), ("CLUBELO", "clubelo"), ("API_FOOTBALL", "api-football"))}
+    env["APIFOOTBALL_KEY"] = sm.CLAVE_PRUEBA
+    E = CF / "extraccion_diaria.py"
+    semilla = (SKILLS / "conectores-fuentes" / "assets" / "ligas_interes.csv").read_text(encoding="utf-8").splitlines()
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); club = d / "club"; club.mkdir()
+            (club / "ligas_interes.csv").write_text("\n".join([semilla[0]] + [l for l in semilla if l.split(",")[0] in ("ES1", "ARG1", "EGY1")]) + "\n", encoding="utf-8")
+            (club / "parametros.json").write_text('{"conexion": {"pausa_segundos": 0}}', encoding="utf-8")
+            env["AGENTE_CLUB"] = str(club)
+            corre = lambda *a, e=None: subprocess.run([sys.executable, str(E), *a], capture_output=True, text=True, cwd=d, stdin=subprocess.DEVNULL,
+                                                      env={**__import__("os").environ, "AGENTE_DATOS": str(d / "datos"), **env, **(e or {})})
+            sin = corre("ejecutar", "--fecha", "2026-12-27")
+            if sin.returncode != 3 or hits or [f for f in (d / "datos").rglob("*") if f.is_file() and f.name != "ligas.sqlite"]: return False, f"sin --online salió a la red ({sin.returncode}, {len(hits)})"
+            r1 = corre("ejecutar", "--fecha", "2026-12-27", "--online", "--si")
+            if r1.returncode != 0: return False, r1.stdout[-300:] + r1.stderr[-300:]
+            cuota = lambda: json.loads(next((d / "datos" / ".cuota").glob("api-football-*.json")).read_text())["usadas"]
+            c1 = cuota()
+            con = sqlite3.connect(d / "datos" / "ligas.sqlite"); q = lambda s: con.execute(s).fetchall()
+            ids = [h for h in hits if "fixtures__ids" in h]
+            checks = {
+                "partidos api ES1": q("SELECT count(*) FROM partidos WHERE fuente='api-football' AND liga_id='ES1' AND temporada='2026-27'") == [(5,)],
+                "liga ajena fuera": q("SELECT count(*) FROM partidos WHERE id_fuente='9901'") == [(0,)],
+                "lote de 20": ids == ["api-football/fixtures__ids-9101-9102-9103-9201", "api-football/fixtures__ids-9100"],
+                "goles = eventos": q("SELECT count(*) FROM eventos_partido WHERE tipo='Goal'") == [(8,)],
+                "formacion": ("4-3-3",) in q("SELECT DISTINCT formacion FROM alineaciones"),
+                "jugadores partido": q("SELECT count(*) FROM jugadores_partido") == [(110,)],
+                "clasificacion": q("SELECT count(*) FROM clasificacion WHERE liga_id='ES1'") == [(4,)],
+                "jugadores temporada (2 páginas)": q("SELECT count(*) FROM jugadores_temporada") == [(3,)],
+                "football-data y openfootball": q("SELECT count(*) FROM partidos WHERE fuente IN ('football-data','openfootball')") == [(4,)],
+                "códigos verificados": q("SELECT count(*) FROM codigos WHERE fuente='api-football' AND estado='verificado'") == [(3,)],
+                "cuota 11": c1 == 11,
+                "error de plan sin parar": "league=128&season=2026" in r1.stdout,
+            }
+            mal = [k for k, v in checks.items() if not v]
+            if mal: return False, "falla: " + ", ".join(mal) + f" · cuota {c1} · {r1.stdout[-400:]}"
+            n_antes = q("SELECT count(*) FROM partidos")[0][0]
+            corre("ejecutar", "--fecha", "2026-12-27", "--online", "--si")
+            if cuota() - c1 != 2 or q("SELECT count(*) FROM partidos")[0][0] != n_antes: return False, f"2.ª pasada: cuota +{cuota() - c1}, partidos {n_antes}"
+            # tope de cuota: para y deja el resto para mañana
+            d2 = d / "otra"; d2.mkdir()
+            (club / "parametros.json").write_text('{"conexion": {"pausa_segundos": 0, "api_football_max_dia": 4}, "extraccion": {"reserva_api": 0}}', encoding="utf-8")
+            r3 = corre("ejecutar", "--fecha", "2026-12-27", "--online", "--si", e={"AGENTE_DATOS": str(d2)})
+            c3 = json.loads(next((d2 / ".cuota").glob("api-football-*.json")).read_text())["usadas"]
+            if c3 != 4 or "parada" not in r3.stdout: return False, f"tope de cuota: {c3} · {r3.stdout[-200:]}"
+            # exportación manual (CSV con dos filas de cabecera, como FBref) a la base
+            csvm = d / "fbref_equipo.csv"
+            csvm.write_text(",,Playing Time,Playing Time,Performance\nPlayer,Nation,MP,Min,Gls\nIker Prado,es ESP,16,1300,2\nNico Arenal,es ESP,12,900,0\n", encoding="utf-8")
+            r4 = subprocess.run([sys.executable, str(CF / "conectar.py"), "importar", "fbref", str(csvm)], capture_output=True, text=True, cwd=d,
+                                env={**__import__("os").environ, "AGENTE_DATOS": str(d / "datos"), "AGENTE_CLUB": str(club)})
+            fila = q("SELECT datos FROM datos_manuales WHERE fuente='fbref' AND fila=0")
+            if r4.returncode != 0 or not fila or json.loads(fila[0][0]).get("Playing Time · Min") != "1300": return False, f"importación manual: {r4.stdout}{r4.stderr}"
+            if sm.CLAVE_PRUEBA in (d / "datos" / "manifiesto.csv").read_text(encoding="utf-8") + r1.stdout: return False, "la clave aparece en manifiesto o salida"
+            return True, (f"sin permiso 0 peticiones · 1.ª pasada cuota {c1}: 5 partidos ES1, detalle de 5 en 2 lotes, 8 goles, 110 jugadores-partido, "
+                          f"clasificación, 3 jugadores por temporada, plan sin acceso anotado · 2.ª pasada +2 sin duplicados · tope 4 respetado · CSV manual a la base")
+    finally:
+        srv.shutdown()
+
+
+def r15():
+    """Perfil de equipo con una liga sintética de 6 equipos: detecta la señal, respeta la muestra mínima y las skills nuevas existen."""
+    import itertools, sqlite3
+    for rel, frases in {"conocimiento-juego/SKILL.md": ["Separa saber de diagnosticar", "catalogo_deficiencias.md"],
+                        "conocimiento-juego/references/catalogo_deficiencias.md": ["Síntoma", "Corrección", "Formato de salida"],
+                        "conocimiento-juego/references/posiciones_y_roles.md": ["Carrilero", "falso 9"],
+                        "analisis-equipo/SKILL.md": ["perfil_equipo.py", "Confirmar en vídeo", "Plan de mejora"]}.items():
+        texto = (SKILLS / rel).read_text(encoding="utf-8") if (SKILLS / rel).exists() else ""
+        falta = [f for f in frases if f not in texto]
+        if falta: return False, f"{rel}: falta {falta}"
+    sys.path.insert(0, str(CF)); import base_ligas as bl
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d); con = bl.conectar_bd(d)
+        equipos = ["Alfa", "Beta", "Gamma", "Delta", "Épsilon", "Fénix"]
+        for n, (a, b) in enumerate(itertools.combinations(equipos, 2)):
+            idp = str(500 + n); gl, gv = (0, 3) if a == "Fénix" else ((3, 0) if b == "Fénix" else (1, 1))
+            con.execute("INSERT INTO partidos VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", ("api-football", "XX1", "2026-27", f"2026-10-{n + 1:02d}", a, b,
+                        bl.clave_equipo(a), bl.clave_equipo(b), gl, gv, idp, "{}"))
+            for eq, rival in ((a, b), (b, a)):
+                tiros = 4 if eq == "Fénix" else (18 if rival == "Fénix" else 10)
+                con.execute("INSERT INTO estadisticas_equipo_partido VALUES (?,?,?,?,?,?,?,?)", ("api-football", idp, "XX1", "2026-27", eq, bl.clave_equipo(eq), "Total Shots", str(tiros)))
+        con.commit()
+        env = {**__import__("os").environ, "AGENTE_DATOS": str(d)}
+        P = SKILLS / "analisis-equipo" / "scripts" / "perfil_equipo.py"
+        r = subprocess.run([sys.executable, str(P), "--equipo", "Fenix", "--liga", "XX1", "--temporada", "2026-27", "--json"], capture_output=True, text=True, env=env)
+        if r.returncode != 0: return False, r.stderr[-300:]
+        j = json.loads(r.stdout); sen = {s["indicador"] for s in j["senales"]}
+        if not {"tiros_contra", "goles_contra", "tiros", "puntos"} <= sen or j["partidos"] != 5: return False, f"señales {sorted(sen)} · partidos {j['partidos']}"
+        r2 = subprocess.run([sys.executable, str(P), "--equipo", "Fénix", "--liga", "XX1", "--temporada", "2026-27", "--ultimos", "3"], capture_output=True, text=True, env=env)
+        if "Muestra insuficiente" not in r2.stdout or "Señales" in r2.stdout: return False, "no respeta la muestra mínima"
+        r3 = subprocess.run([sys.executable, str(P), "--equipo", "Alfa", "--liga", "XX1", "--temporada", "2026-27", "--json"], capture_output=True, text=True, env=env)
+        if any(s["indicador"] == "tiros_contra" for s in json.loads(r3.stdout)["senales"]): return False, "marca señal en un equipo normal"
+        return True, f"liga sintética de 6 equipos · Fénix: {len(sen)} señales (tiros en contra, goles en contra…) · muestra mínima respetada · sin falsas señales"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=1); ap.add_argument("--sin-video", action="store_true"); ap.add_argument("--sin-navegador", action="store_true")
@@ -299,6 +402,8 @@ def main():
     pruebas.append(("R11 conectores de 5 fuentes", r11))
     pruebas.append(("R12 base de ligas", r12))
     pruebas.append(("R13 contenido metodológico", r13))
+    pruebas.append(("R14 extracción diaria", r14))
+    pruebas.append(("R15 análisis de equipo", r15))
     if not a.sin_video: pruebas.append(("R3 exportador de clips", r3))
     if not a.sin_navegador: pruebas.append(("R4 codificador en navegador", r4))
     if a.pdf_referencia:

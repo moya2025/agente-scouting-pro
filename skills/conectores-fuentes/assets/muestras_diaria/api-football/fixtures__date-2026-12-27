@@ -1,0 +1,65 @@
+{
+ "get": "fixtures",
+ "errors": [],
+ "results": 2,
+ "response": [
+  {
+   "fixture": {
+    "id": 9103,
+    "date": "2026-12-27T18:00:00+00:00",
+    "status": {
+     "short": "FT"
+    }
+   },
+   "league": {
+    "id": 140,
+    "name": "LaLiga",
+    "country": "Spain",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 502,
+     "name": "Real Montaña"
+    },
+    "away": {
+     "id": 503,
+     "name": "UD Ribera"
+    }
+   },
+   "goals": {
+    "home": 1,
+    "away": 1
+   }
+  },
+  {
+   "fixture": {
+    "id": 9104,
+    "date": "2026-12-27T18:00:00+00:00",
+    "status": {
+     "short": "NS"
+    }
+   },
+   "league": {
+    "id": 140,
+    "name": "LaLiga",
+    "country": "Spain",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 504,
+     "name": "Club Sierra"
+    },
+    "away": {
+     "id": 501,
+     "name": "CD Atlántico"
+    }
+   },
+   "goals": {
+    "home": null,
+    "away": null
+   }
+  }
+ ]
+}
