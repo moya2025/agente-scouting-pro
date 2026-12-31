@@ -1,0 +1,254 @@
+{
+  "description": "Ejemplo deliberadamente estricto; no es prueba de que haya xG disponible. Revisar con el scout antes de adoptarlo.",
+  "requirements": [
+    {
+      "source": "football-data",
+      "league": "ES2",
+      "season": "2026-27",
+      "table": "partidos",
+      "columns": [
+        "goles_local",
+        "goles_visitante"
+      ],
+      "min_rows": 20,
+      "max_age_hours": 36,
+      "min_nonnull_fraction": 0.5,
+      "file_patterns": [
+        "crudo/football-data/mmz4281/2627/SP2.csv"
+      ],
+      "max_data_lag_days": 14,
+      "date_column": "fecha"
+    },
+    {
+      "source": "football-data",
+      "league": "NED1",
+      "season": "2026-27",
+      "table": "partidos",
+      "columns": [
+        "goles_local",
+        "goles_visitante"
+      ],
+      "min_rows": 20,
+      "max_age_hours": 36,
+      "min_nonnull_fraction": 0.5,
+      "file_patterns": [
+        "crudo/football-data/mmz4281/2627/N1.csv"
+      ],
+      "max_data_lag_days": 14,
+      "date_column": "fecha"
+    },
+    {
+      "source": "api-football",
+      "league": "ES2",
+      "season": "2026-27",
+      "table": "jugadores_temporada",
+      "columns": [
+        "minutos",
+        "goles",
+        "asistencias"
+      ],
+      "min_rows": 100,
+      "max_age_hours": 36,
+      "min_nonnull_fraction": 0.7,
+      "file_patterns": [
+        "crudo/api-football/players_141_2026_p*.json"
+      ],
+      "max_data_lag_days": 14,
+      "date_column": "fecha_dato"
+    },
+    {
+      "source": "api-football",
+      "league": "ES2",
+      "season": "2026-27",
+      "table": "jugadores_partido",
+      "columns": [
+        "minutos",
+        "tiros",
+        "pases_clave",
+        "duelos",
+        "intercepciones"
+      ],
+      "min_rows": 100,
+      "max_age_hours": 36,
+      "min_nonnull_fraction": 0.6,
+      "file_patterns": [
+        "crudo/api-football/*"
+      ],
+      "max_data_lag_days": 14,
+      "date_column": "fecha"
+    },
+    {
+      "source": "sportmonks",
+      "league": "ES2",
+      "season": "2026-27",
+      "table": "jugadores_temporada",
+      "columns": [
+        "xg",
+        "xa",
+        "minutos"
+      ],
+      "min_rows": 100,
+      "max_age_hours": 36,
+      "min_nonnull_fraction": 0.7,
+      "file_patterns": [
+        "crudo/sportmonks/*"
+      ],
+      "max_data_lag_days": 14,
+      "date_column": "fecha_dato"
+    },
+    {
+      "source": "api-football",
+      "league": "ES3G1",
+      "season": "2026-27",
+      "table": "jugadores_temporada",
+      "columns": [
+        "minutos",
+        "goles",
+        "asistencias"
+      ],
+      "min_rows": 100,
+      "max_age_hours": 36,
+      "min_nonnull_fraction": 0.7,
+      "file_patterns": [
+        "crudo/api-football/players_ES3G1_2026_p*.json"
+      ],
+      "max_data_lag_days": 14,
+      "date_column": "fecha_dato"
+    },
+    {
+      "source": "api-football",
+      "league": "ES3G1",
+      "season": "2026-27",
+      "table": "jugadores_partido",
+      "columns": [
+        "minutos",
+        "tiros",
+        "pases_clave",
+        "duelos",
+        "intercepciones"
+      ],
+      "min_rows": 100,
+      "max_age_hours": 36,
+      "min_nonnull_fraction": 0.6,
+      "file_patterns": [
+        "crudo/api-football/*"
+      ],
+      "max_data_lag_days": 14,
+      "date_column": "fecha"
+    },
+    {
+      "source": "sportmonks",
+      "league": "ES3G1",
+      "season": "2026-27",
+      "table": "jugadores_temporada",
+      "columns": [
+        "xg",
+        "xa",
+        "minutos"
+      ],
+      "min_rows": 100,
+      "max_age_hours": 36,
+      "min_nonnull_fraction": 0.7,
+      "file_patterns": [
+        "crudo/sportmonks/*"
+      ],
+      "max_data_lag_days": 14,
+      "date_column": "fecha_dato"
+    },
+    {
+      "source": "api-football",
+      "league": "NED1",
+      "season": "2026-27",
+      "table": "jugadores_temporada",
+      "columns": [
+        "minutos",
+        "goles",
+        "asistencias"
+      ],
+      "min_rows": 100,
+      "max_age_hours": 36,
+      "min_nonnull_fraction": 0.7,
+      "file_patterns": [
+        "crudo/api-football/players_88_2026_p*.json"
+      ],
+      "max_data_lag_days": 14,
+      "date_column": "fecha_dato"
+    },
+    {
+      "source": "api-football",
+      "league": "NED1",
+      "season": "2026-27",
+      "table": "jugadores_partido",
+      "columns": [
+        "minutos",
+        "tiros",
+        "pases_clave",
+        "duelos",
+        "intercepciones"
+      ],
+      "min_rows": 100,
+      "max_age_hours": 36,
+      "min_nonnull_fraction": 0.6,
+      "file_patterns": [
+        "crudo/api-football/*"
+      ],
+      "max_data_lag_days": 14,
+      "date_column": "fecha"
+    },
+    {
+      "source": "sportmonks",
+      "league": "NED1",
+      "season": "2026-27",
+      "table": "jugadores_temporada",
+      "columns": [
+        "xg",
+        "xa",
+        "minutos"
+      ],
+      "min_rows": 100,
+      "max_age_hours": 36,
+      "min_nonnull_fraction": 0.7,
+      "file_patterns": [
+        "crudo/sportmonks/*"
+      ],
+      "max_data_lag_days": 14,
+      "date_column": "fecha_dato"
+    },
+    {
+      "source": "openfootball",
+      "league": "ES1",
+      "season": "2026-27",
+      "table": "partidos",
+      "columns": [
+        "goles_local",
+        "goles_visitante"
+      ],
+      "min_rows": 20,
+      "max_age_hours": 36,
+      "max_data_lag_days": 14,
+      "date_column": "fecha",
+      "min_nonnull_fraction": 0.1,
+      "file_patterns": [
+        "crudo/openfootball/2026-27/es.1.json"
+      ]
+    },
+    {
+      "source": "openfootball",
+      "league": "NED1",
+      "season": "2026-27",
+      "table": "partidos",
+      "columns": [
+        "goles_local",
+        "goles_visitante"
+      ],
+      "min_rows": 20,
+      "max_age_hours": 36,
+      "max_data_lag_days": 14,
+      "date_column": "fecha",
+      "min_nonnull_fraction": 0.1,
+      "file_patterns": [
+        "crudo/openfootball/2026-27/nl.1.json"
+      ]
+    }
+  ]
+}
