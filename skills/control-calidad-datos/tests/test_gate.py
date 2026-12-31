@@ -7,9 +7,9 @@ class Test(unittest.TestCase):
   self.t=tempfile.TemporaryDirectory();self.p=Path(self.t.name);self.db=self.p/'ligas.sqlite';self.m=self.p/'manifiesto.csv';self.pol=self.p/'policy.json';self.raw=self.p/'raw.json'
   self.raw.write_text('{"data":[1]}');self.now=dt.datetime(2026,12,31,8,tzinfo=dt.timezone.utc)
   with sqlite3.connect(self.db) as c:
-   c.execute('create table jugadores_temporada(fuente,liga_id,temporada,jugador_id,minutos,goles,asistencias)')
-   c.execute("insert into jugadores_temporada values('a','ES2','2026-27','1',900,5,0)")
-  self.r={'source':'a','league':'ES2','season':'2026-27','table':'jugadores_temporada','columns':['minutos','goles','asistencias'],'min_rows':1,'max_age_hours':36,'min_nonnull_fraction':1,'file_patterns':['raw.json']}
+   c.execute('create table jugadores_temporada(fuente,liga_id,temporada,jugador_id,minutos,goles,asistencias,fecha_dato)')
+   c.execute("insert into jugadores_temporada values('a','ES2','2026-27','1',900,5,0,'2026-12-30')")
+  self.r={'source':'a','league':'ES2','season':'2026-27','table':'jugadores_temporada','columns':['minutos','goles','asistencias'],'min_rows':1,'max_age_hours':36,'date_column':'fecha_dato','max_data_lag_days':14,'min_nonnull_fraction':1,'file_patterns':['raw.json']}
   self.policy();self.manifest()
  def tearDown(self):self.t.cleanup()
  def policy(self):self.pol.write_text(json.dumps({'requirements':[self.r]}))
@@ -26,6 +26,12 @@ class Test(unittest.TestCase):
  def test_missing_source(self):self.r['source']='b';self.policy();self.assertEqual(self.result(),'BLOQUEADO')
  def test_null_not_zero(self):
   with sqlite3.connect(self.db) as c:c.execute('update jugadores_temporada set asistencias=NULL')
+  self.assertEqual(self.result(),'BLOQUEADO')
+ def test_stale_content(self):
+  with sqlite3.connect(self.db) as c:c.execute("update jugadores_temporada set fecha_dato='2026-09-20'")
+  self.assertEqual(self.result(),'BLOQUEADO')
+ def test_future_only(self):
+  with sqlite3.connect(self.db) as c:c.execute("update jugadores_temporada set fecha_dato='2027-01-15'")
   self.assertEqual(self.result(),'BLOQUEADO')
  def test_wrong_season(self):self.r['season']='2025-26';self.policy();self.assertEqual(self.result(),'BLOQUEADO')
  def test_no_requirements(self):
