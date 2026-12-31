@@ -20,14 +20,14 @@ metadata:
 3. Ejecuta `scripts/puerta_datos.py --db datos/ligas.sqlite --manifest datos/manifiesto.csv --policy club/cobertura_informes.json`.
    Las políticas admiten una lista de requisitos por fuente, liga, temporada,
    tabla, columnas, mínimo de registros y patrón de archivos. Se requiere
-   evidencia hash verificable y corte fresco para cada requisito. Una fuente de
+   evidencia hash verificable, frescura de descarga y de la fecha efectiva del dato para cada requisito. Los partidos futuros o sin resultado no acreditan actualidad. Una fuente de
    resultados no satisface una exigencia de métricas de jugador.
 4. Si el resultado es BLOQUEADO, no redactes informe definitivo ni radar de
    fichajes. Entrega al operador únicamente las causas y la próxima carga.
    No uses IA externa para rellenar ausencias. Si solo existen datos agregados,
    no infieras conductas técnicas o tácticas observadas.
 5. Con el resultado DATOS_APTOS, la identidad y los denominadores siguen sujetos
-   a integracion-fuentes y la ficha del club. Los perfiles requieren métricas
+   a integracion-fuentes y la ficha del club. La puerta no certifica por sí sola el vínculo de cada fila a su fichero ni resuelve identidades. Los perfiles requieren métricas
    por posición y corte; cualquier evidencia táctica debe ser entregada por el
    scout o derivada de material con derecho de uso.
 6. Los resultados son entradas para scouting-completo, nunca una aprobación
