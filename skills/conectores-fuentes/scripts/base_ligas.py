@@ -192,6 +192,14 @@ def _por_codigo(con, fuente):
     return {c: (l, cal) for l, c, cal in con.execute("SELECT c.liga_id, c.codigo, l.calendario FROM codigos c JOIN ligas l ON l.id=c.liga_id WHERE c.fuente=?", (fuente,))}
 
 
+def tanteo_openfootball(score):
+    """El proveedor usa tanto {"ft":[a,b]} como [a,b]; nulos no son ceros."""
+    ft = score.get("ft") if isinstance(score, dict) else score
+    if isinstance(ft, (list, tuple)) and len(ft) == 2 and all(type(v) is int and v >= 0 for v in ft):
+        return ft
+    return [None, None]
+
+
 def cmd_cargar(a):
     con, crudo = conectar_bd(), carpeta_datos() / "crudo"; al = alias_equipos(); n = {}
     def clave(x): k = clave_equipo(x); return al.get(k, k)
@@ -228,7 +236,7 @@ def cmd_cargar(a):
         if not liga: continue
         temp = f.parent.name
         for m in json.loads(f.read_text(encoding="utf-8")).get("matches", []):
-            ft = (m.get("score") or {}).get("ft") or [None, None]
+            ft = tanteo_openfootball(m.get("score"))
             partido("openfootball", liga[0], temp, m.get("date", ""), m["team1"], m["team2"], ft[0], ft[1], extra={"jornada": m.get("round", "")})
     # StatsBomb: matches/11/90.json
     sb = _por_codigo(con, "statsbomb")
