@@ -39,7 +39,8 @@ Aplica `reglas-scouting` antes de empezar. El orquestador no escribe el informe:
 | Excel del departamento | `excel-scouting` |
 | Cuadro de mando | `powerbi-scouting` |
 | Redactar y maquetar informes | `informe-scouting-jugador` |
-| Control de calidad | `evaluar-informe` · decisiones dudosas `consejo-veredicto` |
+| Control de calidad del dato (antes de redactar) | `control-calidad-datos` |
+| Control de calidad del informe | `evaluar-informe` · decisiones dudosas `consejo-veredicto` |
 | Correcciones del usuario | `aprendizaje-scout` · medir el agente `evals-agente` |
 | Material de un curso o clase | `ingesta-clases` |
 | Cambiar el agente (directrices, parámetros, skills) | `evolucionar-agente` (propone; aplica solo con SÍ) |
@@ -53,6 +54,9 @@ Convierte la petición en un encargo explícito y muéstralo en 3–5 líneas:
 - **Datos que faltan**: `conectores-fuentes` → `plan-liga` (sin red) dice qué falta en la caché. Si hay que descargar, pregunta una sola vez «¿Me conecto a …?» junto con el encargo; sin sí, se trabaja con lo que hay.
 - **Criterio de terminado**: qué debe contener el entregable para darlo por bueno (de la rúbrica de `evaluar-informe`).
 Pregunta solo lo que cambia el resultado y no se puede deducir (por ejemplo, el club destino si hay varios). Si el usuario no está, elige lo razonable y dilo arriba del entregable.
+
+## 1.1 Puerta de datos obligatoria
+Para radar diario, informes definitivos de jugadores y portfolio, ejecuta `control-calidad-datos` con la política acordada, base y manifiesto reales. Si falta política, hay fuentes obligatorias sin cobertura, datos obsoletos o métricas sin validar, detén la redacción: entrega solo estado y tareas de recarga. DATOS_APTOS no sustituye la resolución de identidad, la comprobación de los datos por posición, la valoración humana ni la evaluación independiente. No usar IA externa como fallback sin autorización.
 
 ## 2. Plan y reparto
 Usa subagentes cuando estén disponibles (herramienta de agentes); si no, ejecuta cada papel en secuencia con el mismo contrato. Pasa a cada uno **solo** el contexto que necesita (encargo, ficha del club, rutas de archivos), no la conversación entera.
@@ -73,7 +77,7 @@ Investigación, datos y vídeo pueden ir en paralelo si no dependen entre sí. E
 1. El redactor genera la versión 1.
 2. `evaluar-informe`: validador automático + rúbrica por el evaluador, que no ha visto cómo se escribió.
 3. NO APTO: el redactor corrige **solo** los fallos citados y vuelve al paso 2. Máximo 3 iteraciones.
-4. Tras 3 iteraciones sin APTO: entrega igualmente, con la lista de fallos pendientes visible para el usuario. Nunca presentes como validado algo que no pasó.
+4. Tras 3 iteraciones sin APTO: no entregar como informe definitivo ni incorporar al portfolio. Entrega solo el diagnóstico de fallos y, si el usuario lo pide, un borrador marcado NO APTO.
 
 ## 4. Veredicto dudoso
 Si las señales están divididas (por ejemplo, el dato apunta a B y el vídeo a A, o hay riesgo de lesión o disciplina), ejecuta `consejo-veredicto` antes de cerrar A/B/C. Recoge el disenso en el informe en una frase.
